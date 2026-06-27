@@ -1,0 +1,292 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/tutorials/running-comfyui-using-ai-template-on-neevcloud-gpu.md).
+
+Setting up ComfyUI manually can be complex. It requires installing compatible NVIDIA drivers, CUDA and managing model dependencies correctly. Version mismatches or incorrect GPU configurations often cause performance issues or prevent the application from running properly.
+
+The ComfyUI GPU Template on NeevCloud removes this complexity by providing a fully pre-configured environment with GPU drivers, CUDA and ComfyUI already installed and optimized, allowing you to focus directly on building and running image generation workflows.
+
+This tutorial shows you how to deploy a GPU instance using the ComfyUI Template on NeevCloud GPU and start generating images using Stable Diffusion through a browser-based interface.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-comfyui-using-ai-template-on-neevcloud-gpu\#prerequisites)    Prerequisites
+
+Before you start, make sure you have:
+
+- A NeevCloud account
+
+- Basic knowledge of SSH
+
+- An SSH key
+
+- No prior ComfyUI setup experience is required.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-comfyui-using-ai-template-on-neevcloud-gpu\#step-1-log-in-to-neevcloud-dashboard)    Step 1: Log in to NeevCloud Dashboard
+
+1. Open your browser and go to [NeevCloud Console](https://console.ai.neevcloud.com/).
+
+2. Enter your credentials to log in.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-comfyui-using-ai-template-on-neevcloud-gpu\#step-2-deploy-comfyui-template)    Step 2: Deploy ComfyUI Template
+
+1. **Select GPU** — Choose the GPU instance you want to deploy for ComfyUI (e.g., NVIDIA A30).
+
+2. **Configure Deployment**
+
+
+
+   - Name: Auto-generated (e.g., `neev-gpu-177`). You can leave it as is or edit if needed.
+
+   - Template: Select ComfyUI Template
+
+   - Instance Pricing: Choose On-Demand.
+
+   - Networking: Default settings are sufficient
+
+   - SSH Access: Enable and add your SSH key
+
+
+3. **Configure Storage**
+
+
+
+   - **Ephemeral Storage:** Temporary storage. All downloaded models and files will be lost if the GPU is stopped or restarted.
+
+   - **Persistent Storage (Recommended for ComfyUI models):** Attachable storage that retains all your models and files across GPU restarts.
+
+
+> **Tip:** When using ComfyUI, always attach persistent storage. This avoids re-downloading all models after GPU restarts.
+
+4. **Pricing Check** — Before launching, review the Pricing Summary. This helps avoid unexpected charges.
+
+5. **Launch** — Click Deploy GPU and wait for the instance to show Running status.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-comfyui-using-ai-template-on-neevcloud-gpu\#step-3-verify-gpu-availability-optional)    Step 3: Verify GPU Availability (Optional)
+
+Connect using SSH:
+
+GitBook AssistantAskCopy
+
+```
+ssh root@<IP_ADDRESS>
+```
+
+Verify GPU:
+
+GitBook AssistantAskCopy
+
+```
+nvidia-smi
+```
+
+You should see GPU name, memory, and driver details.
+
+This confirms GPU is ready for inference.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-comfyui-using-ai-template-on-neevcloud-gpu\#step-4-access-comfyui-from-neevcloud)    Step 4: Access ComfyUI from NeevCloud
+
+1. Go to the Detail View page of your deployed ComfyUI instance.
+
+2. Click **Open in Browser** under the ComfyUI section.
+
+3. ComfyUI will open in a new browser tab.
+
+
+![](https://docs.ai.neevcloud.com/~gitbook/image?url=https%3A%2F%2F3838634280-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252F69YePMDXnfGSocbVNsiS%252Fuploads%252Fgit-blob-2e0700509b381e1e15fe3b83e2e475d65893d23f%252Fcomfyui-dashboard.jpeg%3Falt%3Dmedia&width=768&dpr=3&quality=100&sign=c936d727&sv=2)
+
+ComfyUI Templates Dashboard
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-comfyui-using-ai-template-on-neevcloud-gpu\#step-5-run-workflow-and-download-missing-models)    Step 5: Run Workflow and Download Missing Models
+
+1. Load or select a workflow inside ComfyUI.
+
+2. Click **Run** or **Queue Prompt**.
+
+3. If required models are missing, ComfyUI will display a **Missing Models** popup.
+
+
+> **Note:** This means the workflow requires model files that are not currently present in the `/models/` directory.
+
+![](https://docs.ai.neevcloud.com/~gitbook/image?url=https%3A%2F%2F3838634280-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252F69YePMDXnfGSocbVNsiS%252Fuploads%252Fgit-blob-40a3828b4720578b0edeec64471398c0c316549a%252Fcomfyui-missing-models.png%3Falt%3Dmedia&width=768&dpr=3&quality=100&sign=790b86c9&sv=2)
+
+Missing Models Popup
+
+> **Important Warning**
+>
+> Do not click the **Download** button directly from the browser popup.
+>
+> In many cases, this downloads the model to your local system instead of your NeevCloud GPU instance. This wastes bandwidth and does not install the model on the server.
+
+**Recommended Method: Download Models via SSH into Persistent Storage**
+
+1. Click **Copy URL** in the ComfyUI popup.
+
+2. Connect to your instance:
+
+
+GitBook AssistantAskCopy
+
+```
+ssh root@<IP_ADDRESS>
+```
+
+1. Since persistent storage only mounts at `/data`, create the required ComfyUI model directories first:
+
+
+Create checkpoint folder:
+
+GitBook AssistantAskCopy
+
+```
+mkdir -p /data/ComfyUI/models/checkpoints
+```
+
+Create text encoder folder:
+
+GitBook AssistantAskCopy
+
+```
+mkdir -p /data/ComfyUI/models/text_encoders
+```
+
+Create VAE folder:
+
+GitBook AssistantAskCopy
+
+```
+mkdir -p /data/ComfyUI/models/vae
+```
+
+1. Navigate to the correct model folder depending on the model type:
+
+
+Checkpoint models:
+
+GitBook AssistantAskCopy
+
+```
+cd /data/ComfyUI/models/checkpoints
+```
+
+Text encoders:
+
+GitBook AssistantAskCopy
+
+```
+cd /data/ComfyUI/models/text_encoders
+```
+
+VAE models:
+
+GitBook AssistantAskCopy
+
+```
+cd /data/ComfyUI/models/vae
+```
+
+1. Download the model:
+
+
+GitBook AssistantAskCopy
+
+```
+wget <MODEL_DOWNLOAD_LINK>
+```
+
+Large models may take several minutes to download.
+
+Once the download is complete, refresh ComfyUI in the browser and re-run the workflow if the model is not detected automatically.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-comfyui-using-ai-template-on-neevcloud-gpu\#step-6-run-your-first-image-generation)    Step 6: Run Your First Image Generation
+
+Set up the following nodes in ComfyUI to create an image generation workflow:
+
+- **Checkpoint Loader** → Loads the Stable Diffusion model
+
+- **CLIP Text Encode** → Converts your text prompt into embeddings
+
+- **KSampler** → Processes the prompt and generates the latent output
+
+- **VAE Decode** → Converts the latent output into a visible image
+
+
+1. Enter your text prompt.
+
+2. Click **Run**.
+
+3. The GPU will process the request, and the generated image will appear in the output section.
+
+4. To save the generated image, right-click the output image and click **Save Image**.
+
+
+![](https://docs.ai.neevcloud.com/~gitbook/image?url=https%3A%2F%2F3838634280-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252F69YePMDXnfGSocbVNsiS%252Fuploads%252Fgit-blob-780ecc0cf2de955be5a6cae42123e9feae733abc%252Fcomfyui-image-generation.jpeg%3Falt%3Dmedia&width=768&dpr=3&quality=100&sign=fd1c9c26&sv=2)
+
+ComfyUI Workflow — Image Generation
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-comfyui-using-ai-template-on-neevcloud-gpu\#step-7-monitor-gpu-usage-optional)    Step 7: Monitor GPU Usage (Optional)
+
+Open another SSH session and run:
+
+GitBook AssistantAskCopy
+
+```
+watch -n 1 nvidia-smi
+```
+
+You'll see GPU utilization, memory usage, and power consumption during image generation.
+
+You can also monitor GPU usage from the NeevCloud Console dashboard.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-comfyui-using-ai-template-on-neevcloud-gpu\#step-8-cleanup-delete-gpu-instance)    Step 8: Cleanup – Delete GPU Instance
+
+To avoid billing charges:
+
+1. Go to GPU AI Service
+
+2. Select the running GPU instance
+
+3. Click Delete Instance
+
+4. Confirm the deletion
+
+
+This safely deletes the instance and stops billing.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-comfyui-using-ai-template-on-neevcloud-gpu\#conclusion)    Conclusion
+
+You have successfully deployed the ComfyUI Template on NeevCloud GPU and generated your first AI image.
+
+- ComfyUI opened directly from the browser as expected.
+
+- Models were downloaded and managed using persistent storage.
+
+- GPU acceleration was verified during image generation.
+
+- Images were successfully generated using Stable Diffusion workflows.
+
+
+Your ComfyUI environment is now ready for advanced AI image generation workflows on NeevCloud GPU.
+
+[PreviousFine-Tuning Large Language Models Using H2O LLM Studio on NeevCloud GPU](https://docs.ai.neevcloud.com/tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu) [NextFine-Tuning LLMs with LoRA Using the Axolotl Template on NeevCloud](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud)
+
+Last updated 1 month ago

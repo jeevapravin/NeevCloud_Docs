@@ -1,0 +1,642 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/tenant/projects.md).
+
+Project management endpoints
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/projects\#get-api-v1-orgs-org_id-projects)    List organization projects
+
+gethttps://api.ai.neevcloud.com/tenant/api/v1/orgs/{org\_id}/projects
+
+Retrieve all projects in an organization with optional filtering
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Path parameters
+
+org\_idstringRequired
+
+Organization ID
+
+Query parameters
+
+pageinteger · min: 1Optional
+
+The page number to retrieve.
+
+Default:`1`
+
+limitinteger · min: 1 · max: 100Optional
+
+Number of items per page
+
+Default:`20`
+
+searchstringOptional
+
+Search term to filter projects by name
+
+Responses
+
+200
+
+Organization projects retrieved successfully
+
+application/json
+
+Response containing a paginated list of projects
+
+dataobject · ProjectResponse\[\]Optional
+
+Array of project objects
+
+Show properties
+
+paginationobject · PaginationResponseOptional
+
+Show properties
+
+400
+
+Invalid organization ID or query parameters.
+
+application/json
+
+401
+
+Missing or invalid authentication token.
+
+application/json
+
+403
+
+Insufficient permissions to list organization projects.
+
+application/json
+
+404
+
+Organization not found.
+
+application/json
+
+500
+
+Internal server error occurred while retrieving projects.
+
+application/json
+
+get/api/v1/orgs/{org\_id}/projects
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /tenant/api/v1/orgs/{org_id}/projects HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Organization projects retrieved successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "data": [\
+    {\
+      "id": "prj-3Yk9mPqR",\
+      "name": "My Project",\
+      "description": "Production environment for our main service",\
+      "status": "active"\
+    }\
+  ],
+  "pagination": {
+    "total_items": 100,
+    "total_pages": 10,
+    "current_page": 1,
+    "items_per_page": 5
+  }
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/projects\#post-api-v1-orgs-org_id-projects)    Create project in organization
+
+posthttps://api.ai.neevcloud.com/tenant/api/v1/orgs/{org\_id}/projects
+
+Create a new project within an organization
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Path parameters
+
+org\_idstringRequired
+
+Organization ID
+
+Body
+
+application/json
+
+application/json
+
+Request payload for creating or updating a project
+
+namestring · min: 1 · max: 100Required
+
+Name of the project (1-100 characters)
+
+Example: `My Project`
+
+descriptionstringOptional
+
+Optional description of the project's purpose or environment
+
+Example: `Production environment for our main service`
+
+Responses
+
+201
+
+Project created successfully
+
+application/json
+
+400
+
+Invalid project data format or missing required fields.
+
+application/json
+
+401
+
+Missing or invalid authentication token.
+
+application/json
+
+403
+
+Insufficient permissions to create project.
+
+application/json
+
+404
+
+Organization not found.
+
+application/json
+
+409
+
+Project with the same name already exists in the organization.
+
+application/json
+
+500
+
+Internal server error occurred while creating project.
+
+application/json
+
+post/api/v1/orgs/{org\_id}/projects
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /tenant/api/v1/orgs/{org_id}/projects HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 81
+
+{
+  "name": "My Project",
+  "description": "Production environment for our main service"
+}
+```
+
+Test it
+
+201
+
+Project created successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "prj-3Yk9mPqR",
+  "name": "My Project",
+  "description": "Production environment for our main service",
+  "status": "active"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/projects\#get-api-v1-orgs-org_id-projects-project_id)    Get project in organization
+
+gethttps://api.ai.neevcloud.com/tenant/api/v1/orgs/{org\_id}/projects/{project\_id}
+
+Retrieve project details by ID within an organization
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Path parameters
+
+org\_idstringRequired
+
+Organization ID
+
+project\_idstringRequired
+
+Project ID
+
+Responses
+
+200
+
+Project retrieved successfully
+
+application/json
+
+Response payload containing project details
+
+idstringRead-onlyOptional
+
+Unique identifier for the project
+
+Example: `prj-3Yk9mPqR`
+
+namestring · min: 1 · max: 100Optional
+
+Name of the project
+
+Example: `My Project`
+
+descriptionstringOptional
+
+Project's description (if provided)
+
+Example: `Production environment for our main service`
+
+statusstring · enumOptional
+
+The lifecycle state of a resource (user/organization/project)
+
+Default:`active`Example: `active`Possible values:`active``suspended``archived``inactive`
+
+400
+
+Invalid organization ID or project ID format.
+
+application/json
+
+401
+
+Missing or invalid authentication token.
+
+application/json
+
+403
+
+Insufficient permissions to view project details.
+
+application/json
+
+404
+
+Organization or project not found.
+
+application/json
+
+500
+
+Internal server error occurred while retrieving project.
+
+application/json
+
+get/api/v1/orgs/{org\_id}/projects/{project\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /tenant/api/v1/orgs/{org_id}/projects/{project_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Project retrieved successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "prj-3Yk9mPqR",
+  "name": "My Project",
+  "description": "Production environment for our main service",
+  "status": "active"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/projects\#delete-api-v1-orgs-org_id-projects-project_id)    Delete project in organization
+
+deletehttps://api.ai.neevcloud.com/tenant/api/v1/orgs/{org\_id}/projects/{project\_id}
+
+Delete project by ID within an organization
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Path parameters
+
+org\_idstringRequired
+
+Organization ID
+
+project\_idstringRequired
+
+Project ID
+
+Responses
+
+200
+
+Project deleted successfully
+
+application/json
+
+Generic success response containing a message
+
+messagestringRequired
+
+A descriptive success message
+
+Example: `Operation completed successfully`
+
+400
+
+Invalid organization ID or project ID format.
+
+application/json
+
+401
+
+Missing or invalid authentication token.
+
+application/json
+
+403
+
+Insufficient permissions to delete project.
+
+application/json
+
+404
+
+Organization or project not found.
+
+application/json
+
+409
+
+Project cannot be deleted because it has existing resources.
+
+application/json
+
+500
+
+Internal server error occurred while deleting project.
+
+application/json
+
+delete/api/v1/orgs/{org\_id}/projects/{project\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+DELETE /tenant/api/v1/orgs/{org_id}/projects/{project_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Project deleted successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "message": "Operation completed successfully"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/projects\#patch-api-v1-orgs-org_id-projects-project_id)    Update project in organization
+
+patchhttps://api.ai.neevcloud.com/tenant/api/v1/orgs/{org\_id}/projects/{project\_id}
+
+Update project name and description (admin/owner only)
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Path parameters
+
+org\_idstringRequired
+
+Organization ID
+
+project\_idstringRequired
+
+Project ID
+
+Body
+
+application/json
+
+application/json
+
+Request payload for updating a project. Both name and description are optional; at least one must be provided. Name can be omitted when only updating description. When name is provided it cannot be empty.
+
+namestring · min: 1 · max: 100Optional
+
+Updated name of the project (1-100 characters). If omitted, the existing name is preserved.
+
+Example: `Updated Project Name`
+
+descriptionstringOptional
+
+Updated description of the project. If omitted, the existing description is preserved. If provided as an empty string, the description will be cleared.
+
+Example: `Updated project description`
+
+Responses
+
+200
+
+Project updated successfully
+
+application/json
+
+Response payload containing project details
+
+idstringRead-onlyOptional
+
+Unique identifier for the project
+
+Example: `prj-3Yk9mPqR`
+
+namestring · min: 1 · max: 100Optional
+
+Name of the project
+
+Example: `My Project`
+
+descriptionstringOptional
+
+Project's description (if provided)
+
+Example: `Production environment for our main service`
+
+statusstring · enumOptional
+
+The lifecycle state of a resource (user/organization/project)
+
+Default:`active`Example: `active`Possible values:`active``suspended``archived``inactive`
+
+400
+
+Invalid organization ID, project ID, or request body. At least one of name or description must be provided; both cannot be empty. When name is provided it cannot be empty.
+
+application/json
+
+401
+
+Missing or invalid authentication token.
+
+application/json
+
+403
+
+Insufficient permissions to update project.
+
+application/json
+
+404
+
+Organization or project not found.
+
+application/json
+
+500
+
+Internal server error occurred while updating project.
+
+application/json
+
+patch/api/v1/orgs/{org\_id}/projects/{project\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+PATCH /tenant/api/v1/orgs/{org_id}/projects/{project_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 75
+
+{
+  "name": "Updated Project Name",
+  "description": "Updated project description"
+}
+```
+
+Test it
+
+200
+
+Project updated successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "prj-3Yk9mPqR",
+  "name": "My Project",
+  "description": "Production environment for our main service",
+  "status": "active"
+}
+```
+
+[PreviousOrganization Members](https://docs.ai.neevcloud.com/api-reference/tenant/organization-members) [NextProject Members](https://docs.ai.neevcloud.com/api-reference/tenant/project-members)
+
+Last updated 16 days ago

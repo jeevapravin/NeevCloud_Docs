@@ -1,0 +1,290 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu.md).
+
+Fine-tuning Large Language Models (LLMs) typically requires setting up GPU environments, installing deep learning frameworks, managing datasets, and configuring training pipelines manually. This process can be complex and often leads to issues such as dependency conflicts, incorrect GPU setup, or inefficient training workflows.
+
+The H2O LLM Studio Template on NeevCloud simplifies this process by providing a fully pre-configured GPU environment with an intuitive web-based interface. It allows users to fine-tune, monitor, and evaluate LLMs directly from the browser without manual setup.
+
+This tutorial explains how to deploy a GPU instance, configure a training experiment, monitor training progress, and evaluate the fine-tuned model using H2O LLM Studio on NeevCloud GPU.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu\#prerequisites)    Prerequisites
+
+Before you start, make sure you have:
+
+- A NeevCloud account
+
+- Basic understanding of SSH
+
+- An SSH key
+
+- No prior LLM setup experience required
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu\#step-1-log-in-to-neevcloud-dashboard)    Step 1: Log in to NeevCloud Dashboard
+
+1. Open your browser and go to [NeevCloud Console](https://console.ai.neevcloud.com/).
+
+2. Enter your credentials to log in.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu\#step-2-deploy-h2o-llm-studio-template)    Step 2: Deploy H2O LLM Studio Template
+
+1. **Select GPU** — Choose the GPU instance you want to deploy for the workload (e.g., NVIDIA H100).
+
+2. **Configure Deployment**
+
+
+
+   - Name: Auto-generated (e.g., `neev-gpu-177`). You can leave it as is or edit if needed.
+
+   - Template: Select H2O LLM Studio Template
+
+   - Instance Pricing: Choose On-Demand.
+
+   - Networking: Default settings are sufficient
+
+   - SSH Access: Enable and add your SSH key
+
+
+3. **Configure Storage** — Select Ephemeral Storage (recommended for temporary experiments; use persistent storage if you want to retain models after instance deletion).
+
+4. **Pricing Check** — Before launching, review the Pricing Summary. This helps you avoid unexpected charges.
+
+5. **Launch** — Click Deploy GPU and wait for the instance to show Running status.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu\#step-3-verify-gpu-availability-optional)    Step 3: Verify GPU Availability (Optional)
+
+Connect using SSH:
+
+GitBook AssistantAskCopy
+
+```
+ssh root@<IP_ADDRESS>
+```
+
+Verify GPU:
+
+GitBook AssistantAskCopy
+
+```
+nvidia-smi
+```
+
+You should see GPU name, memory, and driver details.
+
+This confirms the GPU is ready for training workloads.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu\#step-4-access-h2o-llm-studio)    Step 4: Access H2O LLM Studio
+
+1. Go to the Detail View of your deployed instance.
+
+2. Click Open in Browser.
+
+3. You will be redirected to the H2O LLM Studio dashboard.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu\#step-5-explore-dashboard)    Step 5: Explore Dashboard
+
+The dashboard provides:
+
+- System metrics (GPU, CPU, memory usage)
+
+- Preloaded datasets (e.g., OASST, helpsteer, imdb)
+
+- Experiment overview
+
+
+This is the central interface for managing datasets and training experiments.
+
+![](https://docs.ai.neevcloud.com/~gitbook/image?url=https%3A%2F%2F3838634280-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252F69YePMDXnfGSocbVNsiS%252Fuploads%252Fgit-blob-70986f6be391ea82b72874106fc260e2e0df59ce%252Fdashboard.png%3Falt%3Dmedia&width=768&dpr=3&quality=100&sign=53e44261&sv=2)
+
+H2O LLM Studio Dashboard
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu\#step-6-create-training-experiment)    Step 6: Create Training Experiment
+
+From the left sidebar, click:
+
+**Experiments → Create experiment**
+
+**Configure Experiment**
+
+- Dataset: Select `oasst` (default dataset)
+
+- Problem Type: Causal Language Modeling
+
+- Experiment Name: Auto-generated (or customize)
+
+- LLM Backbone: Default base model (e.g., `danube-500m`)
+
+
+**Dataset Settings**
+
+- Training data is automatically selected
+
+- Validation strategy: Automatic holdout
+
+
+**Start Training**
+
+Click **Run experiment**.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu\#step-7-monitor-training)    Step 7: Monitor Training
+
+Go to:
+
+**Experiments → View experiments**
+
+You will see:
+
+- **Status:** queued / running / finished
+
+- **Progress (%):** training completion
+
+- **ETA:** estimated time remaining
+
+
+**Understanding Status**
+
+- `Queued` → Waiting for resources / about to start
+
+- `Running` → Training in progress
+
+- `Finished` → Training completed
+
+
+![](https://docs.ai.neevcloud.com/~gitbook/image?url=https%3A%2F%2F3838634280-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252F69YePMDXnfGSocbVNsiS%252Fuploads%252Fgit-blob-0e2e744ad09a365b2f16fc6e129d0056a2be6663%252Fcreate-experiment.png%3Falt%3Dmedia&width=768&dpr=3&quality=100&sign=1642afb2&sv=2)
+
+Create Experiment Screen
+
+**Open Experiment Details**
+
+Click the experiment name to view:
+
+- **Charts:** Training loss graph
+
+- **Logs:** Training activity
+
+- **Config:** Model configuration
+
+
+![](https://docs.ai.neevcloud.com/~gitbook/image?url=https%3A%2F%2F3838634280-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252F69YePMDXnfGSocbVNsiS%252Fuploads%252Fgit-blob-399e03d4820e25620f15346d26e7b3cebe3a2b7f%252Ftraining-progress.png%3Falt%3Dmedia&width=768&dpr=3&quality=100&sign=302f496&sv=2)
+
+Training Progress
+
+**GPU Monitoring (Optional)**
+
+You can verify GPU usage via SSH:
+
+GitBook AssistantAskCopy
+
+```
+watch -n 1 nvidia-smi
+```
+
+- GPU usage = 0% → queued or idle
+
+- GPU usage increases → training has started
+
+
+If the experiment shows `queued`, wait for a few moments until it transitions to `running`.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu\#step-8-evaluate-results)    Step 8: Evaluate Results
+
+Once training completes:
+
+- Status changes to `finished`
+
+- Progress reaches 100%
+
+- Evaluation metric (e.g., BLEU score) is displayed
+
+
+![](https://docs.ai.neevcloud.com/~gitbook/image?url=https%3A%2F%2F3838634280-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252F69YePMDXnfGSocbVNsiS%252Fuploads%252Fgit-blob-f0a7394974e047157692e01b16cc611d31d183ac%252Fexperiment-details.png%3Falt%3Dmedia&width=768&dpr=3&quality=100&sign=43cf3264&sv=2)
+
+Experiment Details
+
+**View Results**
+
+Open the experiment and check:
+
+- **Summary tab** → final performance
+
+- **Charts tab** → training behavior
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu\#step-9-test-model-chat-interface)    Step 9: Test Model (Chat Interface)
+
+1. Navigate to the **Chat** tab inside the experiment.
+
+2. Enter a prompt (e.g., `What is GPU?`)
+
+3. The model generates responses based on fine-tuning.
+
+
+This confirms successful model training and inference.
+
+![](https://docs.ai.neevcloud.com/~gitbook/image?url=https%3A%2F%2F3838634280-files.gitbook.io%2F%7E%2Ffiles%2Fv0%2Fb%2Fgitbook-x-prod.appspot.com%2Fo%2Fspaces%252F69YePMDXnfGSocbVNsiS%252Fuploads%252Fgit-blob-b9bbffc2f53c44a4fc09e45ce8703414cccb8935%252Fchat-interface.png%3Falt%3Dmedia&width=768&dpr=3&quality=100&sign=46f06ad0&sv=2)
+
+Chat Interface
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu\#step-10-cleanup-delete-gpu-instance)    Step 10: Cleanup – Delete GPU Instance
+
+To avoid billing:
+
+1. Go to GPU AI Service
+
+2. Select your instance
+
+3. Click Delete Instance
+
+4. Confirm deletion
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu\#conclusion)    Conclusion
+
+The H2O LLM Studio Template on NeevCloud provides a streamlined environment for fine-tuning Large Language Models without manual setup.
+
+In this tutorial, we successfully:
+
+- Deployed a GPU instance
+
+- Accessed H2O LLM Studio
+
+- Configured and ran a training experiment
+
+- Monitored GPU-based training
+
+- Evaluated model performance using BLEU
+
+- Tested the fine-tuned model via chat interface
+
+
+This workflow enables efficient experimentation and development of custom AI models on NeevCloud.
+
+[PreviousFrom GPU Setup to Data Persistence: Accessing Network Storage Across Instances](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances) [NextRunning ComfyUI Using AI Template on NeevCloud GPU](https://docs.ai.neevcloud.com/tutorials/running-comfyui-using-ai-template-on-neevcloud-gpu)
+
+Last updated 1 month ago

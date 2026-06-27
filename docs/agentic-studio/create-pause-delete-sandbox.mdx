@@ -1,0 +1,343 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox.md).
+
+This page covers the full lifecycle management of a sandbox — how to create one, pause it to stop billing, resume it when you are ready, and permanently delete it when it is no longer needed.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox\#create-a-sandbox)    Create a Sandbox
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox\#console)    Console
+
+To create a new sandbox, navigate to **AI Agents** → **Sandboxes** in the left sidebar and click **Create Sandbox +**.
+
+A configuration panel opens on the right side of the screen. Fill in the following fields:
+
+**Sandbox Name** A name is auto-generated for you (for example, `my-sandbox-aj9b`). You can replace this with any descriptive name that helps you identify the sandbox later.
+
+**Template** Select the base image your sandbox will boot from:
+
+Template
+
+Type
+
+`debian-12-minimal`
+
+Standard
+
+`ubuntu-24.04-minimal`
+
+Standard
+
+`ubuntu-26.04-minimal`
+
+Standard
+
+`ubuntu-26.04-systemd`
+
+Standard
+
+`ubuntu-26.04-vnc`
+
+Browser
+
+**Region** Select the region where your sandbox will run. The available region is **Indore (as-south-1)**. Region cannot be changed after the sandbox is created.
+
+**Allow Internet Access** This toggle is **off by default**. Turn it on only if your agent workload needs to make outbound HTTP requests to external APIs or services.
+
+**Resources (Optional)** Use the sliders to configure compute resources for your sandbox:
+
+Resource
+
+Default
+
+Range
+
+vCPUs
+
+1
+
+0.5 – 8
+
+Memory
+
+2 GB
+
+1 – 16 GB
+
+Disk
+
+10 GB
+
+10 – 100 GB
+
+The estimated hourly cost updates in real time as you adjust the sliders. For example, the default configuration of `1 vCPU · 2 GB RAM · 10 GB disk` is priced at **₹11.86/hr**.
+
+**Environment Variables (Optional)** Click **Add +** to inject key-value pairs into the sandbox at creation time. Use this to pass API keys, configuration flags, or any environment-specific values your agent code needs at startup.
+
+Once you have configured all fields, click **Create Sandbox**.
+
+> **Note:** Sandbox provisioning is asynchronous. The sandbox will initially appear as **Pending** and automatically transition to **Ready** once provisioning is complete. Do not attempt to connect to or run commands on the sandbox while it is in the Pending state.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox\#sdk)    SDK
+
+TypeScript / JavaScript
+
+Python
+
+GitBook AssistantAskCopy
+
+```
+import { Neev } from "@neevcloud/sdk";
+
+const neev = new Neev({
+  apiKey: process.env.NEEV_API_KEY,
+  orgId: process.env.NEEV_ORG_ID,
+  projectId: process.env.NEEV_PROJECT_ID,
+});
+
+const sandbox = await neev.sandboxes.create({
+  name: "my-agent",
+  region: "as-south-1",
+  sandbox_template_id: "sb-ubuntu-26-04-minimal",
+});
+
+await sandbox.waitUntilReady();
+console.log(sandbox.id, sandbox.phase); // Ready
+```
+
+GitBook AssistantAskCopy
+
+```
+from neevai import NeevAI
+
+with NeevAI() as client:
+    sandbox = client.sandboxes.create({
+        "name": "my-agent",
+        "region": "as-south-1",
+        "sandbox_template_id": "sb-ubuntu-26-04-minimal",
+    })
+    sandbox.wait_until_ready()
+    print(sandbox.id, sandbox.phase)  # Ready
+```
+
+To list all your sandboxes:
+
+TypeScript / JavaScript
+
+Python
+
+GitBook AssistantAskCopy
+
+```
+const page = await neev.sandboxes.list({ limit: 50 });
+```
+
+GitBook AssistantAskCopy
+
+```
+page = client.sandboxes.list(limit=50)
+```
+
+To get a specific sandbox by ID:
+
+TypeScript / JavaScript
+
+Python
+
+GitBook AssistantAskCopy
+
+```
+const sandbox = await neev.sandboxes.get("sandbox-id");
+```
+
+GitBook AssistantAskCopy
+
+```
+sandbox = client.sandboxes.get("sandbox-id")
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox\#pause-a-sandbox)    Pause a Sandbox
+
+Pausing a sandbox stops the compute without deleting the sandbox or its data. Your files, installed packages, and environment state are all preserved on disk. Billing stops while the sandbox is paused.
+
+Use Pause when:
+
+- You are done with the sandbox for now but plan to resume work later
+
+- You want to stop incurring hourly charges without losing your working state
+
+- You need to free up compute resources temporarily
+
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox\#console-1)    Console
+
+1. Go to **AI Agents** → **Sandboxes**
+
+2. Click on the sandbox you want to pause
+
+3. Click the **Pause** button in the top-right of the detail panel
+
+
+The sandbox status will update to **Paused**.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox\#sdk-1)    SDK
+
+TypeScript / JavaScript
+
+Python
+
+GitBook AssistantAskCopy
+
+```
+// Pause using the sandbox handle
+await sandbox.pause();
+
+// Or pause directly by ID
+await neev.sandboxes.pause("sandbox-id");
+```
+
+GitBook AssistantAskCopy
+
+```
+# Pause using the sandbox handle
+sandbox.pause()
+
+# Or pause directly by ID
+client.sandboxes.pause("sandbox-id")
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox\#resume-a-sandbox)    Resume a Sandbox
+
+Resuming a paused sandbox restarts the compute and returns it to the **Ready** state. Your disk and all files are exactly as you left them.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox\#console-2)    Console
+
+1. Go to **AI Agents** → **Sandboxes**
+
+2. Click on the paused sandbox
+
+3. Click the **Resume** button in the top-right of the detail panel
+
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox\#sdk-2)    SDK
+
+TypeScript / JavaScript
+
+Python
+
+GitBook AssistantAskCopy
+
+```
+// Resume using the sandbox handle
+await sandbox.resume();
+
+// Or resume directly by ID
+await neev.sandboxes.resume("sandbox-id");
+```
+
+GitBook AssistantAskCopy
+
+```
+# Resume using the sandbox handle
+sandbox.resume()
+
+# Or resume directly by ID
+client.sandboxes.resume("sandbox-id")
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox\#delete-a-sandbox)    Delete a Sandbox
+
+Deleting a sandbox permanently removes it along with all its data, files, and environment state. This action cannot be undone.
+
+> **Warning:** Before deleting a sandbox, take a snapshot if you need to preserve the filesystem state. Once deleted, there is no way to recover the sandbox or its data.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox\#console-3)    Console
+
+1. Go to **AI Agents** → **Sandboxes**
+
+2. Click on the sandbox you want to delete
+
+3. Click the **Delete** button in the top-right of the detail panel
+
+4. Confirm the deletion when prompted
+
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox\#sdk-3)    SDK
+
+TypeScript / JavaScript
+
+Python
+
+GitBook AssistantAskCopy
+
+```
+// Delete using the sandbox handle
+await sandbox.delete();
+
+// Or delete directly by ID
+await neev.sandboxes.delete("sandbox-id");
+```
+
+GitBook AssistantAskCopy
+
+```
+# Delete using the sandbox handle
+sandbox.delete()
+
+# Or delete directly by ID
+client.sandboxes.delete("sandbox-id")
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox\#sandbox-actions-summary)    Sandbox Actions Summary
+
+Action
+
+What it does
+
+Billing impact
+
+Data preserved
+
+**Create**
+
+Provisions a new sandbox from a template
+
+Billing starts when status is Ready
+
+N/A
+
+**Pause**
+
+Stops compute, preserves disk
+
+Billing pauses
+
+Yes — all files on disk are kept
+
+**Resume**
+
+Restarts a paused sandbox
+
+Billing resumes
+
+Yes — picks up from where you left off
+
+**Delete**
+
+Permanently removes sandbox and all data
+
+Billing stops immediately
+
+No — all data is permanently lost
+
+[PreviousGetting Started](https://docs.ai.neevcloud.com/agentic-studio/getting-started) [NextSnapshots](https://docs.ai.neevcloud.com/agentic-studio/snapshots)
+
+Last updated 9 days ago

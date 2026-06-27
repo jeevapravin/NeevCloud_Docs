@@ -1,0 +1,111 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/tenant/referrals.md).
+
+Organization referral listing and related endpoints
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/referrals\#get-api-v1-orgs-org_id-referrals)    List referrals
+
+gethttps://api.ai.neevcloud.com/tenant/api/v1/orgs/{org\_id}/referrals
+
+Get list of all referrals for an organization
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Path parameters
+
+org\_idstringRequired
+
+Organization ID
+
+Responses
+
+200
+
+List of referrals retrieved successfully
+
+application/json
+
+Response payload containing list of referrals
+
+referralsobject · ReferralResponse\[\]Required
+
+List of referrals
+
+Show properties
+
+400
+
+Invalid organization ID format.
+
+application/json
+
+401
+
+Missing or invalid authentication token.
+
+application/json
+
+403
+
+Insufficient permissions to view referrals.
+
+application/json
+
+404
+
+Organization or referrals not found.
+
+application/json
+
+500
+
+Internal server error occurred while retrieving referrals.
+
+application/json
+
+get/api/v1/orgs/{org\_id}/referrals
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /tenant/api/v1/orgs/{org_id}/referrals HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+List of referrals retrieved successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "referrals": [\
+    {\
+      "referred_user_email": "newuser@example.com",\
+      "status": "signed_up",\
+      "credit_amount_micro_dollars": 2000000,\
+      "updated_at": "2025-08-14T09:21:45Z"\
+    }\
+  ]
+}
+```
+
+[PreviousPersonal Access Tokens](https://docs.ai.neevcloud.com/api-reference/tenant/personal-access-tokens) [NextStorage API](https://docs.ai.neevcloud.com/api-reference/storage)
+
+Last updated 16 days ago

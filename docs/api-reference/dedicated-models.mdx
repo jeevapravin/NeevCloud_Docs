@@ -1,0 +1,24 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/dedicated-models.md).
+
+The Dedicated Model Deployment API provisions and manages **private, dedicated inference endpoints** for AI models on NeevAI GPU infrastructure. Each deployment runs a specific model (for example Llama, Mistral, or Phi) on reserved GPU hardware within your project and exposes an **OpenAI-compatible** REST endpoint, so you can point existing OpenAI client integrations at it without code changes.
+
+Deployments are created from the **model catalog**, which lists the available models alongside their recommended GPU configurations and per-hour pricing. A deployment provisions asynchronously: once its `status` reaches `ready`, the `endpoint_url` field holds your private inference URL. You can scale a deployment's replica count up or down to match demand.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/dedicated-models\#what-you-can-do)    What you can do
+
+- **Deploy a model** — create a dedicated deployment by selecting a catalog model and GPU configuration, optionally with a tuned serving config.
+
+- **Deploy from Hugging Face** — deploy directly from a Hugging Face model ID (for example, `mistralai/Mistral-7B-Instruct-v0.3`), letting NeevAI pick a GPU or specifying your own, with an optional access token for gated or private repositories.
+
+- **Manage deployments** — list a project's deployments, fetch a single deployment's status and endpoint details, and delete a deployment.
+
+- **Scale** — adjust the number of replicas for a running deployment.
+
+- **Browse the catalog** — discover deployable models, their recommended GPU setups, and pricing. Use a catalog item's `id` as the `model_id` when creating a deployment.
+
+
+Use the interactive reference below to inspect deployment payloads, status states (`provisioning` → `ready`), and response schemas.
+
+[PreviousCustom AIRuntime Templates](https://docs.ai.neevcloud.com/api-reference/gpu-instance/custom-airuntime-templates) [NextAI Model](https://docs.ai.neevcloud.com/api-reference/dedicated-models/ai-model)
+
+Last updated 11 days ago

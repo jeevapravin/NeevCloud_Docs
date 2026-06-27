@@ -1,0 +1,416 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/tenant/users.md).
+
+User management endpoints
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/users\#get-api-v1-users-me)    Get current user's details
+
+gethttps://api.ai.neevcloud.com/tenant/api/v1/users/me
+
+Retrieve current user's details
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Responses
+
+200
+
+Profile retrieved successfully
+
+application/json
+
+Response payload containing user details
+
+idstring · uuidRead-onlyRequired
+
+Unique identifier for the user
+
+Example: `123e4567-e89b-12d3-a456-426614174000`
+
+emailstring · emailRequired
+
+User's email address
+
+Example: `john.doe@example.com`
+
+first\_namestring · min: 1 · max: 50Required
+
+User's first name
+
+Example: `John`
+
+middle\_namestring · min: 1 · max: 50Optional
+
+User's middle name
+
+Example: `Michael`
+
+last\_namestring · min: 1 · max: 50Required
+
+User's last name
+
+Example: `Doe`
+
+phone\_numberstringOptional
+
+User's phone number in E.164 format
+
+Example: `+14155552671`Pattern: `^\+?[1-9]\d{1,14}$`
+
+statusstring · enumRequired
+
+The lifecycle state of a resource (user/organization/project)
+
+Default:`active`Example: `active`Possible values:`active``suspended``archived``inactive`
+
+email\_verifiedbooleanRequired
+
+Whether the user's email address has been verified
+
+Example: `false`
+
+phone\_verifiedbooleanRequired
+
+Whether the user's phone number has been verified
+
+Example: `false`
+
+oauth\_providerstring · enumOptional
+
+OAuth provider used for authentication
+
+Example: `google`Possible values:`google``github`
+
+oauth\_provider\_idstringOptional
+
+OAuth provider user ID
+
+Example: `123456789`
+
+email\_verified\_atstring · date-time · nullableRead-onlyOptional
+
+Timestamp when the email was verified
+
+Example: `2025-08-13T12:35:00Z`
+
+phone\_verified\_atstring · date-time · nullableRead-onlyOptional
+
+Timestamp when the phone was verified
+
+Example: `2025-08-13T12:36:00Z`
+
+created\_atstring · date-timeRead-onlyRequired
+
+Timestamp when the user was created
+
+Example: `2025-08-13T12:34:56Z`
+
+updated\_atstring · date-timeRead-onlyRequired
+
+Timestamp when the user was last updated
+
+Example: `2025-08-14T09:21:45Z`
+
+rolesobject · nullableOptional
+
+User's organization and project roles
+
+Show properties
+
+401
+
+Missing or invalid authentication token.
+
+application/json
+
+404
+
+User not found.
+
+application/json
+
+500
+
+Internal server error occurred while retrieving user's details.
+
+application/json
+
+get/api/v1/users/me
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /tenant/api/v1/users/me HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Profile retrieved successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "123e4567-e89b-12d3-a456-426614174000",
+  "email": "john.doe@example.com",
+  "first_name": "John",
+  "middle_name": "Michael",
+  "last_name": "Doe",
+  "phone_number": "+14155552671",
+  "status": "active",
+  "email_verified": false,
+  "phone_verified": false,
+  "oauth_provider": "google",
+  "oauth_provider_id": "123456789",
+  "email_verified_at": "2025-08-13T12:35:00Z",
+  "phone_verified_at": "2025-08-13T12:36:00Z",
+  "created_at": "2025-08-13T12:34:56Z",
+  "updated_at": "2025-08-14T09:21:45Z",
+  "roles": {
+    "organizations": [\
+      {\
+        "org_id": "org-jhyR3C6vCqP",\
+        "role": "admin"\
+      }\
+    ],
+    "projects": [\
+      {\
+        "org_id": "org-jhyR3C6vCqP",\
+        "project_id": "prj-QDmnerkgMg",\
+        "role": "admin"\
+      }\
+    ]
+  }
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/users\#delete-api-v1-users-me)    Delete current user's account
+
+deletehttps://api.ai.neevcloud.com/tenant/api/v1/users/me
+
+Delete current user's account
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Body
+
+application/json
+
+application/json
+
+Request payload for deleting current user's account
+
+passwordstringWrite-onlyRequired
+
+Password for verification
+
+Example: `SecurePass@123`
+
+Responses
+
+200
+
+Account deleted successfully
+
+application/json
+
+Generic success response containing a message
+
+messagestringRequired
+
+A descriptive success message
+
+Example: `Operation completed successfully`
+
+400
+
+Invalid password or missing required fields.
+
+application/json
+
+401
+
+Missing or invalid authentication token.
+
+application/json
+
+404
+
+User not found.
+
+application/json
+
+500
+
+Internal server error occurred while deleting account.
+
+application/json
+
+delete/api/v1/users/me
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+DELETE /tenant/api/v1/users/me HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 29
+
+{
+  "password": "SecurePass@123"
+}
+```
+
+Test it
+
+200
+
+Account deleted successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "message": "Operation completed successfully"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/users\#put-api-v1-users-me-change-password)    Change password
+
+puthttps://api.ai.neevcloud.com/tenant/api/v1/users/me/change-password
+
+Change current user's password (requires current password verification)
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Body
+
+application/json
+
+application/json
+
+Request payload for changing user's password
+
+current\_passwordstring · passwordWrite-onlyRequired
+
+Current password for verification
+
+Example: `CurrentSecurePass@123`
+
+new\_passwordstring · password · min: 8 · max: 50Write-onlyRequired
+
+New password for the user account. Must be at least 8 characters long, and contain at least one uppercase letter, one lowercase letter, one digit, and one special character.
+
+Example: `NewSecurePass@123`
+
+Responses
+
+200
+
+Password changed successfully
+
+application/json
+
+Generic success response containing a message
+
+messagestringRequired
+
+A descriptive success message
+
+Example: `Operation completed successfully`
+
+400
+
+Invalid password format or missing required fields.
+
+application/json
+
+401
+
+Missing or invalid authentication token, or current password is incorrect.
+
+application/json
+
+500
+
+Internal server error occurred while changing password.
+
+application/json
+
+put/api/v1/users/me/change-password
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+PUT /tenant/api/v1/users/me/change-password HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 79
+
+{
+  "current_password": "CurrentSecurePass@123",
+  "new_password": "NewSecurePass@123"
+}
+```
+
+Test it
+
+200
+
+Password changed successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "message": "Operation completed successfully"
+}
+```
+
+[PreviousAuthentication](https://docs.ai.neevcloud.com/api-reference/tenant/authentication) [NextOrganizations](https://docs.ai.neevcloud.com/api-reference/tenant/organizations)
+
+Last updated 16 days ago

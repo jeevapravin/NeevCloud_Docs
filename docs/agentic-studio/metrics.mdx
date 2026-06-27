@@ -1,0 +1,92 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/agentic-studio/metrics.md).
+
+This page explains how to monitor the resource usage of your running sandboxes.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/metrics\#what-is-metrics)    What is Metrics?
+
+The Metrics tab gives you a real-time view of your sandbox's resource consumption. You can track CPU, Memory, and Disk usage over time to understand how your agent workload is performing.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/metrics\#viewing-metrics)    Viewing Metrics
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/metrics\#console)    Console
+
+1. Go to **AI Agents** → **Sandboxes**
+
+2. Click on a sandbox in **Ready** state
+
+3. Click the **Metrics** tab in the detail panel
+
+
+You will see three charts:
+
+Chart
+
+What it shows
+
+**CPU**
+
+CPU core usage over time
+
+**Memory**
+
+Memory consumption over time
+
+**Disk**
+
+Disk usage over time
+
+Use the time filter buttons to adjust the view window:
+
+Filter
+
+Time range
+
+**1h**
+
+Last 1 hour
+
+**6h**
+
+Last 6 hours
+
+**24h**
+
+Last 24 hours
+
+**7d**
+
+Last 7 days
+
+Click **Refresh** to pull the latest data at any time.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/metrics\#sdk)    SDK
+
+TypeScript / JavaScript
+
+Python
+
+GitBook AssistantAskCopy
+
+```
+// Fetch metrics for a sandbox
+const metrics = await neev.sandboxes.metrics("sandbox-id", { step: "60s" });
+console.log(metrics);
+```
+
+GitBook AssistantAskCopy
+
+```
+# Fetch metrics for a sandbox
+metrics = client.sandboxes.metrics("sandbox-id", step="60s")
+print(metrics)
+```
+
+The `step` parameter controls the resolution of the data points. Use `"60s"` for per-minute granularity.
+
+[PreviousSnapshots](https://docs.ai.neevcloud.com/agentic-studio/snapshots) [NextFAQ](https://docs.ai.neevcloud.com/agentic-studio/faq)
+
+Last updated 9 days ago

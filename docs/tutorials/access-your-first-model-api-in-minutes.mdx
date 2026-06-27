@@ -1,0 +1,235 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/tutorials/access-your-first-model-api-in-minutes.md).
+
+Integrating AI into an application traditionally requires infrastructure setup, model hosting, runtime configuration, and endpoint management. This process can often slow down development and add operational complexity.
+
+With NeevCloud Model API, you can skip infrastructure entirely and start building with production-ready hosted models instantly.
+
+In this tutorial, you will first test a model inside NeevCloud Model Playground, then connect to the same model using API and make your first inference request.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/access-your-first-model-api-in-minutes\#prerequisites)    Prerequisites
+
+Before you begin, make sure you have:
+
+- A NeevCloud account
+
+- Basic understanding of APIs and JSON
+
+- Terminal access with `curl` installed, or Python 3 installed
+
+
+No infrastructure setup is required for this tutorial.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/access-your-first-model-api-in-minutes\#step-1-log-in-to-neevcloud-dashboard)    Step 1: Log in to NeevCloud Dashboard
+
+1. Open your browser and go to [NeevCloud Console](https://console.ai.neevcloud.com/).
+
+2. Sign in with your credentials.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/access-your-first-model-api-in-minutes\#step-2-test-your-model-in-playground)    Step 2: Test Your Model in Playground
+
+From the left sidebar, navigate to:
+
+**AI Inference → Model Playground**
+
+Inside Model Playground, select:
+
+`Llama 3.1 8B Instant`
+
+In the prompt box, enter:
+
+GitBook AssistantAskCopy
+
+```
+Explain what an API is in simple terms or something.
+```
+
+Click **Run Inference**.
+
+The model will generate a response in real time.
+
+Here you can also experiment with:
+
+- Temperature
+
+- Top-p Sampling
+
+- Max Tokens
+
+
+This helps you understand model behavior before integrating it into your application.
+
+Learn more about these parameters in the [Model Playground documentation](https://docs.ai.neevcloud.com/ai-inference/overview-2/config-panel).
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/access-your-first-model-api-in-minutes\#step-3-open-model-api)    Step 3: Open Model API
+
+Once you have tested the model successfully, navigate to:
+
+**AI Inference → Model API**
+
+Select the same model:
+
+`Llama 3.1 8B Instant`
+
+Click **View Endpoint**.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/access-your-first-model-api-in-minutes\#step-4-copy-api-endpoint)    Step 4: Copy API Endpoint
+
+You will see the API endpoint:
+
+GitBook AssistantAskCopy
+
+```
+https://inference.ai.neevcloud.com/v1/chat/completions
+```
+
+Copy this endpoint.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/access-your-first-model-api-in-minutes\#step-5-generate-api-key)    Step 5: Generate API Key
+
+Click **Create API Key**.
+
+Then:
+
+1. Click **Create New Key**
+
+2. Enter a key name
+
+3. Click **Generate**
+
+
+Save your API key securely.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/access-your-first-model-api-in-minutes\#step-6-make-your-first-api-call)    Step 6: Make Your First API Call
+
+Open your terminal and run:
+
+**cURL**
+
+GitBook AssistantAskCopy
+
+```
+curl https://inference.ai.neevcloud.com/v1/chat/completions \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $NEEV_API_KEY" \
+  -d '{
+    "model": "minimax-m2.7",
+    "messages": [\
+      { "role": "system", "content": "You are a helpful assistant." },\
+      { "role": "user", "content": "Explain inference API design." }\
+    ]
+  }'
+```
+
+You can also try Python code example to send Inferencing request
+
+**Python**
+
+GitBook AssistantAskCopy
+
+```
+from openai import OpenAI
+
+client = OpenAI(
+    api_key="NEEV_API_KEY",
+    base_url="https://inference.ai.neevcloud.com/v1"
+)
+
+response = client.chat.completions.create(
+    model="minimax-m2.7",
+    messages=[\
+        {"role": "system", "content": "You are a helpful assistant."},\
+        {"role": "user", "content": "Explain inference API design."}\
+    ],
+)
+
+print(response.choices[0].message.content)
+```
+
+If successful, the model will return a generated response.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/access-your-first-model-api-in-minutes\#step-7-verify-the-api-response)    Step 7: Verify the API Response
+
+After running the cURL command, the model returns a JSON response in your terminal.
+
+A successful response looks similar to this:
+
+GitBook AssistantAskCopy
+
+```
+{
+  "choices": [\
+    {\
+      "message": {\
+        "role": "assistant",\
+        "content": "An API is like a messenger that helps different software systems talk to each other."\
+      },\
+      "finish_reason": "stop"\
+    }\
+  ],
+  "model": "llama-3.1-8b-instant",
+  "usage": {
+    "prompt_tokens": 45,
+    "completion_tokens": 289,
+    "total_tokens": 334
+  }
+}
+```
+
+This confirms that your API request was processed successfully.
+
+In this response:
+
+- `choices[0].message.content` → Contains the model-generated answer.
+
+- `model` → Shows which model was used (Llama 3.1 8B Instant).
+
+- `usage.prompt_tokens` → Shows the number of input tokens.
+
+- `usage.completion_tokens` → Shows the number of output tokens generated.
+
+- `usage.total_tokens` → Shows the total tokens consumed.
+
+
+You have now successfully tested your first inference request using NeevCloud Model API.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/access-your-first-model-api-in-minutes\#conclusion)    Conclusion
+
+You have successfully:
+
+- Tested a hosted model in Playground
+
+- Selected your model in Model API
+
+- Generated an API key
+
+- Retrieved your endpoint
+
+- Made your first inference request
+
+- Verified the API response
+
+
+For more information, explore Model API documentation inside [Neevcloud Documentation](https://docs.ai.neevcloud.com/ai-inference/overview-1).
+
+[PreviousHow to Use NeevCloud GPUs with VS Code (Windows)](https://docs.ai.neevcloud.com/tutorials/how-to-use-neevcloud-gpus-with-vs-code-windows) [NextCreate Your First Sandbox in NeevCloud Agentic Studio (JavaScript SDK)](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk)
+
+Last updated 1 month ago

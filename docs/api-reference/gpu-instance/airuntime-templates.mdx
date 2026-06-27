@@ -1,0 +1,315 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/gpu-instance/airuntime-templates.md).
+
+Browse NeevAI's curated catalog of **Platform Templates** — pre-built container configurations for common GPU workloads (JupyterLab with PyTorch, TensorFlow, etc.). Use a template's `id` as the `templateID` when creating a GPU Instance.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/gpu-instance/airuntime-templates\#get-api-v1beta1-airuntime-templates)    List AI Runtime Templates
+
+gethttps://api.ai.neevcloud.com/gpu/api/v1beta1/airuntime-templates
+
+Retrieves a list of available AI Runtime Templates.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Responses
+
+200
+
+A paginated list of AI Runtime Templates.
+
+application/json
+
+A response object containing a list of AI Runtime Templates and pagination details.
+
+dataobject · AIRuntimeTemplateResponse\[\]Optional
+
+Represents an AI Runtime Template.
+
+Show properties
+
+paginationobject · PaginationResponseOptional
+
+Show properties
+
+401
+
+Unauthorized access.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+get/api/v1beta1/airuntime-templates
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /gpu/api/v1beta1/airuntime-templates HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+A paginated list of AI Runtime Templates.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "data": [\
+    {\
+      "id": "tpl-my-data-processing-template",\
+      "description": "My Data Processing Template",\
+      "name": "data-processing-template",\
+      "icon": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",\
+      "templateSpec": {\
+        "image": "tensorflow/tensorflow:latest-gpu",\
+        "command": [\
+          "python",\
+          "train.py"\
+        ],\
+        "env": [\
+          {\
+            "name": "MODEL_PATH",\
+            "value": "/data/models/"\
+          }\
+        ],\
+        "apps": [\
+          {\
+            "name": "JupyterLab",\
+            "port": 8888,\
+            "protocol": "HTTP",\
+            "isUI": true\
+          },\
+          {\
+            "name": "SSH",\
+            "port": 22,\
+            "protocol": "TCP",\
+            "isUI": false\
+          }\
+        ],\
+        "metadata": {\
+          "category": "GPU",\
+          "tags": [\
+            "machine-learning",\
+            "pytorch",\
+            "cuda"\
+          ],\
+          "frameworks": [\
+            "pytorch",\
+            "tensorflow"\
+          ],\
+          "useCases": [\
+            "training",\
+            "inference"\
+          ],\
+          "features": [\
+            "jupyter",\
+            "ssh",\
+            "gpu-optimized"\
+          ]\
+        }\
+      },\
+      "ownerOrgId": "neevai"\
+    }\
+  ],
+  "pagination": {
+    "total_items": 100,
+    "total_pages": 10,
+    "current_page": 1,
+    "items_per_page": 5
+  }
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/gpu-instance/airuntime-templates\#get-api-v1beta1-airuntime-templates-template_id)    Get an AI Runtime Template
+
+gethttps://api.ai.neevcloud.com/gpu/api/v1beta1/airuntime-templates/{template\_id}
+
+Retrieves the details of a specific AI Runtime Template by its unique ID.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+template\_idstringRequired
+
+The unique identifier of the AI Runtime Template.
+
+Pattern: `^tpl-[a-zA-Z0-9-]+$`
+
+Responses
+
+200
+
+Detailed information about the AI Runtime Template.
+
+application/json
+
+Represents an AI Runtime Template.
+
+idstringRead-onlyRequired
+
+The unique identifier for the AI Runtime Template.
+
+Example: `tpl-my-data-processing-template`
+
+descriptionstringRequired
+
+The user-friendly description of the AI Runtime Template.
+
+Example: `My Data Processing Template`
+
+namestringOptional
+
+The name of the AI Runtime Template.
+
+Example: `data-processing-template`
+
+iconstring · nullableOptional
+
+Icon/logo image data as base64-encoded string.
+
+Example: `iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==`
+
+templateSpecobject · TemplateSpecRequired
+
+Detailed specification for AI Runtime Templates.
+
+Show properties
+
+ownerOrgIdstringRequired
+
+The organization ID that owns this template. Use "neevai" for NeevCloud-provided templates, or the customer's organization ID for customer-managed templates.
+
+Example: `neevai`
+
+401
+
+Unauthorized access.
+
+application/json
+
+404
+
+An AI Runtime Template with the specified ID was not found.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+get/api/v1beta1/airuntime-templates/{template\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /gpu/api/v1beta1/airuntime-templates/{template_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Detailed information about the AI Runtime Template.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "tpl-my-data-processing-template",
+  "description": "My Data Processing Template",
+  "name": "data-processing-template",
+  "icon": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "templateSpec": {
+    "image": "tensorflow/tensorflow:latest-gpu",
+    "command": [\
+      "python",\
+      "train.py"\
+    ],
+    "env": [\
+      {\
+        "name": "MODEL_PATH",\
+        "value": "/data/models/"\
+      }\
+    ],
+    "apps": [\
+      {\
+        "name": "JupyterLab",\
+        "port": 8888,\
+        "protocol": "HTTP",\
+        "isUI": true\
+      },\
+      {\
+        "name": "SSH",\
+        "port": 22,\
+        "protocol": "TCP",\
+        "isUI": false\
+      }\
+    ],
+    "metadata": {
+      "category": "GPU",
+      "tags": [\
+        "machine-learning",\
+        "pytorch",\
+        "cuda"\
+      ],
+      "frameworks": [\
+        "pytorch",\
+        "tensorflow"\
+      ],
+      "useCases": [\
+        "training",\
+        "inference"\
+      ],
+      "features": [\
+        "jupyter",\
+        "ssh",\
+        "gpu-optimized"\
+      ]
+    }
+  },
+  "ownerOrgId": "neevai"
+}
+```
+
+[PreviousAIRuntime](https://docs.ai.neevcloud.com/api-reference/gpu-instance/airuntime) [NextCustom AIRuntime Templates](https://docs.ai.neevcloud.com/api-reference/gpu-instance/custom-airuntime-templates)
+
+Last updated 16 days ago

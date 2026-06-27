@@ -1,0 +1,121 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/agentic-studio/overview.md).
+
+NeevCloud Agentic Studio gives you on-demand, isolated compute environments you can spin up in seconds. You pick a base template, configure your resources, and get a fully provisioned sandbox ready to run AI agents and code — no infrastructure setup, no long-term commitment.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/overview\#what-you-can-build-with-agentic-studio)    What You Can Build with Agentic Studio
+
+Agentic Studio sandboxes are designed for running autonomous AI agents and code execution workloads in secure, isolated environments. Here is what you can do with them:
+
+- Run AI agents in isolated environments without affecting your local machine or production infrastructure
+
+- Execute untrusted or user-generated code safely inside a contained sandbox
+
+- Spin up fresh environments for every agent run and tear them down when done
+
+- Capture filesystem state with snapshots and restore or fork environments for reproducible agent runs
+
+- Pause sandboxes between runs to stop billing while preserving your working state on disk
+
+- Build and test multi-agent pipelines with dedicated compute per agent
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/overview\#sandbox-dashboard)    Sandbox Dashboard
+
+When you open Agentic Studio from the left sidebar and navigate to **Overview**, you see a real-time summary of your sandbox pool:
+
+Card
+
+What it tells you
+
+**Total Sandboxes**
+
+Total number of sandboxes in the selected project, across all states
+
+**Ready**
+
+Number of sandboxes that are healthy and reachable
+
+**Needs Attention**
+
+Sandboxes that require action, such as failed provisioning
+
+**Templates**
+
+Available base images, including standard and browser templates
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/overview\#sandbox-templates)    Sandbox Templates
+
+Every sandbox is created from a template. A template defines the base operating system and pre-installed tooling your sandbox starts with. NeevCloud provides the following default templates:
+
+Template
+
+Type
+
+Description
+
+`debian-12-minimal`
+
+Standard
+
+Lightweight Debian 12 base for general-purpose agent workloads
+
+`ubuntu-24.04-minimal`
+
+Standard
+
+Ubuntu 24.04 minimal base, stable and widely supported
+
+`ubuntu-26.04-minimal`
+
+Standard
+
+Ubuntu 26.04 minimal base, recommended for most agent sandboxes
+
+`ubuntu-26.04-systemd`
+
+Standard
+
+Ubuntu 26.04 with systemd, for workloads that require service management
+
+`ubuntu-26.04-vnc`
+
+Browser
+
+Ubuntu 26.04 with VNC, for web-based and browser agent tasks
+
+> **Tip:** Use `ubuntu-26.04-minimal` as your default. It is the most general-purpose template and works for the majority of AI agent and code execution workloads.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/overview\#real-world-use-cases)    Real-World Use Cases
+
+The following examples demonstrate how Agentic Studio sandboxes can be used across different industries and workloads:
+
+- **AI Customer Support Agents** \- Run support agents that retrieve knowledge base articles, analyze customer queries, and generate responses in isolated environments.
+
+- **Software Engineering Agents** \- Execute code, run tests, analyze repositories, and automate development workflows without impacting production systems.
+
+- **Document Processing & Analysis** \- Process contracts, invoices, reports, and PDFs to extract structured information and generate summaries.
+
+- **Financial & Business Intelligence Workflows** \- Analyze spreadsheets, generate reports, and perform data processing tasks in secure, dedicated environments.
+
+- **Research & Data Collection Agents** \- Gather, process, and analyze information from multiple sources while maintaining execution isolation.
+
+- **Code Execution Platforms** \- Safely run user-submitted code for educational platforms, coding assessments, AI copilots, and developer tools.
+
+- **Multi-Agent Systems** \- Coordinate multiple AI agents where separate sandboxes handle planning, execution, validation, and reporting tasks.
+
+- **DevOps & Automation Pipelines** \- Execute infrastructure automation, deployment validation, compliance checks, and operational workflows in reproducible environments.
+
+
+* * *
+
+[PreviousFAQ](https://docs.ai.neevcloud.com/vm-service/faq) [NextGetting Started](https://docs.ai.neevcloud.com/agentic-studio/getting-started)
+
+Last updated 10 days ago

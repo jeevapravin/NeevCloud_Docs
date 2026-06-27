@@ -1,0 +1,343 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk.md).
+
+NeevCloud Agentic Studio lets you create and manage isolated sandbox environments programmatically. A sandbox is a secure, independent workspace where you can run code, test applications, and experiment freely without affecting your local system or production environment.
+
+Building and managing isolated environments usually requires infrastructure setup, configuration, and maintenance.
+
+With NeevCloud Agentic Studio, you can create and manage fully isolated sandbox environments programmatically using simple SDKs- without worrying about infrastructure.
+
+In this tutorial, you will create your first sandbox using the JavaScript SDK, execute code inside it, manage its lifecycle, and also explore how to monitor it using the NeevCloud Console.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#prerequisites)    Prerequisites
+
+Before you begin, make sure you have:
+
+- A NeevCloud account
+
+- Node.js 18+
+
+- API Key, Organization ID, and Project ID from the NeevCloud Console
+
+
+No infrastructure setup is required.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#step-1-log-in-to-neevcloud-console)    Step 1: Log in to NeevCloud Console
+
+1. Open your browser and go to the [NeevCloud Console](https://console.ai.neevcloud.com/).
+
+2. Sign in with your credentials.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#step-2-generate-api-key)    Step 2: Generate API Key
+
+1. Go to API Key
+
+2. Click **Create API Key**
+
+3. Add name and select resource type as **Sandboxes**
+
+4. Click create, copy and store it securely
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#step-3-retrieve-organization-and-project-ids)    Step 3: Retrieve Organization and Project IDs
+
+You'll also need your Organization ID and Project ID to authenticate SDK requests.
+
+**Find Your Organization ID**
+
+Go to **Organization** from the left navigation menu. Your Organization ID is listed under the Organization ID column.
+
+Example: `org-xxxxxxxx`
+
+**Find Your Project ID**
+
+Navigate to **Projects** from the left navigation menu. Copy the Project ID associated with the project you want to use.
+
+Example: `prj-xxxxxxxx`
+
+These values will be used when configuring your environment variables.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#step-4-initialize-project)    Step 4: Initialize Project
+
+GitBook AssistantAskCopy
+
+```
+mkdir neev-sandbox-demo
+cd neev-sandbox-demo
+npm init -y
+```
+
+Enable ES Modules:
+
+GitBook AssistantAskCopy
+
+```
+npm pkg set type="module"
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#step-5-install-sdk)    Step 5: Install SDK
+
+GitBook AssistantAskCopy
+
+```
+npm install @neevcloud/sdk dotenv
+```
+
+`@neevcloud/sdk` → NeevCloud JavaScript SDK
+
+`dotenv` → Manage environment variables
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#step-6-configure-environment)    Step 6: Configure Environment
+
+Create a `.env` file:
+
+GitBook AssistantAskCopy
+
+```
+NEEV_API_KEY=your-api-key
+NEEV_ORG_ID=your-org-id
+NEEV_PROJECT_ID=your-project-id
+```
+
+Add `.env` to `.gitignore`.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#step-7-initialize-neev-client)    Step 7: Initialize Neev Client
+
+Create `index.js`:
+
+GitBook AssistantAskCopy
+
+```
+import 'dotenv/config';
+import { Neev } from "@neevcloud/sdk";
+
+const neev = new Neev({
+  apiKey: process.env.NEEV_API_KEY,
+  orgId: process.env.NEEV_ORG_ID,
+  projectId: process.env.NEEV_PROJECT_ID,
+});
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#step-8-create-sandbox)    Step 8: Create Sandbox
+
+GitBook AssistantAskCopy
+
+```
+const sandbox = await neev.sandboxes.create({
+  name: "my-agent",
+  sandbox_template_id: "sb-ubuntu-26-04-minimal",
+  region: "as-south-1",
+});
+
+await sandbox.waitUntilReady();
+console.log("Sandbox Ready:", sandbox.id);
+```
+
+`name` \- A user-defined name for your sandbox. This helps you identify it later in the console or via SDK.
+
+`sandbox_template_id` \- Specifies the base environment for the sandbox.
+
+`region` \- Defines the geographic region where the sandbox will be created.
+
+Important: Always wait until the sandbox is in Ready state before using it.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#step-9-run-code-inside-sandbox)    Step 9: Run Code Inside Sandbox
+
+GitBook AssistantAskCopy
+
+```
+await sandbox.files.write(
+  "main.py",
+  "print('Hello from NeevCloud!')"
+);
+
+const result = await sandbox.exec([\
+  "sh",\
+  "-c",\
+  "python3 main.py"\
+]);
+
+console.log(result.stdout);
+```
+
+Expected output:
+
+GitBook AssistantAskCopy
+
+```
+Hello from NeevCloud!
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#step-10-create-snapshot)    Step 10: Create Snapshot
+
+GitBook AssistantAskCopy
+
+```
+const pending = await sandbox.snapshot({ name: "checkpoint" });
+```
+
+Wait until ready:
+
+GitBook AssistantAskCopy
+
+```
+let snap = await neev.sandboxes.getSnapshot(pending.id);
+while (snap.status !== "Ready") {
+  await new Promise(r => setTimeout(r, 2000));
+  snap = await neev.sandboxes.getSnapshot(pending.id);
+}
+console.log("Snapshot Ready:", snap.id);
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#step-11-pause-and-resume)    Step 11: Pause & Resume
+
+Pause sandbox:
+
+GitBook AssistantAskCopy
+
+```
+await sandbox.pause();
+console.log("Sandbox paused");
+```
+
+Resume sandbox:
+
+GitBook AssistantAskCopy
+
+```
+await sandbox.resume();
+await sandbox.waitUntilReady();
+console.log("Sandbox resumed");
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#step-12-delete-sandbox)    Step 12: Delete Sandbox
+
+GitBook AssistantAskCopy
+
+```
+await sandbox.delete();
+console.log("Sandbox deleted");
+```
+
+This action is permanent.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#step-13-run-application)    Step 13: Run Application
+
+GitBook AssistantAskCopy
+
+```
+node index.js
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#step-14-manage-via-neevcloud-console-ui)    Step 14: Manage via NeevCloud Console (UI)
+
+You can also manage sandboxes visually from the NeevCloud Console.
+
+**Navigate to Sandboxes**
+
+Go to: **AI Agents → Sandboxes**
+
+**What you can do in UI**
+
+- View all sandboxes
+
+- Check status (Ready, Paused, etc.)
+
+- See configuration (region, template, resources)
+
+
+**Actions available**
+
+- Refresh
+
+- Pause / Resume
+
+- Delete
+
+
+These directly match SDK methods:
+
+- `sandbox.pause()`
+
+- `sandbox.resume()`
+
+- `sandbox.delete()`
+
+
+**Snapshots in UI**
+
+- Open a sandbox
+
+- Go to Snapshots tab
+
+- Create and manage snapshots
+
+
+**Metrics**
+
+In the Metrics tab, monitor:
+
+- CPU usage
+
+- Memory usage
+
+- Disk usage
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#conclusion)    Conclusion
+
+You have successfully:
+
+- Created a sandbox using NeevCloud SDK
+
+- Executed code inside it
+
+- Managed snapshots
+
+- Controlled lifecycle (pause, resume, delete)
+
+- Used the UI for monitoring and management
+
+
+NeevCloud enables both programmatic and visual control, making development faster and simpler.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk\#additional-resources)    Additional Resources
+
+- [`@neevcloud/sdk` on npm](https://www.npmjs.com/package/@neevcloud/sdk)
+
+
+[PreviousAccess Your First Model API in Minutes](https://docs.ai.neevcloud.com/tutorials/access-your-first-model-api-in-minutes)
+
+Last updated 9 days ago

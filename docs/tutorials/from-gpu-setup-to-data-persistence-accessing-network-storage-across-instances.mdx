@@ -1,0 +1,417 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances.md).
+
+Setting up GPU infrastructure for machine learning workloads is only one part of the workflow. Ensuring that datasets, models, and outputs remain available across different compute sessions is equally critical — especially for research environments.
+
+NeevCloud GPU AI Service simplifies this by providing Network Storage, which remains persistent even if GPU instances are deleted and recreated.
+
+This tutorial demonstrates an end-to-end workflow for provisioning a GPU, uploading data, and verifying persistence across instances.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances\#prerequisites)    Prerequisites
+
+Before you start, make sure you have:
+
+- A NeevCloud account
+
+- An SSH key
+
+- Basic familiarity with terminal commands
+
+- A sample dataset (image/PDF) on your local machine
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances\#step-1-log-in-to-neevcloud-dashboard)    Step 1: Log in to NeevCloud Dashboard
+
+1. Open your browser and navigate to the [NeevCloud Console](https://console.ai.neevcloud.com/).
+
+2. Enter your credentials to log in.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances\#step-2-deploy-rtx-pro-6000-gpu-instance)    Step 2: Deploy RTX PRO 6000 GPU Instance
+
+1. **Select GPU** — Choose NVIDIA RTX PRO 6000 Blackwell Server Edition.
+
+2. **Configure Deployment**
+
+
+
+   - Name: Auto-generated (can be modified)
+
+   - Template: Pytorch Ubuntu 24.04 Template (or any template of your choice)
+
+   - Instance Pricing: On-Demand
+
+   - Networking: Default settings
+
+   - SSH Access: Enable and add your SSH key
+
+
+3. **Configure Storage** — Select Persistent Network Storage (first 100 GB is free to help you get started quickly).
+
+
+> **Note:** Do not select Ephemeral or Local Disk Storage, as they do not retain data after instance deletion.
+
+1. **Pricing Check** — Before launching, review the Pricing Summary to confirm configuration.
+
+2. **Launch** — Click Deploy GPU and wait until the instance status shows Running.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances\#step-3-connect-to-the-gpu-via-ssh)    Step 3: Connect to the GPU via SSH
+
+Navigate to the Instance **Detail View page** from the NeevCloud dashboard.
+
+Copy the SSH command provided there and run it in your terminal:
+
+GitBook AssistantAskCopy
+
+```
+ssh -i ~/.ssh/id_ed25519 root@<IP_ADDRESS> -p 22
+```
+
+> **Note:** If you encounter a "Host key verification failed" error after recreating an instance, run:
+>
+> GitBook AssistantAskCopy
+>
+> ```
+> ssh-keygen -R <IP_ADDRESS>
+> ```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances\#step-4-verify-gpu-configuration)    Step 4: Verify GPU Configuration
+
+Run:
+
+GitBook AssistantAskCopy
+
+```
+nvidia-smi
+```
+
+This confirms:
+
+- GPU availability
+
+- Driver version
+
+- CUDA support
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances\#step-5-access-network-storage)    Step 5: Access Network Storage
+
+From the same SSH session (GPU terminal), navigate to Network Storage:
+
+GitBook AssistantAskCopy
+
+```
+cd /data
+ls
+df -h /data
+```
+
+> **Note:** Network Storage is automatically mounted at `/data`. No manual setup is required.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances\#step-6-set-up-python-virtual-environment-in-network-storage)    Step 6: Set Up Python Virtual Environment in Network Storage
+
+From the same SSH session (GPU terminal), create a project directory:
+
+GitBook AssistantAskCopy
+
+```
+mkdir -p /data/project1/student1
+cd /data/project1/student1
+```
+
+**Explanation:**
+
+- `mkdir -p` → Creates the directory structure (even if parent folders don't exist)
+
+- `/data/project1/student1` → Stores project files inside persistent Network Storage
+
+
+Create a virtual environment:
+
+GitBook AssistantAskCopy
+
+```
+python3 -m venv student1
+```
+
+**Explanation:** Creates an isolated Python environment named `student1` to manage dependencies separately.
+
+Activate the environment:
+
+GitBook AssistantAskCopy
+
+```
+source student1/bin/activate
+```
+
+**Explanation:** Activates the virtual environment so that all installed packages are limited to this environment.
+
+Install dependencies:
+
+GitBook AssistantAskCopy
+
+```
+pip install --upgrade pip
+pip install opencv-python
+```
+
+**Explanation:**
+
+- Upgrades `pip` to the latest version
+
+- Installs OpenCV (`cv2`) for image processing
+
+
+Deactivate when done:
+
+GitBook AssistantAskCopy
+
+```
+deactivate
+```
+
+**Explanation:** Exits the virtual environment and returns to the system Python.
+
+> **Note:** Since the virtual environment is created inside `/data`, all installed dependencies persist even after the GPU instance is deleted and recreated.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances\#step-7-upload-and-verify-dataset)    Step 7: Upload and Verify Dataset
+
+**1\. Upload Dataset (from Local Machine)**
+
+GitBook AssistantAskCopy
+
+```
+scp -i ~/.ssh/id_ed25519 -P 22 ~/Downloads/sample-image.jpg root@<IP_ADDRESS>:/data/
+```
+
+**Explanation:**
+
+- `scp` → Secure Copy command used to transfer files
+
+- `-i ~/.ssh/id_ed25519` → Specifies your SSH private key
+
+- `-P 22` → SSH port
+
+- `~/Downloads/sample-image.jpg` → File path on your local machine
+
+- `root@<IP_ADDRESS>:/data/` → Destination path on the GPU instance
+
+
+> **Note:** Run this command in your local system terminal, not inside the GPU instance.
+
+**2\. Verify Uploaded Data (in GPU Terminal)**
+
+GitBook AssistantAskCopy
+
+```
+cd /data
+ls
+```
+
+You should see `sample-image.jpg` in the `/data` directory.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances\#step-8-use-dataset-with-opencv-cv2)    Step 8: Use Dataset with OpenCV (cv2)
+
+**Activate Environment (in GPU Terminal):**
+
+GitBook AssistantAskCopy
+
+```
+cd /data/project1/student1
+source student1/bin/activate
+```
+
+**Start Python:**
+
+GitBook AssistantAskCopy
+
+```
+python
+```
+
+GitBook AssistantAskCopy
+
+```
+import cv2
+img = cv2.imread('/data/sample-image.jpg')
+print(img.shape)
+```
+
+**Expected Output:**
+
+GitBook AssistantAskCopy
+
+```
+(1254, 1254, 3)
+```
+
+> **Note:**
+>
+> - This confirms that the dataset is successfully uploaded and accessible from `/data`.
+>
+> - It also verifies that the dataset can be directly used in ML workflows.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances\#step-9-delete-gpu-instance)    Step 9: Delete GPU Instance
+
+1. Go to NeevCloud Console
+
+2. Select the running instance
+
+3. Click Delete Instance
+
+
+> **Note:** Do not delete the attached Network Storage.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances\#step-10-recreate-gpu-with-existing-network-storage)    Step 10: Recreate GPU with Existing Network Storage
+
+Deploy a new instance with the same configuration:
+
+- Same GPU
+
+- Same template
+
+
+**Attach Existing Network Storage**
+
+In the Storage section:
+
+1. Select Network Storage as the storage type
+
+2. In the Existing Storage dropdown, select your previously created storage (example: `neev-storage-xxxx (100GB)`)
+
+
+> **Note:** Do not create a new storage volume. Make sure to select the existing storage to retain previously uploaded data and environments.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances\#step-11-verify-data-and-environment-persistence)    Step 11: Verify Data and Environment Persistence
+
+**Connect via SSH:**
+
+GitBook AssistantAskCopy
+
+```
+ssh -i ~/.ssh/id_ed25519 root@<NEW_IP_ADDRESS> -p 22
+```
+
+**Navigate to storage:**
+
+GitBook AssistantAskCopy
+
+```
+cd /data
+ls
+```
+
+You should see previously uploaded files.
+
+**Re-activate Virtual Environment:**
+
+GitBook AssistantAskCopy
+
+```
+cd /data/project1/student1
+source student1/bin/activate
+```
+
+**Re-run OpenCV Code**
+
+Start Python:
+
+GitBook AssistantAskCopy
+
+```
+python
+```
+
+Run:
+
+GitBook AssistantAskCopy
+
+```
+import cv2
+img = cv2.imread('/data/sample-image.jpg')
+print(img.shape)
+```
+
+No reinstallation of dependencies or environment setup was required after recreating the instance.
+
+**Expected Output:**
+
+You should see the same output as before, for example:
+
+GitBook AssistantAskCopy
+
+```
+(1254, 1254, 3)
+```
+
+> **Note:** This confirms that:
+>
+> - The dataset persisted in `/data`
+>
+> - The virtual environment remained intact
+>
+> - Installed dependencies (like OpenCV) are still available
+>
+> - The workflow continues without any reconfiguration
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances\#conclusion)    Conclusion
+
+In this tutorial:
+
+- GPU instance was successfully deployed
+
+- Network Storage was attached and accessed
+
+- Dataset was uploaded and used
+
+- Python virtual environment was created in `/data`
+
+- GPU instance was deleted and recreated
+
+- Data and dependencies persisted across instances
+
+
+Even after deleting and recreating the GPU instance, both datasets and installed dependencies remained available and usable, confirming true persistence across compute instances.
+
+This makes NeevCloud GPU an ideal platform for:
+
+- Academic research
+
+- Multi-user environments
+
+- Long-running ML workflows
+
+
+For more information, refer to the official [NeevCloud documentation](https://docs.ai.neevcloud.com/).
+
+* * *
+
+[PreviousBuilding Custom AI Environments Using Ubuntu 24.04 Template on NeevCloud](https://docs.ai.neevcloud.com/tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud) [NextFine-Tuning Large Language Models Using H2O LLM Studio on NeevCloud GPU](https://docs.ai.neevcloud.com/tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu)
+
+Last updated 1 month ago

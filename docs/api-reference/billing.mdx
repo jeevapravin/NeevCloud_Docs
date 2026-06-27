@@ -1,0 +1,22 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/billing.md).
+
+The Billing API exposes NeevAI's **pricing catalog, usage metering, spending, and wallet** data. Use it to discover how products are priced, to see what an organization has consumed and spent, and to read wallet balances and the ledger of transactions behind them. It is the programmatic counterpart to the billing views in the console.
+
+Monetary amounts are reported in fine-grained units (for example, wallet balances are expressed in micro-dollars) so that per-token and per-second usage can be tracked precisely.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/billing\#what-you-can-do)    What you can do
+
+- **Pricing catalog** — list all products in the catalog, list AI models available for inference with their pricing, and browse price definitions (pricing plans) including the product details they apply to. Fetch a single pricing plan by ID to see its full `price_definitions`.
+
+- **Usage** — retrieve per-model API usage statistics for an organization, aggregated by model.
+
+- **Spending** — read an organization's spending totals (for example, month-to-date in USD).
+
+- **Wallets** — fetch an organization's wallet and balances, and list the wallet transactions (credits and debits) with pagination.
+
+
+Use the interactive reference below to inspect the response schemas and try each endpoint directly.
+
+[PreviousAudio](https://docs.ai.neevcloud.com/api-reference/model-routing/audio) [NextPricing](https://docs.ai.neevcloud.com/api-reference/billing/pricing)
+
+Last updated 11 days ago

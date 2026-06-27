@@ -1,0 +1,146 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/model-routing/audio.md).
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/model-routing/audio\#post-v1-audio-speech)    Convert the text to speech
+
+posthttps://inference.ai.neevcloud.com/v1/audio/speech
+
+This will convert the text to audio which is human understandable and is OpenAI compatible.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+JWT token or API key for authentication.
+
+Header parameters
+
+OrgIDstringOptional
+
+Organization ID is needed if the request is made by using the access token.
+
+ProjectIDstringOptional
+
+Project ID is needed if the request is made by using the access token.
+
+Body
+
+application/json
+
+application/json
+
+Request body for text to speech generation
+
+modelstringRequired
+
+ID of the model to use for audio generation
+
+Example: `TTS`
+
+voicestringRequired
+
+Voice preset for speech generation
+
+Example: `alloy`
+
+inputstringRequired
+
+Text input for audio generation
+
+Example: `Hello world`
+
+response\_formatstring · enumOptional
+
+format of audio generation
+
+Default:`mp3`Possible values:`mp3`
+
+speednumber · float · min: 0.25 · max: 4Optional
+
+Speed of audio translation
+
+Default:`1`
+
+Responses
+
+200
+
+Successful audio generation response
+
+audio/mpeg
+
+string · binaryOptional
+
+400
+
+Bad request
+
+application/json
+
+401
+
+Invalid or missing API Key
+
+application/json
+
+403
+
+Unauthorized access
+
+application/json
+
+429
+
+Too many requests
+
+application/json
+
+500
+
+Internal server error
+
+application/json
+
+post/v1/audio/speech
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /v1/audio/speech HTTP/1.1
+Host: inference.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 87
+
+{
+  "model": "TTS",
+  "voice": "alloy",
+  "input": "Hello world",
+  "response_format": "mp3",
+  "speed": 1
+}
+```
+
+Test it
+
+200
+
+Successful audio generation response
+
+GitBook AssistantAskCopy
+
+```
+binary
+```
+
+[PreviousModels](https://docs.ai.neevcloud.com/api-reference/model-routing/models) [NextBilling API](https://docs.ai.neevcloud.com/api-reference/billing)
+
+Last updated 16 days ago

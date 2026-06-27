@@ -1,0 +1,339 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/tenant/api-keys.md).
+
+API key management endpoints for projects
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/api-keys\#get-api-v1-orgs-org_id-projects-project_id-api-keys)    List API Keys
+
+gethttps://api.ai.neevcloud.com/tenant/api/v1/orgs/{org\_id}/projects/{project\_id}/api-keys
+
+Retrieves a list of API keys for a specific project.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Path parameters
+
+org\_idstringRequired
+
+Organization ID
+
+project\_idstringRequired
+
+The project ID
+
+Query parameters
+
+pageinteger · min: 1Optional
+
+The page number to retrieve.
+
+Default:`1`
+
+limitinteger · min: 1 · max: 100Optional
+
+Number of items per page (defaults to 25 to show all API keys, as projects have a maximum of 25 API keys)
+
+Default:`25`
+
+Responses
+
+200
+
+A list of API keys.
+
+application/json
+
+A response object containing a paginated list of API keys.
+
+dataobject · APIKeyInfo\[\]Required
+
+Array of API key objects
+
+Show properties
+
+paginationobject · PaginationResponseOptional
+
+Show properties
+
+400
+
+The request is invalid.
+
+application/json
+
+401
+
+Unauthorized access.
+
+application/json
+
+404
+
+The project was not found.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+get/api/v1/orgs/{org\_id}/projects/{project\_id}/api-keys
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /tenant/api/v1/orgs/{org_id}/projects/{project_id}/api-keys HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+A list of API keys.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "data": [\
+    {\
+      "id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",\
+      "name": "Production API Key",\
+      "api_key_masked": "sk-nc-kJ...E2xW",\
+      "created_at": "2024-01-01T12:00:00Z",\
+      "resource_type": "model-api",\
+      "last_used_at": "2024-01-01T12:00:00Z",\
+      "request_count": 1\
+    }\
+  ],
+  "pagination": {
+    "total_items": 100,
+    "total_pages": 10,
+    "current_page": 1,
+    "items_per_page": 5
+  }
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/api-keys\#post-api-v1-orgs-org_id-projects-project_id-api-keys)    Create API Key
+
+posthttps://api.ai.neevcloud.com/tenant/api/v1/orgs/{org\_id}/projects/{project\_id}/api-keys
+
+Creates a new API key for a specific project. The API key value will be auto-generated and returned only once in the response.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Path parameters
+
+org\_idstringRequired
+
+Organization ID
+
+project\_idstringRequired
+
+The project ID
+
+Body
+
+application/json
+
+application/json
+
+Request to create a new API key.
+
+namestring · min: 1 · max: 255Required
+
+A descriptive name for the API key.
+
+Example: `Production API Key`
+
+resource\_typestringRequired
+
+Resource type this API key is allowed to access.
+
+Example: `model-api`
+
+Responses
+
+201
+
+The API key was created successfully.
+
+application/json
+
+400
+
+The request payload is invalid.
+
+application/json
+
+401
+
+Unauthorized access.
+
+application/json
+
+404
+
+The project was not found.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+post/api/v1/orgs/{org\_id}/projects/{project\_id}/api-keys
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /tenant/api/v1/orgs/{org_id}/projects/{project_id}/api-keys HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 57
+
+{
+  "name": "Production API Key",
+  "resource_type": "model-api"
+}
+```
+
+Test it
+
+201
+
+The API key was created successfully.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "name": "Production API Key",
+  "api_key": "sk-nc-v2-kJ8h3mN9pQ2wX5yR7tV1cB4nM6lK0fG8hD3sA9zE2xW",
+  "created_at": "2024-01-01T12:00:00Z",
+  "resource_type": "model-api"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/api-keys\#delete-api-v1-orgs-org_id-projects-project_id-api-keys-api_key_id)    Delete API Key
+
+deletehttps://api.ai.neevcloud.com/tenant/api/v1/orgs/{org\_id}/projects/{project\_id}/api-keys/{api\_key\_id}
+
+Soft deletes an API key by setting the deleted\_at timestamp. The API key can no longer be used for authentication after deletion.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Path parameters
+
+org\_idstringRequired
+
+Organization ID
+
+project\_idstringRequired
+
+The project ID
+
+api\_key\_idstring · uuidRequired
+
+The API key ID
+
+Responses
+
+204
+
+The API key was deleted successfully.
+
+400
+
+The request is invalid.
+
+application/json
+
+401
+
+Unauthorized access.
+
+application/json
+
+404
+
+The API key was not found.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+delete/api/v1/orgs/{org\_id}/projects/{project\_id}/api-keys/{api\_key\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+DELETE /tenant/api/v1/orgs/{org_id}/projects/{project_id}/api-keys/{api_key_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+204
+
+The API key was deleted successfully.
+
+```
+No content
+```
+
+[PreviousProject Members](https://docs.ai.neevcloud.com/api-reference/tenant/project-members) [NextPersonal Access Tokens](https://docs.ai.neevcloud.com/api-reference/tenant/personal-access-tokens)
+
+Last updated 16 days ago

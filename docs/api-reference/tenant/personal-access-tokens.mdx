@@ -1,0 +1,314 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/tenant/personal-access-tokens.md).
+
+Personal access token (PAT) management endpoints for users within an organization
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/personal-access-tokens\#get-api-v1-users-me-pats)    List the caller's PATs across all organizations (masked).
+
+gethttps://api.ai.neevcloud.com/tenant/api/v1/users/me/pats
+
+List the caller's active (non-revoked) PATs across every organization they belong to. PATs are owned by the user, so this profile route is org-agnostic; each item carries its own `org_id` so the caller can tell which org a PAT is bound to. Revoked tokens are not returned. The bearer value is never returned; only a masked prefix is shown. Endpoint is gated by the `pat.api.enabled` feature flag.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Query parameters
+
+org\_idstringOptional
+
+Optional. When set, returns only the caller's PATs bound to this organization. When omitted, returns the caller's PATs across all organizations they belong to.
+
+limitinteger · min: 1 · max: 100Optional
+
+Number of items per page.
+
+Default:`25`
+
+offsetintegerOptional
+
+Number of items to skip.
+
+Default:`0`
+
+Responses
+
+200
+
+A page of the caller's PATs across all organizations.
+
+application/json
+
+A response object containing a paginated list of PATs.
+
+itemsobject · PATInfo\[\]Required
+
+Array of PAT info objects.
+
+Show properties
+
+totalintegerRequired
+
+Total number of PATs matching the query (across all pages).
+
+Example: `3`
+
+401
+
+Missing or invalid authentication token.
+
+application/json
+
+404
+
+PAT feature is disabled.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+get/api/v1/users/me/pats
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /tenant/api/v1/users/me/pats HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+A page of the caller's PATs across all organizations.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "items": [\
+    {\
+      "id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",\
+      "org_id": "org-acme",\
+      "name": "ci-laptop",\
+      "prefix": "pat-nc-01HX5…",\
+      "created_at": "2026-05-20T12:00:00Z",\
+      "expires_at": "2026-08-18T12:00:00Z",\
+      "revoked_at": null\
+    }\
+  ],
+  "total": 3
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/personal-access-tokens\#post-api-v1-users-me-pats)    Create a personal access token bound to an organization.
+
+posthttps://api.ai.neevcloud.com/tenant/api/v1/users/me/pats
+
+Issue a new platform PAT owned by the calling user and bound to the organization named in the request body (the caller must be a member of it). PATs live under the user's profile, so this route is org-agnostic and the target org is supplied in the body rather than the path. The plaintext bearer is returned exactly once in the response and cannot be retrieved later. Endpoint is gated by the `pat.api.enabled` feature flag.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Body
+
+application/json
+
+application/json
+
+Request to create a new personal access token.
+
+org\_idstring · min: 1Required
+
+ID of the organization the PAT is bound to. The caller must be a member of this organization. The PAT can only act within this org.
+
+Example: `org-acme`
+
+namestring · min: 1 · max: 64Required
+
+Human-friendly label for the PAT.
+
+Example: `ci-laptop`
+
+expires\_in\_daysinteger · min: 1 · max: 90Optional
+
+Lifetime of the PAT in days. Defaults to 90.
+
+Example: `30`
+
+Responses
+
+201
+
+PAT created; bearer returned exactly once.
+
+application/json
+
+400
+
+The request payload is invalid.
+
+application/json
+
+401
+
+Missing or invalid authentication token.
+
+application/json
+
+403
+
+Caller is not a member of the organization.
+
+application/json
+
+404
+
+PAT feature is disabled.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+post/api/v1/users/me/pats
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /tenant/api/v1/users/me/pats HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 61
+
+{
+  "org_id": "org-acme",
+  "name": "ci-laptop",
+  "expires_in_days": 30
+}
+```
+
+Test it
+
+201
+
+PAT created; bearer returned exactly once.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "name": "ci-laptop",
+  "bearer": "pat-nc-01HX5MZRZG0001-AQIDBAUGBwgJCgsMDQ4PEA",
+  "prefix": "pat-nc-01HX5…",
+  "created_at": "2026-05-20T12:00:00Z",
+  "expires_at": "2026-08-18T12:00:00Z"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/personal-access-tokens\#delete-api-v1-users-me-pats-pat_id)    Revoke a PAT (soft delete).
+
+deletehttps://api.ai.neevcloud.com/tenant/api/v1/users/me/pats/{pat\_id}
+
+Revoke a previously issued PAT the caller owns. PATs are owned by the user, so revocation is org-agnostic and gated on caller-is-owner only. Revocation is a soft delete (sets `revoked_at`); subsequent verification attempts will fail. Endpoint is gated by the `pat.api.enabled` feature flag.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Path parameters
+
+pat\_idstring · uuidRequired
+
+The PAT ID
+
+Responses
+
+204
+
+The PAT was revoked successfully.
+
+401
+
+Missing or invalid authentication token.
+
+application/json
+
+404
+
+PAT not found, caller is not the owner, or feature disabled.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+delete/api/v1/users/me/pats/{pat\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+DELETE /tenant/api/v1/users/me/pats/{pat_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+204
+
+The PAT was revoked successfully.
+
+```
+No content
+```
+
+[PreviousAPI Keys](https://docs.ai.neevcloud.com/api-reference/tenant/api-keys) [NextReferrals](https://docs.ai.neevcloud.com/api-reference/tenant/referrals)
+
+Last updated 16 days ago

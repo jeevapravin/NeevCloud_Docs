@@ -1,0 +1,235 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/tutorials/send-an-inference-request-using-neevcloud-model-api.md).
+
+The NeevCloud **Model API** allows you to send prompts to powerful AI models without deploying or managing GPUs.
+
+Instead of provisioning infrastructure, you simply send an HTTP request to a model endpoint and receive a generated response. The GPU compute, scaling, and optimization are fully managed by NeevCloud.
+
+In this tutorial, we demonstrate how to use the Model API to send an inference request using Python.
+
+You can also send inference requests using JavaScript, cURL, or any language capable of making HTTP requests.
+
+This setup provides a seamless experience where you will write a small script on your local machine, send a request to the API, and the AI model running on NeevCloud returns a response in seconds.
+
+This guide provides step-by-step instructions to use the **NeevCloud Model API** for sending inference requests.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/send-an-inference-request-using-neevcloud-model-api\#prerequisites)    Prerequisites
+
+Make sure you have:
+
+- A NeevCloud account and access to the [NeevCloud Console](https://console.ai.neevcloud.com/)
+
+- An API Key (generated from the console)
+
+- Python 3.8+ installed
+
+- The OpenAI Python SDK installed
+
+- Install the OpenAI SDK if needed:
+
+
+GitBook AssistantAskCopy
+
+```
+pip3 install openai
+```
+
+You are ready once Python and the OpenAI SDK are installed.
+
+For more details on setting up your account, generating API keys, and understanding the AI Inference workflow, refer to the [NeevCloud AI Inference Documentation](https://docs.ai.neevcloud.com/ai-inference/overview)
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/send-an-inference-request-using-neevcloud-model-api\#step-1-log-in-to-neevcloud-dashboard)    Step 1: Log in to NeevCloud Dashboard
+
+1. Open your browser and go to [NeevCloud Console](https://console.ai.neevcloud.com/).
+
+2. Enter your credentials to log in.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/send-an-inference-request-using-neevcloud-model-api\#step-2-navigate-to-model-api-and-retrieve-endpoint)    Step 2: Navigate to Model API and Retrieve Endpoint
+
+1. Go to **AI Inference → Model API**.
+
+2. Select the model you want to use (for example: gpt-oss-120b)
+
+3. Click **View Endpoint**.
+
+
+You will see:
+
+- The API Endpoint URL
+
+- A Create API Key button
+
+- Quick Start examples (cURL, Python, JS)
+
+
+Copy the API Endpoint URL.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/send-an-inference-request-using-neevcloud-model-api\#step-3-create-an-api-key)    Step 3: Create an API Key
+
+On the same View Endpoint screen:
+
+1. Click Create API Key.
+
+2. Generate the key.
+
+3. Copy and securely store it.
+
+
+You can also use an existing API key if already created (under Security → API Keys).
+
+**Note**: Keep your API key private and do not expose it in public repositories.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/send-an-inference-request-using-neevcloud-model-api\#step-4-create-a-python-test-script)    Step 4: Create a Python Test Script
+
+Create a file called:
+
+GitBook AssistantAskCopy
+
+```
+inference.py
+```
+
+Add the following code:
+
+GitBook AssistantAskCopy
+
+```
+from openai import OpenAI
+client = OpenAI(
+    api_key="your_api_key_here",
+    base_url="PASTE_YOUR_MODEL_ENDPOINT_HERE"
+)
+response = client.chat.completions.create(
+    model="gpt-oss-120b",  # Replace with your selected model
+    messages=[\
+        {"role": "system", "content": "You are a helpful assistant."},\
+        {"role": "user", "content": "Explain inference API design."}\
+    ],
+    max_tokens=100,
+    temperature=0.7
+)
+print(response.choices[0].message.content)
+```
+
+Replace:
+
+`your_api_key_here` with your actual API key
+
+`PASTE_YOUR_MODEL_ENDPOINT_HERE` with the endpoint URL copied from the console
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/send-an-inference-request-using-neevcloud-model-api\#understanding-the-payload)    Understanding the Payload
+
+- `model` – Specifies which AI model to use (e.g., `gpt-oss-120b`)
+
+- `messages` – A list of conversation messages:
+
+
+
+  - `role`: `"system"`, `"user"`, or `"assistant"`
+
+  - `content`: The text sent to the model
+
+
+- `max_tokens` – Maximum number of tokens the model can generate
+
+- `temperature` – Controls randomness in output (0 = deterministic, higher = more creative)
+
+
+**How it works:** The client sends the `model` and `messages` to the API endpoint, which generates a response according to your instructions.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/send-an-inference-request-using-neevcloud-model-api\#step-5-run-the-script)    Step 5: Run the Script
+
+From your terminal:
+
+GitBook AssistantAskCopy
+
+```
+python3 inference.py
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/send-an-inference-request-using-neevcloud-model-api\#step-6-verifying-the-response)    Step 6: Verifying the Response
+
+If successful, you will see the model-generated output printed in your terminal, for example:
+
+GitBook AssistantAskCopy
+
+```
+GPU inference is the process of using a trained AI model to generate predictions or responses efficiently using GPU acceleration...
+```
+
+The generated response is accessed via:
+
+GitBook AssistantAskCopy
+
+```
+response.choices[0].message.content
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/send-an-inference-request-using-neevcloud-model-api\#why-this-approach-is-recommended)    Why This Approach Is Recommended
+
+Using the NeevCloud Model API provides:
+
+- Instant scalability
+
+- Production-ready endpoints
+
+- Easy integration into applications
+
+- No GPU deployment required
+
+- No infrastructure management
+
+
+It is ideal for:
+
+- Chat applications
+
+- AI-powered automation
+
+- Backend AI services
+
+- Rapid prototyping
+
+- Enterprise integrations
+
+
+This is the recommended approach when you want fast AI access without managing GPU infrastructure.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/send-an-inference-request-using-neevcloud-model-api\#conclusion)    Conclusion
+
+You have successfully:
+
+- Generated an API key
+
+- Selected a model
+
+- Copied the endpoint
+
+- Sent an inference request
+
+- Received a model-generated response
+
+
+[NeevCloud Model API](https://docs.ai.neevcloud.com/ai-inference/overview-1/getting-started) enables simple, scalable, and production-ready AI inference with just a few lines of code.
+
+[PreviousDeploy PyTorch on NeevCloud GPU and Run Experiments in Jupyter Notebook](https://docs.ai.neevcloud.com/tutorials/deploy-pytorch-neevcloud-gpu-jupyter) [NextRunning TensorFlow CUDA Template on NeevCloud GPU](https://docs.ai.neevcloud.com/tutorials/running-tensorflow-cuda-template-on-neevcloud-gpu)
+
+Last updated 2 months ago

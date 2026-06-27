@@ -1,0 +1,28 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/tenant.md).
+
+The Tenant API is the identity and account-management layer of the NeevAI platform. It handles everything that happens before you provision GPUs or call a model: authenticating users, organizing them into organizations and projects, managing team membership, and issuing the API keys that authorize every other NeevAI service.
+
+The `access_token` returned by `POST /api/v1/auth/login` is the credential used across the entire platform — the same token authenticates the Tenant, AI Runtime (GPU Instance), and Dedicated Model Deployment APIs.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant\#what-you-can-do)    What you can do
+
+- **Authentication & sessions** — sign up, log in, log out, refresh access tokens, and run the full password-reset flow (`forgot-password` / `reset-password`).
+
+- **Account verification** — verify email and phone, add a phone number, and resend verification codes.
+
+- **User profile** — fetch the current user (`/users/me`), change the password, and delete the account.
+
+- **Organizations** — list the organizations you belong to, read and update organization details, and manage organization members (add / list / remove).
+
+- **Projects** — create and list projects within an organization, read and update a project, and manage per-project membership.
+
+- **API keys** — create, list, and revoke the project-scoped API keys that authorize storage, runtime, and inference calls.
+
+- **Referrals** — view an organization's referral records.
+
+
+Use the interactive reference below to inspect request and response schemas and try each endpoint directly.
+
+[PreviousOverview](https://docs.ai.neevcloud.com/api-reference) [NextAuthentication](https://docs.ai.neevcloud.com/api-reference/tenant/authentication)
+
+Last updated 11 days ago

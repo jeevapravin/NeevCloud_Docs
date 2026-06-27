@@ -1,0 +1,207 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/agentic-studio/getting-started.md).
+
+This page walks you through everything you need to know before creating your first sandbox on Agentic Studio. Follow these sections in order and you will have a running sandbox ready for your AI agent workloads within minutes.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/getting-started\#prerequisites)    Prerequisites
+
+- A NeevCloud account with billing configured and sufficient wallet balance
+
+- Your API key, Organization ID, and Project ID from the NeevCloud console
+
+- Node.js 18+, Bun, or Deno installed (for TypeScript/JavaScript)
+
+- Python 3.10+ installed (for Python)
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/getting-started\#how-sandboxes-work)    How Sandboxes Work
+
+A sandbox is a secure, isolated compute environment that runs on NeevCloud infrastructure. Each sandbox is provisioned from a base template, assigned dedicated CPU, memory, and disk resources, and runs in a single region.
+
+There are a few important behaviors to understand before you start:
+
+**Provisioning is asynchronous.** When you create a sandbox, it does not start immediately. It first enters a **Pending** state while the platform provisions the environment. It automatically transitions to **Ready** once provisioning is complete. Always wait for the sandbox to be Ready before running any commands or file operations on it.
+
+**Billing is compute-based.** You are billed for the time your sandbox is in the Ready state. If you need to stop billing temporarily without losing your work, you can Pause the sandbox. Pausing halts compute billing while preserving the disk and all files on it.
+
+**Internet access is off by default.** A sandbox cannot reach the internet unless you explicitly enable internet access during creation. Enable it only if your agent workload needs to make outbound HTTP calls.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/getting-started\#sandbox-lifecycle)    Sandbox Lifecycle
+
+Phase
+
+What it means
+
+**Pending**
+
+Sandbox is being provisioned. Wait for Ready before connecting.
+
+**Ready**
+
+Sandbox is running and reachable. Billing is active.
+
+**Paused**
+
+Compute is stopped. Disk is preserved. Billing is paused.
+
+**Snapshot**
+
+Point-in-time capture of filesystem state.
+
+**Fork**
+
+Create a new sandbox from current state.
+
+**Restore**
+
+Brings the sandbox back to its earlier saved state.
+
+**Deleted**
+
+Sandbox and all data are permanently removed. Cannot be undone.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/getting-started\#choosing-a-template)    Choosing a Template
+
+Every sandbox starts from a template that defines the base operating system and pre-installed tooling available when the sandbox boots.
+
+The available templates are documented in the [Overview](https://github.com/NeevCloudAI/neevaiplatform-userdocs/blob/main/product_docs/overview.md) page. For most workloads, we recommend using `ubuntu-26.04-minimal`, which provides a general-purpose environment suitable for AI agents, code execution, and API integrations.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/getting-started\#choosing-your-resources)    Choosing Your Resources
+
+Resource
+
+Default
+
+Range
+
+vCPUs
+
+1
+
+0.5 – 8
+
+Memory
+
+2 GB
+
+1 – 16 GB
+
+Disk
+
+10 GB
+
+10 – 100 GB
+
+Start with the defaults for your first sandbox. Resource configuration is fixed at creation time — if you need more resources later, create a new sandbox with the updated configuration.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/getting-started\#install-the-sdk)    Install the SDK
+
+NeevCloud provides official SDKs for both TypeScript and Python. Choose the SDK that best fits your application stack.
+
+TypeScript / JavaScript
+
+Python
+
+GitBook AssistantAskCopy
+
+```
+npm install @neevcloud/sdk
+```
+
+GitBook AssistantAskCopy
+
+```
+pip install neevai
+```
+
+Supports Node.js 18+, Bun, Deno, and edge runtimes with global `fetch` (TypeScript/JavaScript). Python client supports Python 3.10+ with both synchronous (`NeevAI`) and asynchronous (`AsyncNeevAI`) clients.
+
+> For installation instructions, examples, and the complete Agent Service API documentation, see: [https://docs.ai.neevcloud.com/api-reference/ai-agent](https://docs.ai.neevcloud.com/api-reference/ai-agent)
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/getting-started\#set-your-credentials)    Set Your Credentials
+
+TypeScript / JavaScript
+
+Python
+
+GitBook AssistantAskCopy
+
+```
+export NEEV_API_KEY=your-api-key
+export NEEV_ORG_ID=your-org-id
+export NEEV_PROJECT_ID=your-project-id
+```
+
+GitBook AssistantAskCopy
+
+```
+export NEEVCLOUD_API_KEY=your-api-key
+export NEEVCLOUD_ORG_ID=your-org-id
+export NEEVCLOUD_PROJECT_ID=your-project-id
+export NEEVCLOUD_REGION=as-south-1
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/getting-started\#create-your-first-sandbox)    Create Your First Sandbox
+
+TypeScript / JavaScript
+
+Python
+
+GitBook AssistantAskCopy
+
+```
+import { Neev } from "@neevcloud/sdk";
+
+const neev = new Neev({
+  apiKey: process.env.NEEV_API_KEY,
+  orgId: process.env.NEEV_ORG_ID,
+  projectId: process.env.NEEV_PROJECT_ID,
+});
+
+const sandbox = await neev.sandboxes.create({
+  name: "my-agent",
+  region: "as-south-1",
+  sandbox_template_id: "sb-ubuntu-26-04-minimal",
+});
+
+await sandbox.waitUntilReady();
+console.log(sandbox.id, sandbox.phase); // Ready
+```
+
+GitBook AssistantAskCopy
+
+```
+from neevai import NeevAI
+
+with NeevAI() as client:
+    sandbox = client.sandboxes.create({
+        "name": "my-agent",
+        "region": "as-south-1",
+        "sandbox_template_id": "sb-ubuntu-26-04-minimal",
+    })
+    sandbox.wait_until_ready()
+    print(sandbox.id, sandbox.phase)  # Ready
+```
+
+> **Note:** Always call `waitUntilReady()` after creating a sandbox. It polls the sandbox `phase` until it transitions to `Ready`. Only then is it safe to run commands or perform file operations.
+
+* * *
+
+[PreviousOverview](https://docs.ai.neevcloud.com/agentic-studio/overview) [NextCreate Pause Delete Sandbox](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox)
+
+Last updated 10 days ago

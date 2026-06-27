@@ -1,0 +1,39 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/ai-inference/overview-2/prompt-editor.md).
+
+The **Prompt Editor** is your primary interface for interacting with the model. This section explains how to use it effectively and what to expect during execution.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-2/prompt-editor\#entering-your-query)    Entering Your Query
+
+The prompt editor accepts your input query or instruction. This is what the model will respond to, operating within the constraints defined by your system prompt and configuration parameters.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-2/prompt-editor\#effective-prompting-techniques)    Effective Prompting Techniques
+
+- **Be clear and specific**: Instead of 'Tell me about machine learning,' try `'Explain the difference between supervised and unsupervised machine learning, with examples of each.'`
+
+- **Provide context when needed**: If your question builds on domain-specific knowledge, include that context. For example, `'Given a neural network with 3 hidden layers...'` establishes the scenario.
+
+- **Break down complex requests**: If you need multi-step reasoning, explicitly outline the steps: `'First, explain X. Then, describe how Y relates to X. Finally, compare both to Z.'`
+
+- **Specify output constraints**: If you need a particular format, state it explicitly: `'Provide your answer in a numbered list'` or `'Respond in valid JSON format.'`
+
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-2/prompt-editor\#running-inference)    Running Inference
+
+When you click the **Run Inference** button, the system initiates the model execution pipeline. Understanding what happens during this process helps you interpret results and troubleshoot issues.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-2/prompt-editor\#execution-pipeline)    Execution Pipeline
+
+1. **Tokenization**: Your input text (system prompt plus user query) is converted into tokens using the model's tokenizer. This is why character count does not directly map to token count.
+
+2. **Context preparation**: The tokenized input is formatted according to the model's expected input structure, which may include special tokens or formatting markers.
+
+3. **Model loading (if needed)**: If the selected model is not already in memory, the system loads the model weights onto the GPU. This step introduces latency on first execution.
+
+4. **Inference execution**: The model processes your input and generates tokens one at a time (autoregressive generation) until reaching a stop condition.
+
+5. **Response delivery**: Generated tokens are decoded back into text and streamed to the output panel as they are produced.
+
+
+[PreviousConfiguration Panel](https://docs.ai.neevcloud.com/ai-inference/overview-2/config-panel) [NextPerformance Metrics](https://docs.ai.neevcloud.com/ai-inference/overview-2/performance-metrics)
+
+Last updated 4 months ago

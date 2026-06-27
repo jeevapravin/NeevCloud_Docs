@@ -1,0 +1,20 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/model-routing.md).
+
+The Model Routing API is NeevAI's **serverless, OpenAI-compatible inference gateway**. It routes your requests to a shared catalog of hosted models, so you can run chat completions, list available models, and generate speech without provisioning or managing any GPU infrastructure yourself. Because the API mirrors the OpenAI request and response format, most existing OpenAI SDKs and tools work by simply changing the base URL and API key.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/model-routing\#what-you-can-do)    What you can do
+
+- **Chat completions** — `POST /v1/chat/completions` for single-turn or multi-turn conversations, with support for both streamed and non-streamed responses, following OpenAI's request schema.
+
+- **List models** — `GET /v1/models` to discover the models available for routing, returned in OpenAI-style list format.
+
+- **Retrieve a model** — `GET /v1/models/{model_id}` to fetch a single model's descriptor.
+
+- **Text to speech** — `POST /v1/audio/speech` to synthesize audio from text.
+
+
+Use the interactive reference below to inspect the request and response schemas and to try each endpoint directly.
+
+[PreviousCatalog](https://docs.ai.neevcloud.com/api-reference/dedicated-models/catalog) [NextChat](https://docs.ai.neevcloud.com/api-reference/model-routing/chat)
+
+Last updated 11 days ago

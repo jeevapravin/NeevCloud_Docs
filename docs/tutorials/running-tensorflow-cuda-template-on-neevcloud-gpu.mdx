@@ -1,0 +1,264 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/tutorials/running-tensorflow-cuda-template-on-neevcloud-gpu.md).
+
+Setting up a GPU environment for TensorFlow manually can be complex. It requires installing compatible NVIDIA drivers, CUDA, cuDNN, and a GPU-enabled TensorFlow build. Version mismatches or incorrect configurations often prevent TensorFlow from detecting the GPU properly.
+
+The TensorFlow CUDA Template on NeevCloud removes this complexity by providing a pre-configured environment with drivers, CUDA, cuDNN, and TensorFlow already optimized and ready to use.
+
+This tutorial shows you how to deploy a GPU instance using the TensorFlow CUDA Template on NeevCloud and run deep learning training end to end.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-tensorflow-cuda-template-on-neevcloud-gpu\#prerequisites)    Prerequisites
+
+Before you start, make sure you have:
+
+- A NeevCloud account
+
+- Basic knowledge of Jupytor Notebook
+
+- An SSH key
+
+
+No prior TensorFlow GPU setup experience is required.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-tensorflow-cuda-template-on-neevcloud-gpu\#step-1-log-in-to-neevcloud-dashboard)    Step 1: Log in to NeevCloud Dashboard
+
+1. Open your browser and go to [NeevCloud Console](https://console.ai.neevcloud.com/).
+
+2. Enter your credentials to log in.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-tensorflow-cuda-template-on-neevcloud-gpu\#step-2-deploy-tensorflow-cuda-template)    Step 2: Deploy TensorFlow CUDA Template
+
+1. **Select GPU**\- Choose the GPU instance you want to deploy for your TensorFlow workload(e.g., NVIDIA A30).
+
+2. **Configure Deployment**
+
+
+
+   - **Name:** Auto-generated (e.g., neev-gpu-177). You can leave it as is or edit if needed.
+
+   - **Template:** Select **TensorFlow CUDA Template**
+
+   - **Instance Pricing:** Choose On-Demand.
+
+   - **Networking:** Default settings are sufficient
+
+   - **SSH Access:** Enable and add your SSH key
+
+
+3. **Configure Storage**\- Select **Ephemeral Storage**
+
+4. **Pricing Check**\- Before launching, review the Pricing Summary. This helps avoid unexpected charges
+
+5. **Launch**\- Click Deploy GPU and wait for the instance to show **Running** status
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-tensorflow-cuda-template-on-neevcloud-gpu\#step-3-optional-verify-gpu-via-ssh)    Step 3: Optional – Verify GPU via SSH
+
+Connect using SSH:
+
+GitBook AssistantAskCopy
+
+```
+ssh root@<IP_ADDRESS>
+```
+
+Verify GPU availability:
+
+GitBook AssistantAskCopy
+
+```
+nvidia-smi
+```
+
+You should see your GPU listed along with memory and driver information.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-tensorflow-cuda-template-on-neevcloud-gpu\#step-4-access-jupyter-notebook-on-neevcloud)    Step 4: Access Jupyter Notebook on NeevCloud
+
+1. Go to the Detail View page of the recently deployed TensorFlow Instance and click "Open in Browser".
+
+2. Enter the default password.
+
+3. You will use Jupyter Notebook to verify TensorFlow and run training.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-tensorflow-cuda-template-on-neevcloud-gpu\#step-5-verify-tensorflow-installation-in-jupyter-notebook)    Step 5: Verify TensorFlow Installation in Jupyter Notebook
+
+The TensorFlow CUDA Template already includes a GPU-enabled TensorFlow installation. Open a new Python notebook and run the following cells.
+
+**Check TensorFlow Version**
+
+GitBook AssistantAskCopy
+
+```
+import tensorflow as tf
+print("TensorFlow Version:", tf.__version__)
+```
+
+**Verify GPU Detection**
+
+GitBook AssistantAskCopy
+
+```
+print("Available GPUs:", tf.config.list_physical_devices('GPU'))
+```
+
+If a GPU device is listed, the environment is correctly configured.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-tensorflow-cuda-template-on-neevcloud-gpu\#step-6-run-a-cnn-training-example-in-jupyter-notebook)    Step 6: Run a CNN Training Example in Jupyter Notebook
+
+In JupyterLab, select Python 3 Notebook and run the following code:
+
+GitBook AssistantAskCopy
+
+```
+import tensorflow as tf
+# Load and prepare MNIST dataset
+(x_train, y_train), _ = tf.keras.datasets.mnist.load_data()
+x_train = x_train.reshape(-1, 28, 28, 1) / 255.0
+# Define CNN model
+model = tf.keras.Sequential([\
+    tf.keras.layers.Conv2D(32, (3,3), activation='relu', input_shape=(28,28,1)),\
+    tf.keras.layers.MaxPooling2D(),\
+    tf.keras.layers.Flatten(),\
+    tf.keras.layers.Dense(10, activation='softmax')\
+])
+# Compile and train
+model.compile(optimizer='adam',
+              loss='sparse_categorical_crossentropy',
+              metrics=['accuracy'])
+model.fit(x_train, y_train, epochs=3, batch_size=128)
+```
+
+**Code Explanation**
+
+- `mnist.load_data()` loads the MNIST dataset of handwritten digits (0–9).
+
+- `reshape(-1, 28, 28, 1)` formats images for CNN input (28×28 grayscale).
+
+- `/255.0` normalizes pixel values for better training stability.
+
+
+**Model Architecture**
+
+- `Conv2D(32, (3,3))` extracts spatial features using 32 filters.
+
+- `MaxPooling2D()` reduces dimensions while keeping important features.
+
+- `Flatten()` converts feature maps into a 1D vector.
+
+- `Dense(10, activation='softmax')` outputs probabilities for 10 digit classes.
+
+
+**Training**
+
+- `optimizer='adam'` → Efficient gradient optimizer.
+
+- `sparse_categorical_crossentropy` → Suitable for multi-class classification.
+
+- `epochs=3` → Trains the dataset 3 times.
+
+- `batch_size=128` → Processes 128 samples per step for faster GPU training.
+
+
+**Expected Output**
+
+You will see output similar to:
+
+GitBook AssistantAskCopy
+
+```
+Epoch 1/3
+469/469 - loss: 0.35 - accuracy: 0.90
+Epoch 2/3
+469/469 - loss: 0.13 - accuracy: 0.96
+Epoch 3/3
+469/469 - loss: 0.08 - accuracy: 0.97
+```
+
+- `loss` → Model error (lower is better)
+
+- `accuracy` → Correct prediction percentage (~97–98%)
+
+
+You may see CUDA warnings like `'+ptx85' is not a recognized feature`. These are normal and do not affect training.
+
+This confirms TensorFlow and GPU acceleration are working correctly.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-tensorflow-cuda-template-on-neevcloud-gpu\#step-7-monitor-gpu-usage)    Step 7: Monitor GPU Usage
+
+Open another SSH session and run:
+
+GitBook AssistantAskCopy
+
+```
+watch -n 1 nvidia-smi
+```
+
+Or check GPU usage in the NeevCloud console dashboard.
+
+What to look for:
+
+- GPU utilization %
+
+- Memory usage
+
+- Power consumption
+
+- Performance state P0
+
+
+This confirms the model is training on the GPU.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-tensorflow-cuda-template-on-neevcloud-gpu\#step-8-cleanup-delete-gpu-instance)    Step 8: Cleanup – Delete GPU Instance
+
+To avoid billing charges:
+
+1. Go to GPU AI Service
+
+2. Select the running GPU instance
+
+3. Click Delete Instance
+
+4. Confirm the deletion
+
+
+This safely deletes the instance and stops billing.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-tensorflow-cuda-template-on-neevcloud-gpu\#conclusion)    Conclusion
+
+- TensorFlow CUDA Template on NeevCloud was successfully deployed.
+
+- TensorFlow and GPU configuration were verified inside Jupyter Notebook.
+
+- CNN model training confirmed GPU acceleration.
+
+- The environment is ready for larger AI/ML workloads.
+
+
+For more information on AI templates, refer to the [official NeevCloud documentation](https://docs.ai.neevcloud.com/)
+
+* * *
+
+[PreviousHow to Send an Inference Request Using NeevCloud Model API](https://docs.ai.neevcloud.com/tutorials/send-an-inference-request-using-neevcloud-model-api) [NextRunning Local LLMs Using Ollama and Open WebUI on NeevCloud GPU](https://docs.ai.neevcloud.com/tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu)
+
+Last updated 2 months ago

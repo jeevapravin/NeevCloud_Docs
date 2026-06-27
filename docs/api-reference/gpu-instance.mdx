@@ -1,0 +1,20 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/gpu-instance.md).
+
+The GPU Instance API creates and manages **GPU Instances** (also called AI Runtimes) — container-based compute environments backed by one or more GPUs. A GPU Instance is ideal for interactive and GPU-accelerated workloads such as Jupyter notebooks, model fine-tuning, custom inference servers, or any application you want to run inside your own container.
+
+GPU Instances are launched from **Templates**: pre-built container configurations that bundle a base image, exposed applications (e.g. JupyterLab, SSH), and optional default environment variables. NeevAI publishes a curated catalog of **Platform Templates**, and organizations can register **Custom Templates** built from their own private images to standardize a team's environment. Once an instance reaches `Running`, you connect to it through the browser (Jupyter, custom UIs) or over SSH, and you can attach Network Volumes for persistent storage.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/gpu-instance\#what-you-can-do)    What you can do
+
+- **GPU Instances** — create an instance on a chosen GPU configuration (for example, JupyterLab on 1× H200, or a custom training container on 4× H200 with persistent storage), list instances and their states, fetch a single instance's access details, read utilization metrics, and delete an instance.
+
+- **Platform Templates** — browse NeevAI's curated template catalog and fetch a template by ID. Use a template's `id` as the `templateID` when creating an instance.
+
+- **Custom Templates** — create organization-scoped templates from your own private container images, list them, fetch one by ID, and delete them.
+
+
+Use the interactive reference below to inspect the create payloads, status fields, and response schemas, and to try each endpoint directly.
+
+[PreviousNetwork Volumes](https://docs.ai.neevcloud.com/api-reference/storage/network-volumes) [NextAIRuntime](https://docs.ai.neevcloud.com/api-reference/gpu-instance/airuntime)
+
+Last updated 11 days ago

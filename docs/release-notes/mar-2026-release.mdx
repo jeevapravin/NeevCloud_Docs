@@ -1,0 +1,121 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/release-notes/mar-2026-release.md).
+
+**Release Type:** Patch Release
+
+**Release Version:** v0.3.0
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#gpu-ai-service)    GPU AI Service
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#new-features)    New Features
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#enhanced-gpu-visibility)    Enhanced GPU Visibility
+
+Managing GPU resources just got clearer. The GPU view has been redesigned to show available and unavailable GPUs in two separate, distinct sections.
+
+Previously, all GPUs were listed together, making it difficult to quickly identify what was ready to use. Now, when you open the GPU deployment flow, you can immediately see which GPUs are available for deployment and which ones are currently unavailable, without having to scan through the entire list. This is especially helpful when you are planning workloads or trying to spin up instances quickly.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#bug-fixes)    Bug Fixes
+
+- **Model API Playground balance deduction fix:** There was an issue where, if your account balance was very close to zero, usage charges from the Model API Playground were not being deducted correctly. This could cause confusion between your actual balance and what was displayed. This has now been fixed — deductions work accurately regardless of how low your balance is, so you always have a true picture of your remaining credits.
+
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#known-issues)    Known Issues
+
+- GPU startup time may vary based on region and availability.
+
+- GPU resizing and live migration are not currently supported.
+
+- Detailed GPU health and performance telemetry is currently limited.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#support-and-ticketing)    Support & Ticketing
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#new-features-1)    New Features
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#in-platform-support-tickets)    In-Platform Support Tickets
+
+You can now manage your support tickets without ever leaving the platform. Previously, support interactions required switching to an external tool or email. With this release, a fully integrated ticketing experience is available directly inside the platform UI.
+
+From the support section, you can:
+
+- **View** all your open and closed support tickets in one place
+
+- **Reply** to ongoing tickets and continue conversations with the support team
+
+- **Close** tickets once your issue has been resolved
+
+
+This means faster, more seamless support — everything you need is right where you are already working.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#bug-fixes-1)    Bug Fixes
+
+No bug fixes in this section for this release.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#known-issues-1)    Known Issues
+
+- Ticket attachments and file uploads are not yet supported.
+
+- Email notifications for ticket updates are not available yet.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#billing)    Billing
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#new-features-2)    New Features
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#higher-precision-on-usage-amounts)    Higher Precision on Usage Amounts
+
+Your Billing Usage logs now display transaction amounts with up to 6 decimal places, compared to the previous 2 decimal places.
+
+This change is important for Model API usage, where individual request costs can be extremely small — sometimes fractions of a cent. With only 2 decimal places, these amounts were being rounded, making it hard to understand exactly what you were being charged for. With 6 decimal places, every charge is shown accurately, giving you full transparency into how your credits are being consumed, down to the finest detail.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#bug-fixes-2)    Bug Fixes
+
+- **Referral bonus history fix:** The referral history view was showing incorrect bonus amounts due to values that did not reflect actual earned rewards. This has been corrected — your referral history now accurately shows the real bonus amounts you have earned for each successful referral.
+
+- **Payment webhook fix:** There was an issue where payment confirmation webhooks were occasionally failing, which could result in delays in your account being credited after a successful payment. This has been resolved and payments are now reflected accurately and promptly.
+
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#known-issues-2)    Known Issues
+
+- Payments are currently processed in USD, while the UI displays approximate amounts in local currencies. Expanded local currency support is planned for upcoming releases.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#storage)    Storage
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#new-features-3)    New Features
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#timestamps-in-storage-view)    Timestamps in Storage View
+
+The Storage view now displays full timestamps for each storage object, in addition to the creation date that was already shown.
+
+Previously, you could only see the date a storage object was created, but not the exact time. This made it difficult to distinguish between multiple objects created on the same day, or to understand the precise order in which things were created. With full timestamps now visible, you have complete visibility into when each object was created, making it much easier to manage, audit, and organize your storage resources.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#bug-fixes-3)    Bug Fixes
+
+No bug fixes in this section for this release.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#known-issues-3)    Known Issues
+
+- Storage size cannot be changed after creation. If you need more space, you will need to create a new storage volume.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/release-notes/mar-2026-release\#notes)    Notes
+
+- Some of the improvements in this release are based directly on feedback from our users. We are continuously working to make the platform more transparent, reliable, and easier to use.
+
+- We encourage you to keep sharing your feedback — it directly shapes what we build next and helps us prioritize the features that matter most to you.
+
+
+[PreviousFebruary 2026 Release](https://docs.ai.neevcloud.com/release-notes/feb-2026-release) [NextApril 2026 Release](https://docs.ai.neevcloud.com/release-notes/apr-2026-release)
+
+Last updated 3 months ago

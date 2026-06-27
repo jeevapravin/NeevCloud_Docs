@@ -1,0 +1,1030 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/dedicated-models/ai-model.md).
+
+Create, list, inspect, scale, and delete **Dedicated Model Deployments**. A deployment runs a specific AI model on reserved GPU hardware within your project. Once `status` reaches `ready`, the `endpoint_url` field contains your private OpenAI-compatible inference endpoint.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/dedicated-models/ai-model\#get-api-v1beta1-orgs-org_id-projects-project_id-aimodels)    List model deployments
+
+gethttps://api.ai.neevcloud.com/aimodels/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/aimodels
+
+Retrieve a paginated list of all Dedicated Model Deployments in a project.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+org\_idstringRequired
+
+Your organization identifier (e.g. `org-abc123`). Found in the NeevAI console under Organization Settings.
+
+Example: `org-abc123`
+
+project\_idstringRequired
+
+Your project identifier (e.g. `prj-abc123`). Found in the NeevAI console under Project Settings, or returned when you create a project via the Tenant API.
+
+Example: `prj-abc123`
+
+Query parameters
+
+pageinteger · min: 1Optional
+
+Page number for pagination (starts from 1).
+
+Default:`1`
+
+limitinteger · min: 1 · max: 100Optional
+
+Number of deployments to return per page (max 100).
+
+Default:`20`
+
+Responses
+
+200
+
+Paginated list of model deployments.
+
+application/json
+
+itemsobject · AIModelResponse\[\]Optional
+
+Current state and configuration of a Dedicated Model Deployment.
+
+Show properties
+
+paginationobject · PaginationOptional
+
+Show properties
+
+401
+
+The request is missing a valid Bearer token.
+
+application/json
+
+403
+
+The authenticated user does not have permission to perform this action.
+
+application/json
+
+500
+
+An unexpected error occurred on the server. Please retry or contact support.
+
+application/json
+
+get/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/aimodels
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /aimodels/api/v1beta1/orgs/{org_id}/projects/{project_id}/aimodels HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Paginated list of model deployments.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "items": [\
+    {\
+      "id": "dep-a1b2c3d4-e5f6-7890-abcd-ef1234567890",\
+      "name": "llama-8b-prod",\
+      "project_id": "prj-abc123",\
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",\
+      "model_name": "Llama 3.1 8B",\
+      "region": "as-south-1",\
+      "status": "ready",\
+      "endpoint_url": "https://llama-8b-prod.inference.as-south-1.ai.neevcloud.com/v1",\
+      "gpu_config_id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",\
+      "gpu_count": 1,\
+      "replicas": 1,\
+      "created_at": "2026-04-01T10:00:00Z",\
+      "updated_at": "2026-04-01T10:05:00Z",\
+      "uptime_seconds": 3600\
+    }\
+  ],
+  "pagination": {
+    "total_items": 1,
+    "total_pages": 1,
+    "current_page": 1,
+    "items_per_page": 1
+  }
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/dedicated-models/ai-model\#post-api-v1beta1-orgs-org_id-projects-project_id-aimodels)    Deploy a model
+
+posthttps://api.ai.neevcloud.com/aimodels/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/aimodels
+
+Provisions a dedicated inference endpoint for the specified model on GPU hardware.
+
+**Steps before calling this endpoint:**
+
+1. Get a `catalog_id` (the url-safe `id` field) from `GET /api/v1beta1/aimodels-catalog` (e.g. `meta-llama-Llama-3.1-8B-Instruct`).
+
+2. Get a `gpu_config_id` from `GET /api/v1beta1/inventory` — use the `config_id` field of the inventory item that matches your desired GPU type and region.
+
+
+The deployment starts asynchronously. Poll `GET .../aimodels/{model_id}` (the **deployment** id) until `status` is `ready`.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+org\_idstringRequired
+
+Your organization identifier (e.g. `org-abc123`). Found in the NeevAI console under Organization Settings.
+
+Example: `org-abc123`
+
+project\_idstringRequired
+
+Your project identifier (e.g. `prj-abc123`). Found in the NeevAI console under Project Settings, or returned when you create a project via the Tenant API.
+
+Example: `prj-abc123`
+
+Body
+
+application/json
+
+application/json
+
+Request body for creating a Dedicated Model Deployment.
+
+namestring · min: 3 · max: 30Required
+
+Use 3-30 lowercase letters, numbers, or hyphens (e.g. my-model).
+
+Example: `llama-8b-prod`Pattern: `^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`
+
+catalog\_idstringRequired
+
+The catalog model's url-safe `id` (no slash), as returned in the `id` field by the catalog API (`GET /api/v1beta1/aimodels-catalog`). The model must exist in the catalog. Example: `meta-llama-Llama-3.1-8B-Instruct`. (The slash HuggingFace path is exposed separately as `model_id` on each catalog item and is echoed back as `model_id` in this deployment's response — that is the value the deployment serves under.)
+
+Example: `meta-llama-Llama-3.1-8B-Instruct`Pattern: `^[a-zA-Z0-9_\-\.]+$`
+
+regionstringRequired
+
+The deployment region identifier. Must match a region where the requested GPU is available (see `GET /api/v1beta1/inventory` for live availability).
+
+Example: `as-south-1`
+
+gpu\_config\_idstringRequired
+
+The GPU hardware configuration ID that determines which GPU type and memory size is used. Obtain this from the `config_id` field in `GET /api/v1beta1/inventory`, or from `recommended_gpu.gpu_config_id` in the catalog response.
+
+Example: `a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d`
+
+gpu\_countinteger · min: 1Required
+
+Number of GPUs to allocate per replica. Use more GPUs for larger models that require tensor parallelism (e.g. 4 GPUs for a 70B model). Must not exceed `max_gpu_count` in inventory.
+
+Default:`1`Example: `1`
+
+plan\_idstringRequired
+
+Billing price plan ID for this deployment. Must reference an active `ondemand` plan in the billing service whose underlying GPU SKU matches the chosen `gpu_config_id` and is available in the selected `region`. Per-minute billing is `unit_price × gpu_count × replicas / 60`.
+
+Example: `gpu-rtx5090-31g-8cpu-32g-ondemand`
+
+configobjectOptional
+
+Serving configuration for the inference server. Only the keys below are honored; any other keys are stored but have no effect.
+Tunable serving parameters (integers) are validated against the model's advertised range from the catalog `configurations` field; values outside `[min, max]` are rejected with 400. Unset parameters fall back to the catalog `default`.
+
+- `max_model_len` (integer) — Maximum context length in tokens. Bounded by the catalog range. - `max_num_seqs` (integer) — Max concurrent sequences in the running batch. Bounded by the catalog range. - `extra_args` (array of strings) — Escape hatch for additional vLLM CLI flags, passed through
+
+verbatim (e.g. `["--quantization", "awq"]`). Tensor-parallel size is derived automatically
+from `gpu_count`; override it here only if needed.
+
+
+Example: `{"max_model_len":8192,"max_num_seqs":128,"extra_args":["--quantization","awq"]}`
+
+Show properties
+
+Responses
+
+201
+
+Deployment accepted and provisioning has started.
+
+application/json
+
+400
+
+The request payload or parameters are invalid.
+
+application/json
+
+401
+
+The request is missing a valid Bearer token.
+
+application/json
+
+403
+
+The authenticated user does not have permission to perform this action.
+
+application/json
+
+500
+
+An unexpected error occurred on the server. Please retry or contact support.
+
+application/json
+
+post/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/aimodels
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /aimodels/api/v1beta1/orgs/{org_id}/projects/{project_id}/aimodels HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 163
+
+{
+  "name": "llama-8b-prod",
+  "catalog_id": "meta-llama-Llama-3.1-8B-Instruct",
+  "region": "as-south-1",
+  "gpu_config_id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "gpu_count": 1
+}
+```
+
+Deploy Llama 3.1 8B on an H200 GPU
+
+Deploy Llama 3.1 8B on an H200 GPUDeploy Llama 3.1 70B with tuned serving config
+
+Test it
+
+201
+
+Deployment accepted and provisioning has started.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "dep-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "name": "llama-8b-prod",
+  "project_id": "prj-abc123",
+  "model_id": "meta-llama/Llama-3.1-8B",
+  "region": "as-south-1",
+  "status": "initializing",
+  "endpoint_url": null,
+  "gpu_config_id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "gpu_count": 1,
+  "replicas": 1,
+  "created_at": "2026-04-01T10:00:00Z",
+  "updated_at": "2026-04-01T10:00:00Z"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/dedicated-models/ai-model\#get-api-v1beta1-orgs-org_id-projects-project_id-aimodels-model_id)    Get deployment details
+
+gethttps://api.ai.neevcloud.com/aimodels/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/aimodels/{model\_id}
+
+Retrieve the current state of a Dedicated Model Deployment. Use this to poll until `status` becomes `ready`, at which point `endpoint_url` is populated and ready to serve inference requests.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+org\_idstringRequired
+
+Your organization identifier (e.g. `org-abc123`). Found in the NeevAI console under Organization Settings.
+
+Example: `org-abc123`
+
+project\_idstringRequired
+
+Your project identifier (e.g. `prj-abc123`). Found in the NeevAI console under Project Settings, or returned when you create a project via the Tenant API.
+
+Example: `prj-abc123`
+
+model\_idstringRequired
+
+The deployment ID returned in the `id` field of a previous `POST /aimodels` or `GET /aimodels` response. Note this is the **deployment** ID (e.g. `dep-abc123`), not the catalog model ID.
+
+Example: `dep-a1b2c3d4-e5f6-7890-abcd-ef1234567890`
+
+Responses
+
+200
+
+Current state of the model deployment.
+
+application/json
+
+Current state and configuration of a Dedicated Model Deployment.
+
+idstringOptional
+
+System-generated unique identifier for the deployment.
+
+Example: `dep-a1b2c3d4-e5f6-7890-abcd-ef1234567890`
+
+namestringOptional
+
+The user-defined name of the deployment.
+
+Example: `llama-8b-prod`
+
+project\_idstringOptional
+
+The project this deployment belongs to.
+
+Example: `prj-abc123`
+
+model\_idstringOptional
+
+The model's slash HuggingFace path (`organization/model`) that this deployment serves under — matches the catalog item's `model_id`. Note: the deploy request takes the catalog's url-safe `id`, while this response echoes the resolved slash path.
+
+Example: `meta-llama/Llama-3.1-8B-Instruct`
+
+model\_namestringOptional
+
+Human-readable catalog display name for the model (the catalog `name`), so clients can render a friendly label without a per-row round-trip to the catalog API.
+
+Example: `Llama 3.1 8B`
+
+regionstringOptional
+
+The region where the deployment is running.
+
+Example: `as-south-1`
+
+statusstring · enumOptional
+
+Current lifecycle state of the deployment.
+
+- `initializing` — GPU is being provisioned and the model is loading. - `ready` — The model is loaded and `endpoint_url` is accepting requests. - `failed` — Deployment failed. Check logs or contact support. - `terminating` — Deletion is in progress; resources are being released.
+
+Example: `ready`Possible values:`initializing``ready``failed``terminating`
+
+endpoint\_urlstring · nullableOptional
+
+The private OpenAI-compatible inference endpoint URL. This is `null` until `status` is `ready`. Send inference requests to `{endpoint_url}/chat/completions` using the OpenAI SDK or any compatible HTTP client.
+
+Example: `https://llama-8b-prod.inference.as-south-1.ai.neevcloud.com/v1`
+
+gpu\_config\_idstringOptional
+
+The GPU configuration ID used for this deployment.
+
+Example: `a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d`
+
+gpu\_countintegerOptional
+
+Number of GPUs allocated per replica.
+
+Example: `1`
+
+replicasintegerOptional
+
+Current number of running replicas.
+
+Example: `1`
+
+created\_atstring · date-timeOptional
+
+Timestamp when the deployment was created (RFC 3339).
+
+Example: `2026-04-01T10:00:00Z`
+
+updated\_atstring · date-timeOptional
+
+Timestamp of the most recent state change (RFC 3339).
+
+Example: `2026-04-01T10:05:00Z`
+
+uptime\_secondsinteger · int64Optional
+
+Seconds the deployment has been serving in its current `ready` session, i.e. elapsed time since it most recently became `ready`. Excludes time spent `initializing` or `failed`, so it reflects real serving uptime rather than `now - created_at`. `0` when the deployment is not currently `ready` (or has never become ready). A `ready -> failed -> ready` recovery restarts the count from the recovery.
+
+Example: `3600`
+
+400
+
+The request payload or parameters are invalid.
+
+application/json
+
+401
+
+The request is missing a valid Bearer token.
+
+application/json
+
+403
+
+The authenticated user does not have permission to perform this action.
+
+application/json
+
+404
+
+The requested resource was not found.
+
+application/json
+
+500
+
+An unexpected error occurred on the server. Please retry or contact support.
+
+application/json
+
+get/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/aimodels/{model\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /aimodels/api/v1beta1/orgs/{org_id}/projects/{project_id}/aimodels/{model_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Current state of the model deployment.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "dep-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "name": "llama-8b-prod",
+  "project_id": "prj-abc123",
+  "model_id": "meta-llama/Llama-3.1-8B",
+  "region": "as-south-1",
+  "status": "ready",
+  "endpoint_url": "https://llama-8b-prod.inference.as-south-1.ai.neevcloud.com/v1",
+  "gpu_config_id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "gpu_count": 1,
+  "replicas": 1,
+  "created_at": "2026-04-01T10:00:00Z",
+  "updated_at": "2026-04-01T10:05:00Z"
+}
+```
+
+Deployment is ready and serving requests
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/dedicated-models/ai-model\#delete-api-v1beta1-orgs-org_id-projects-project_id-aimodels-model_id)    Delete a deployment
+
+deletehttps://api.ai.neevcloud.com/aimodels/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/aimodels/{model\_id}
+
+Terminates the model deployment and releases the associated GPU resources. This action is irreversible. Any in-flight inference requests will be interrupted. Billing stops once the deployment is fully terminated.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+org\_idstringRequired
+
+Your organization identifier (e.g. `org-abc123`). Found in the NeevAI console under Organization Settings.
+
+Example: `org-abc123`
+
+project\_idstringRequired
+
+Your project identifier (e.g. `prj-abc123`). Found in the NeevAI console under Project Settings, or returned when you create a project via the Tenant API.
+
+Example: `prj-abc123`
+
+model\_idstringRequired
+
+The deployment ID returned in the `id` field of a previous `POST /aimodels` or `GET /aimodels` response. Note this is the **deployment** ID (e.g. `dep-abc123`), not the catalog model ID.
+
+Example: `dep-a1b2c3d4-e5f6-7890-abcd-ef1234567890`
+
+Responses
+
+204
+
+Deployment deletion accepted. Resources will be released within a few minutes.
+
+400
+
+The request payload or parameters are invalid.
+
+application/json
+
+401
+
+The request is missing a valid Bearer token.
+
+application/json
+
+403
+
+The authenticated user does not have permission to perform this action.
+
+application/json
+
+404
+
+The requested resource was not found.
+
+application/json
+
+500
+
+An unexpected error occurred on the server. Please retry or contact support.
+
+application/json
+
+delete/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/aimodels/{model\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+DELETE /aimodels/api/v1beta1/orgs/{org_id}/projects/{project_id}/aimodels/{model_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+204
+
+Deployment deletion accepted. Resources will be released within a few minutes.
+
+```
+No content
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/dedicated-models/ai-model\#put-api-v1beta1-orgs-org_id-projects-project_id-aimodels-model_id-scale)    Scale replicas
+
+puthttps://api.ai.neevcloud.com/aimodels/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/aimodels/{model\_id}/scale
+
+Change the number of running replicas for a deployment. Each replica is an independent copy of the model loaded on its own set of GPUs, enabling higher throughput for concurrent requests.
+
+Scaling is applied asynchronously — the deployment will briefly enter a transitional state before returning to `ready`.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+org\_idstringRequired
+
+Your organization identifier (e.g. `org-abc123`). Found in the NeevAI console under Organization Settings.
+
+Example: `org-abc123`
+
+project\_idstringRequired
+
+Your project identifier (e.g. `prj-abc123`). Found in the NeevAI console under Project Settings, or returned when you create a project via the Tenant API.
+
+Example: `prj-abc123`
+
+model\_idstringRequired
+
+The deployment ID returned in the `id` field of a previous `POST /aimodels` or `GET /aimodels` response. Note this is the **deployment** ID (e.g. `dep-abc123`), not the catalog model ID.
+
+Example: `dep-a1b2c3d4-e5f6-7890-abcd-ef1234567890`
+
+Body
+
+application/json
+
+application/json
+
+Request body for scaling the number of replicas in a deployment.
+
+replicasinteger · min: 1Required
+
+The desired number of running replicas. Each replica is an independent model instance with its own GPU allocation, enabling higher concurrency. Billing scales linearly with the number of replicas.
+
+Example: `2`
+
+Responses
+
+200
+
+Scale request accepted. The deployment will update to the desired replica count.
+
+application/json
+
+Current state and configuration of a Dedicated Model Deployment.
+
+idstringOptional
+
+System-generated unique identifier for the deployment.
+
+Example: `dep-a1b2c3d4-e5f6-7890-abcd-ef1234567890`
+
+namestringOptional
+
+The user-defined name of the deployment.
+
+Example: `llama-8b-prod`
+
+project\_idstringOptional
+
+The project this deployment belongs to.
+
+Example: `prj-abc123`
+
+model\_idstringOptional
+
+The model's slash HuggingFace path (`organization/model`) that this deployment serves under — matches the catalog item's `model_id`. Note: the deploy request takes the catalog's url-safe `id`, while this response echoes the resolved slash path.
+
+Example: `meta-llama/Llama-3.1-8B-Instruct`
+
+model\_namestringOptional
+
+Human-readable catalog display name for the model (the catalog `name`), so clients can render a friendly label without a per-row round-trip to the catalog API.
+
+Example: `Llama 3.1 8B`
+
+regionstringOptional
+
+The region where the deployment is running.
+
+Example: `as-south-1`
+
+statusstring · enumOptional
+
+Current lifecycle state of the deployment.
+
+- `initializing` — GPU is being provisioned and the model is loading. - `ready` — The model is loaded and `endpoint_url` is accepting requests. - `failed` — Deployment failed. Check logs or contact support. - `terminating` — Deletion is in progress; resources are being released.
+
+Example: `ready`Possible values:`initializing``ready``failed``terminating`
+
+endpoint\_urlstring · nullableOptional
+
+The private OpenAI-compatible inference endpoint URL. This is `null` until `status` is `ready`. Send inference requests to `{endpoint_url}/chat/completions` using the OpenAI SDK or any compatible HTTP client.
+
+Example: `https://llama-8b-prod.inference.as-south-1.ai.neevcloud.com/v1`
+
+gpu\_config\_idstringOptional
+
+The GPU configuration ID used for this deployment.
+
+Example: `a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d`
+
+gpu\_countintegerOptional
+
+Number of GPUs allocated per replica.
+
+Example: `1`
+
+replicasintegerOptional
+
+Current number of running replicas.
+
+Example: `1`
+
+created\_atstring · date-timeOptional
+
+Timestamp when the deployment was created (RFC 3339).
+
+Example: `2026-04-01T10:00:00Z`
+
+updated\_atstring · date-timeOptional
+
+Timestamp of the most recent state change (RFC 3339).
+
+Example: `2026-04-01T10:05:00Z`
+
+uptime\_secondsinteger · int64Optional
+
+Seconds the deployment has been serving in its current `ready` session, i.e. elapsed time since it most recently became `ready`. Excludes time spent `initializing` or `failed`, so it reflects real serving uptime rather than `now - created_at`. `0` when the deployment is not currently `ready` (or has never become ready). A `ready -> failed -> ready` recovery restarts the count from the recovery.
+
+Example: `3600`
+
+400
+
+The request payload or parameters are invalid.
+
+application/json
+
+401
+
+The request is missing a valid Bearer token.
+
+application/json
+
+403
+
+The authenticated user does not have permission to perform this action.
+
+application/json
+
+404
+
+The requested resource was not found.
+
+application/json
+
+500
+
+An unexpected error occurred on the server. Please retry or contact support.
+
+application/json
+
+put/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/aimodels/{model\_id}/scale
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+PUT /aimodels/api/v1beta1/orgs/{org_id}/projects/{project_id}/aimodels/{model_id}/scale HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 14
+
+{
+  "replicas": 2
+}
+```
+
+Test it
+
+200
+
+Scale request accepted. The deployment will update to the desired replica count.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "dep-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "name": "llama-8b-prod",
+  "project_id": "prj-abc123",
+  "model_id": "meta-llama/Llama-3.1-8B-Instruct",
+  "model_name": "Llama 3.1 8B",
+  "region": "as-south-1",
+  "status": "ready",
+  "endpoint_url": "https://llama-8b-prod.inference.as-south-1.ai.neevcloud.com/v1",
+  "gpu_config_id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "gpu_count": 1,
+  "replicas": 1,
+  "created_at": "2026-04-01T10:00:00Z",
+  "updated_at": "2026-04-01T10:05:00Z",
+  "uptime_seconds": 3600
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/dedicated-models/ai-model\#post-api-v1beta1-orgs-org_id-projects-project_id-aimodels-from-huggingface)    Deploy a model from Hugging Face
+
+posthttps://api.ai.neevcloud.com/aimodels/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/aimodels/from-huggingface
+
+Deploys an arbitrary Hugging Face model by Hub path (no catalog entry required). Architecture is read from the model's `config.json`; supply `hf_token` for gated/private repos. Poll until `ready`.
+
+**Supported models (else**`400` **):**
+
+- Text-generation / chat LLMs only — no embedding, reranker, image, or audio models.
+
+- vLLM-servable architecture with a readable `config.json` on the given `revision`.
+
+- Must fit the selected GPU's VRAM (validated against `gpu_config_id` × `gpu_count` before deploy).
+
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+org\_idstringRequired
+
+Your organization identifier (e.g. `org-abc123`). Found in the NeevAI console under Organization Settings.
+
+Example: `org-abc123`
+
+project\_idstringRequired
+
+Your project identifier (e.g. `prj-abc123`). Found in the NeevAI console under Project Settings, or returned when you create a project via the Tenant API.
+
+Example: `prj-abc123`
+
+Body
+
+application/json
+
+application/json
+
+Request body for deploying a "bring your own model" endpoint from a Hugging Face Hub model.
+
+namestring · min: 3 · max: 30Required
+
+Use 3-30 lowercase letters, numbers, or hyphens (e.g. my-model).
+
+Example: `mistral-7b-byom`Pattern: `^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`
+
+hf\_model\_idstring · min: 3 · max: 200Required
+
+Use owner/model form (e.g. mistralai/Mistral-7B-Instruct-v0.3).
+
+Example: `mistralai/Mistral-7B-Instruct-v0.3`Pattern: `^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$`
+
+revisionstring · max: 255Optional
+
+Hugging Face repo revision (branch, tag, or commit SHA) used to read `config.json` and download the weights. Optional; empty or omitted defaults to `main`.
+
+Default:`main`Example: `main`Pattern: `^[A-Za-z0-9._/-]*$`
+
+hf\_tokenstring · password · min: 8 · max: 200Write-onlyOptional
+
+HuggingFace access token (read scope) for gated or private models. Must start with hf\_. Omit for public models.
+
+Example: `hf_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`Pattern: `^hf_[A-Za-z0-9]+$`
+
+regionstring · min: 1 · max: 63Required
+
+Deployment region identifier. Must match a region where the requested GPU is available (see `GET /api/v1beta1/inventory`).
+
+Example: `as-south-1`Pattern: `^[a-z0-9-]+$`
+
+gpu\_config\_idstring · min: 1 · max: 128Required
+
+GPU hardware configuration ID (`config_id` from `GET /api/v1beta1/inventory`). Required: the caller selects the GPU explicitly; it is VRAM-validated against the model before deploy.
+
+Example: `gpu-rtx5090-31g-8cpu-32g`
+
+gpu\_countinteger · min: 1Required
+
+GPUs per replica for tensor parallelism. Required: the caller selects the count explicitly; it is VRAM-validated. Use more GPUs for larger models that don't fit on a single card.
+
+Example: `1`
+
+plan\_idstring · min: 1 · max: 128Required
+
+Active `ondemand` billing plan ID whose GPU SKU matches the chosen/recommended `gpu_config_id` and region. Per-minute billing is `unit_price × gpu_count × replicas / 60`.
+
+Example: `gpu-rtx5090-31g-8cpu-32g-ondemand`Pattern: `^[A-Za-z0-9._-]+$`
+
+Responses
+
+201
+
+Deployment accepted and provisioning has started.
+
+application/json
+
+400
+
+The request payload or parameters are invalid.
+
+application/json
+
+401
+
+The request is missing a valid Bearer token.
+
+application/json
+
+403
+
+The authenticated user does not have permission to perform this action.
+
+application/json
+
+500
+
+An unexpected error occurred on the server. Please retry or contact support.
+
+application/json
+
+post/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/aimodels/from-huggingface
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /aimodels/api/v1beta1/orgs/{org_id}/projects/{project_id}/aimodels/from-huggingface HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 145
+
+{
+  "name": "mistral-7b-byom",
+  "hf_model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "region": "as-south-1",
+  "plan_id": "gpu-rtx5090-31g-8cpu-32g-ondemand"
+}
+```
+
+Deploy a public HF model, let NeevAI pick the GPU
+
+Deploy a public HF model, let NeevAI pick the GPUDeploy a gated HF model with an access token and explicit GPU
+
+Test it
+
+201
+
+Deployment accepted and provisioning has started.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "dep-a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+  "name": "mistral-7b-byom",
+  "project_id": "prj-abc123",
+  "model_id": "mistralai/Mistral-7B-Instruct-v0.3",
+  "region": "as-south-1",
+  "status": "initializing",
+  "endpoint_url": null,
+  "gpu_config_id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "gpu_count": 1,
+  "replicas": 1,
+  "created_at": "2026-04-01T10:00:00Z",
+  "updated_at": "2026-04-01T10:00:00Z"
+}
+```
+
+[PreviousDedicated Model Deployment API](https://docs.ai.neevcloud.com/api-reference/dedicated-models) [NextCatalog](https://docs.ai.neevcloud.com/api-reference/dedicated-models/catalog)
+
+Last updated 12 days ago

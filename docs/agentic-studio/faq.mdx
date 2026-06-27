@@ -1,0 +1,175 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/agentic-studio/faq.md).
+
+This page answers the most common questions from developers and engineers using NeevCloud Agentic Studio. Questions are grouped by topic.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq\#understanding-agentic-studio)    Understanding Agentic Studio
+
+What is Agentic Studio? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#what-is-agentic-studio)
+
+Agentic Studio is NeevCloud's platform for running AI agents in secure, isolated compute environments called sandboxes. You can spin up a sandbox in seconds, run your agent workload, and tear it down when done.
+
+Who uses Agentic Studio? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#who-uses-agentic-studio)
+
+AI/ML engineers, backend developers, and teams building autonomous agent workflows, code execution platforms, or multi-agent systems that need isolated, disposable compute.
+
+Why do I need Agentic Studio instead of running agents locally? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#why-do-i-need-agentic-studio-instead-of-running-agents-locally)
+
+Running agents locally risks affecting your machine with untrusted or buggy code. Agentic Studio gives each agent run its own isolated environment that can be created, paused, or destroyed without touching your local system or production infrastructure.
+
+Which region is available? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#which-region-is-available)
+
+All sandboxes currently run in Indore, India (`as-south-1`).
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq\#sandboxes)    Sandboxes
+
+What is a sandbox? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#what-is-a-sandbox)
+
+A sandbox is a secure, isolated compute environment provisioned from a base template, with dedicated CPU, memory, and disk resources.
+
+How do I create a sandbox? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#how-do-i-create-a-sandbox)
+
+Create one from the console (AI Agents → Sandboxes → Create Sandbox) or via SDK using `neev.sandboxes.create()`. The `name`, `region`, and `sandbox_template_id` fields are required.
+
+How long does it take to create a sandbox? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#how-long-does-it-take-to-create-a-sandbox)
+
+Provisioning is asynchronous. The sandbox starts in a Pending state and transitions to Ready within a few seconds to a minute.
+
+How do I pause a sandbox? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#how-do-i-pause-a-sandbox)
+
+Use the Pause button in the console or call `sandbox.pause()` via SDK. This stops compute billing while keeping your disk and files intact.
+
+How do I resume a paused sandbox? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#how-do-i-resume-a-paused-sandbox)
+
+Click Resume in the console or call `sandbox.resume()` via SDK. The sandbox goes through a brief provisioning cycle and returns to Ready.
+
+How do I delete a sandbox? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#how-do-i-delete-a-sandbox)
+
+Use the Delete button in the console or call `sandbox.delete()` via SDK. This permanently removes the sandbox and all its data. This action cannot be undone.
+
+Can I change resources after creating a sandbox? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#can-i-change-resources-after-creating-a-sandbox)
+
+No. Resources are fixed at creation time. Create a new sandbox if you need a different configuration.
+
+Does a sandbox have internet access by default? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#does-a-sandbox-have-internet-access-by-default)
+
+No. Internet access is off by default and must be explicitly enabled during creation.
+
+How is a sandbox billed? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#how-is-a-sandbox-billed)
+
+You are billed for the time the sandbox is in the Ready state. Billing pauses when paused and stops completely when deleted.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq\#snapshots-fork-and-restore)    Snapshots, Fork & Restore
+
+What is a snapshot? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#what-is-a-snapshot)
+
+A snapshot is a point-in-time capture of a sandbox's entire filesystem state, used to restore or fork a sandbox later.
+
+What is the difference between restore and fork? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#what-is-the-difference-between-restore-and-fork)
+
+Restore rolls the same sandbox back to a captured snapshot state. Fork creates a brand-new sandbox from the current live state without affecting the source sandbox.
+
+Does fork require an existing snapshot? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#does-fork-require-an-existing-snapshot)
+
+No. Fork automically captures the current live state and creates a new sandbox from it directly.
+
+How long does it take for a snapshot to be ready? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#how-long-does-it-take-for-a-snapshot-to-be-ready)
+
+Snapshot creation is asynchronous. It starts as Pending and transitions to Ready once the capture completes. Always wait for Ready before restoring.
+
+Can I list all snapshots of a sandbox? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#can-i-list-all-snapshots-of-a-sandbox)
+
+Yes, use `neev.sandboxes.listSnapshots(id)` via SDK to retrieve a paginated list.
+
+Can I delete a snapshot? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#can-i-delete-a-snapshot)
+
+Yes, use `neev.sandboxes.deleteSnapshot(snapshotId)` via SDK.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq\#templates)    Templates
+
+What is a sandbox template? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#what-is-a-sandbox-template)
+
+A template defines the base operating system and pre-installed tooling your sandbox boots with.
+
+Which template should I use? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#which-template-should-i-use)
+
+Use `ubuntu-26.04-minimal` for most general-purpose agent and code execution workloads. Use `ubuntu-26.04-vnc` if your agent needs a browser environment.
+
+Is the template required when creating a sandbox? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#is-the-template-required-when-creating-a-sandbox)
+
+Yes, `sandbox_template_id` must be passed along with `name` and `region` when creating a sandbox.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq\#metrics)    Metrics
+
+What can I monitor in the Metrics tab? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#what-can-i-monitor-in-the-metrics-tab)
+
+CPU usage, memory consumption, and disk usage over time, with filters for 1h, 6h, 24h, and 7d.
+
+Can I fetch metrics programmatically? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#can-i-fetch-metrics-programmatically)
+
+Yes, use `neev.sandboxes.metrics(id, { step: "60s" })` via SDK to fetch metrics at your desired resolution.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq\#sdk)    SDK
+
+Which SDKs does NeevCloud provide? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#which-sdks-does-neevcloud-provide)
+
+NeevCloud provides official SDKs for both JavaScript/TypeScript (`@neevcloud/sdk`) and Python (`neevai`).
+
+What credentials do I need to use the SDK? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#what-credentials-do-i-need-to-use-the-sdk)
+
+An API key, Organization ID, and Project ID from the NeevCloud console, set as environment variables.
+
+Why should I call waitUntilReady() after creating a sandbox? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#why-should-i-call-waituntilready-after-creating-a-sandbox)
+
+It polls the sandbox phase until it transitions to Ready. Running commands or file operations before this can fail since the sandbox isn't provisioned yet.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq\#use-cases)    Use Cases
+
+The sandbox provides the isolated compute environment, file system, and execution layer - the agent logic itself is something you build using the SDK. Here are some examples of what teams have built on top of sandboxes:
+
+Can I use Agentic Studio for AI customer support agents? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#can-i-use-agentic-studio-for-ai-customer-support-agents)
+
+Yes. You can build a support agent that runs inside a sandbox, retrieves knowledge base articles, analyzes customer queries, and generates responses - all in an isolated environment separate from production.
+
+Can I use Agentic Studio for software engineering agents? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#can-i-use-agentic-studio-for-software-engineering-agents)
+
+Yes. This is one of the most direct fits - you can use \`files.write\`, \`exec\`, and snapshots to clone repositories, run tests, and analyze code inside a sandbox without touching your local machine or production systems.
+
+Can I use Agentic Studio for document processing? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#can-i-use-agentic-studio-for-document-processing)
+
+Yes. You can write a script that processes contracts, invoices, or PDFs inside a sandbox using \`files.write\` and \`exec\`, extracting structured information and generating summaries.
+
+Can I use Agentic Studio for financial or business intelligence workflows? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#can-i-use-agentic-studio-for-financial-or-business-intelligence-workflows)
+
+Yes. You can run scripts inside a sandbox that analyze spreadsheets and generate reports, keeping the processing isolated from your other infrastructure.
+
+Can I use Agentic Studio for research and data collection agents? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#can-i-use-agentic-studio-for-research-and-data-collection-agents)
+
+Yes. You can build an agent that gathers and processes information from multiple sources, running each task inside its own isolated sandbox.
+
+Can I use Agentic Studio as a code execution platform? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#can-i-use-agentic-studio-as-a-code-execution-platform)
+
+Yes. This is a core use case - sandboxes are well suited for safely running user-submitted code for educational platforms, coding assessments, AI copilots, and developer tools, since each run is isolated and disposable.
+
+Can I use Agentic Studio for multi-agent systems? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#can-i-use-agentic-studio-for-multi-agent-systems)
+
+Yes. You can create separate sandboxes for different agent roles - for example, one for planning, one for execution, and one for validation - and coordinate them from your own orchestration code.
+
+Can I use Agentic Studio for DevOps and automation pipelines? [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/faq#can-i-use-agentic-studio-for-devops-and-automation-pipelines)
+
+Yes. You can run infrastructure automation, deployment validation, or compliance check scripts inside a sandbox, using snapshots to create reproducible environments for each run.
+
+[PreviousMetrics](https://docs.ai.neevcloud.com/agentic-studio/metrics) [NextJanuary 2026 Release](https://docs.ai.neevcloud.com/release-notes/jan-2026-release)
+
+Last updated 8 days ago

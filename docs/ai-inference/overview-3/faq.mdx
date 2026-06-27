@@ -1,0 +1,404 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq.md).
+
+Answers to the most common questions about deploying, operating, and billing for Dedicated Inferencing on NeevCloud.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq\#general)    General
+
+_What Dedicated Inferencing is and how it fits into NeevCloud's AI Inference offerings._
+
+What is Dedicated Inferencing and how is it different from other NeevCloud inference options? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#what-is-dedicated-inferencing-and-how-is-it-different-from-other-neevcloud-inference-options)
+
+Dedicated Inferencing reserves a GPU instance exclusively for your deployment. No other user or workload shares the GPU, VRAM, or CPU resources allocated to your model. This is different from shared or serverless inference offerings where multiple users share the same underlying hardware and your request latency varies depending on overall platform load.
+
+With Dedicated Inferencing you get a private, always-on endpoint. The model stays loaded in GPU memory at all times, so there is no cold-start penalty between requests. You pay by the hour for the reserved GPU rather than per API call or per token.
+
+Who is Dedicated Inferencing designed for? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#who-is-dedicated-inferencing-designed-for)
+
+Dedicated Inferencing is designed for teams and engineers who need:
+
+- Consistent, predictable latency for production-facing applications.
+
+- Full VRAM isolation for large models that cannot share GPU memory with other workloads.
+
+- Always-warm endpoints without cold-start delays.
+
+- Fine-grained control over model serving configuration, such as context length or concurrent request limits.
+
+- Compliance or data residency requirements that make shared infrastructure unsuitable.
+
+
+If you are running occasional or bursty inference with no latency SLA, the Model API or shared inference is likely a better fit. See the [Model API vs Dedicated Inferencing](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#model-api-vs-dedicated-inferencing) section below for a direct comparison.
+
+Do I need to manage GPU VMs, Docker containers, or serving frameworks myself? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#do-i-need-to-manage-gpu-vms-docker-containers-or-serving-frameworks-myself)
+
+No. NeevCloud handles provisioning, model loading, and endpoint exposure for you. You select a model and GPU configuration, click **Deploy**, and NeevCloud takes care of the rest. You interact with the deployment through a standard HTTP inference endpoint.
+
+If you need to pass custom flags to the serving framework — for example to set a specific chat template or enable pooling for an embedding model — you can do so via the **Extra Arguments** field when bringing your own model.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq\#model-api-vs-dedicated-inferencing)    Model API vs Dedicated Inferencing
+
+_Understanding which option fits your use case — and when to switch between them._
+
+What is the difference between Model API and Dedicated Inferencing? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#what-is-the-difference-between-model-api-and-dedicated-inferencing)
+
+Dimension
+
+Model API
+
+Dedicated Inferencing
+
+**Infrastructure**
+
+Shared GPU pool managed by NeevCloud
+
+Dedicated GPU instance reserved for you
+
+**Latency**
+
+Variable — depends on shared load
+
+Consistent — GPU is always yours
+
+**Cold start**
+
+Possible — model may unload between calls
+
+None — model stays loaded
+
+**VRAM**
+
+Shared; may be preempted by other workloads
+
+Full VRAM isolated for your model
+
+**Billing**
+
+Per API call or per token
+
+Per hour of running deployment
+
+**Setup time**
+
+None — call the API immediately
+
+A few minutes to provision and load
+
+**Model selection**
+
+Fixed set of hosted models
+
+Any model from the catalogue or HuggingFace
+
+**Serving config**
+
+Not configurable
+
+Configurable — context length, concurrency, extra args
+
+**Best for**
+
+Prototyping, low-volume, bursty traffic
+
+Production, high-throughput, latency-sensitive apps
+
+When does it make sense to use Model API? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#when-does-it-make-sense-to-use-model-api)
+
+Use the Model API when:
+
+- **You are prototyping or in early development:** The Model API requires no setup. You get an endpoint immediately without provisioning a GPU or committing to hourly billing.
+
+- **Your traffic is bursty or unpredictable:** If you send a few thousand requests per day with irregular spikes, per-call billing is more cost-efficient than paying for a reserved GPU that sits idle most of the time.
+
+- **Latency variance is acceptable:** If your application can tolerate occasional slowdowns and cold-start delays — such as a batch processing pipeline or a low-priority background job — shared infrastructure is fine.
+
+- **You need one of the hosted foundation models:** The Model API provides access to a curated set of frontier and open-source models without any deployment overhead.
+
+- **You want zero operational overhead:** No deployments to manage, no endpoints to monitor, no billing to track beyond API call volume.
+
+
+When does it make sense to use Dedicated Inferencing? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#when-does-it-make-sense-to-use-dedicated-inferencing)
+
+Use Dedicated Inferencing when:
+
+- **You have a latency SLA:** If your product promises sub-second response times, you cannot rely on shared infrastructure where latency fluctuates with platform load. A dedicated GPU gives you consistent performance regardless of what other users are doing.
+
+- **You run continuous, high-throughput inference:** If your workload sends hundreds of requests per minute around the clock, the hourly rate of a dedicated GPU becomes cheaper than paying per call at high volume.
+
+- **You need a model that is not in the Model API catalogue:** Dedicated Inferencing gives you access to the full open-source catalogue plus the ability to bring any model from HuggingFace — including fine-tuned or private models.
+
+- **You need custom serving configuration:** Dedicated Inferencing lets you set context length limits, concurrent request caps, and pass custom serving flags that are not exposed through the Model API.
+
+- **You have data isolation requirements:** A dedicated GPU instance ensures your requests and model weights are not co-located with other tenants' workloads, which may be required for compliance or data residency purposes.
+
+- **You are deploying a large model that needs full VRAM:** A 70B or 405B parameter model cannot share GPU memory with other workloads. Dedicated Inferencing is the correct option.
+
+
+How do I decide based on cost? Is there a break-even point? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#how-do-i-decide-based-on-cost-is-there-a-break-even-point)
+
+The break-even depends on your request volume and average request cost on the Model API. A rough way to think about it:
+
+If your Model API spend on a given model is approaching the hourly rate of a dedicated deployment of that model, switching to Dedicated Inferencing starts to make financial sense.
+
+For example, if a deployment costs ₹142.65/hr and your Model API usage for that model consistently exceeds ₹142.65 per hour, Dedicated Inferencing is cheaper — and you also get consistent latency and no cold starts as a bonus.
+
+**Practical rule of thumb:** If you are sending more than a few hundred requests per hour to the same model continuously, run the numbers. At high sustained volume, hourly billing almost always wins over per-call billing.
+
+Keep in mind that idle time on a dedicated deployment is paid time. If your workload is spiky with long idle gaps, the Model API remains cheaper even at high peak volumes.
+
+Can I use both Model API and Dedicated Inferencing at the same time? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#can-i-use-both-model-api-and-dedicated-inferencing-at-the-same-time)
+
+Yes. Many teams use both in parallel. A common pattern is to use Dedicated Inferencing for a primary production model with strict latency requirements, and the Model API for auxiliary tasks — such as moderation, summarisation, or classification — where occasional latency variance is acceptable and volume is low.
+
+You can also use Dedicated Inferencing for your fine-tuned model and the Model API for a general-purpose foundation model, keeping both available behind a single application layer.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq\#gpu-and-hardware)    GPU & Hardware
+
+_GPU selection, VRAM, and hardware availability._
+
+How do I know which GPU to pick for my model? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#how-do-i-know-which-gpu-to-pick-for-my-model)
+
+Start with the GPU recommended on the model card. NeevCloud has tested each validated model on its recommended configuration and confirmed it loads correctly and delivers good inference throughput. The recommended GPU is the safest starting point.
+
+If you want to choose a different GPU, the primary constraint is VRAM. A model's VRAM requirement is roughly its parameter count multiplied by 2 bytes at FP16 precision:
+
+- **7B parameters** → ~14 GB VRAM
+
+- **70B parameters** → ~140 GB VRAM
+
+- **405B parameters** → ~810 GB VRAM (multi-GPU required)
+
+
+Pick a GPU configuration whose total VRAM comfortably exceeds the model's requirement. Leave some headroom for the KV cache, which grows with context length and concurrent requests.
+
+What happens if the recommended GPU is unavailable? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#what-happens-if-the-recommended-gpu-is-unavailable)
+
+If the recommended GPU is not currently available in your selected region, the deployment will either queue or return an unavailability error depending on current platform state. To work around this:
+
+- Change the GPU configuration in the deployment drawer to an alternative configuration that meets the VRAM requirement of your model.
+
+- Try a different region if your workload is not region-constrained.
+
+
+> \[!NOTE\] Switching to an alternative GPU may change the hourly rate. Always check the estimated cost in the deployment drawer before confirming.
+
+Can I change the GPU configuration after a deployment is running? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#can-i-change-the-gpu-configuration-after-a-deployment-is-running)
+
+No. GPU configuration is fixed at deployment time and cannot be changed while the deployment is running. To use a different GPU, delete the current deployment and create a new one with the desired configuration.
+
+> \[!WARNING\] Deleting and redeploying will cause a brief interruption to your endpoint availability while the new instance provisions and loads the model.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq\#deployment-and-endpoints)    Deployment & Endpoints
+
+_Creating deployments, endpoint access, and managing running instances._
+
+How long does it take for a deployment to go from In Progress to Running? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#how-long-does-it-take-for-a-deployment-to-go-from-in-progress-to-running)
+
+Deployment time depends primarily on model size. Smaller models (1B–8B parameters) typically reach the **Running** state within 2–5 minutes. Larger models (70B+) may take 5–15 minutes as the model weights are transferred to GPU memory. Multi-GPU configurations for very large models (405B+) can take longer.
+
+> \[!IMPORTANT\] Billing starts at provisioning, not at Running. You are charged from the moment NeevCloud begins provisioning the GPU instance, even while the model is still loading. Factor this into time estimates for large models.
+
+Can I run multiple deployments of the same model simultaneously? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#can-i-run-multiple-deployments-of-the-same-model-simultaneously)
+
+Yes. You can deploy the same model multiple times, each on its own dedicated GPU instance. This is useful for load balancing across multiple endpoints or for running separate deployments for different environments such as staging and production. Each deployment is billed independently at its hourly GPU rate.
+
+What is the difference between Maximum Context Length and Maximum Concurrent Requests? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#what-is-the-difference-between-maximum-context-length-and-maximum-concurrent-requests)
+
+**Maximum Context Length** is the maximum number of tokens a single inference request can contain — input prompt plus generated output combined. The serving framework rejects requests that exceed this limit. For embedding models the allowed range is 1–512. For LLMs the range is higher and depends on the model's architecture.
+
+**Maximum Concurrent Requests** is how many inference requests the deployment will process simultaneously. Higher concurrency increases throughput but consumes more VRAM for the KV cache. If you set concurrency too high relative to available VRAM, the deployment may fail to start or degrade under load. The allowed range is 1–1024.
+
+**Rule of thumb:** Start with the defaults and increase Maximum Concurrent Requests incrementally once you have baseline throughput measurements. Monitor VRAM utilisation before pushing concurrency higher.
+
+Is there an SLA or uptime guarantee for running deployments? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#is-there-an-sla-or-uptime-guarantee-for-running-deployments)
+
+Refer to your NeevCloud service agreement for SLA terms applicable to your account tier. Dedicated Inferencing provides isolated GPU instances, which eliminates the class of availability issues caused by noisy neighbours on shared infrastructure. However, hardware failures, platform maintenance, and regional outages can still affect availability.
+
+For mission-critical production workloads, consider running deployments across multiple regions or maintaining a fallback endpoint.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq\#bring-your-own-model)    Bring Your Own Model
+
+_Deploying custom and private models from HuggingFace._
+
+Which model formats and architectures are supported? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#which-model-formats-and-architectures-are-supported)
+
+NeevCloud Dedicated Inferencing supports models hosted on HuggingFace in the standard transformers-compatible format. This covers most open-source LLMs, embedding models, and vision-language models. Models that require custom architecture code stored in the repository are supported when you pass the `--trust-remote-code` flag.
+
+Formats not currently supported include GGUF (quantised models for CPU/llama.cpp), ONNX, and TensorRT engine files. If your model is in one of these formats, you will need to convert it to a HuggingFace-compatible checkpoint first.
+
+Can I deploy a private or gated HuggingFace model? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#can-i-deploy-a-private-or-gated-huggingface-model)
+
+Yes. For private repositories, fill in the **Registry Username** and **Access Token** fields in the Add Model drawer. NeevCloud uses these credentials to authenticate with HuggingFace when pulling the model weights.
+
+For gated models — such as Meta's Llama family — you must have accepted the model's access agreement on HuggingFace before generating your access token. If access has not been granted, the deployment will fail at the weight-loading stage.
+
+> \[!CAUTION\] Keep your access token secure. Treat it like a password. Do not paste it into shared dashboards, chat, or version-controlled configuration files.
+
+Can I deploy a fine-tuned adapter (LoRA) on top of a base model? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#can-i-deploy-a-fine-tuned-adapter-lora-on-top-of-a-base-model)
+
+This depends on whether your fine-tuned model has been merged into the base model weights or remains as a separate LoRA adapter. If you have merged the LoRA weights into a full model checkpoint and pushed it to HuggingFace, you can deploy it directly using the Bring Your Own Model flow.
+
+Separate LoRA adapter deployment without a merged checkpoint is not supported in the current version of Dedicated Inferencing.
+
+What does --trust-remote-code actually do and is it safe to use? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#what-does-trust-remote-code-actually-do-and-is-it-safe-to-use)
+
+When the HuggingFace transformers library loads a model, it normally only uses architecture and tokenizer classes from its own built-in library. `--trust-remote-code` tells it to also execute Python files bundled with the model repository itself — custom model classes, tokenizers, or preprocessing code that the model author added to the repo.
+
+This is needed for models that use architectures not yet merged into the upstream transformers library. It is safe when the repository is from a trusted author or organisation. It is risky with unverified community models because the code executes with the same privileges as the serving process.
+
+- **Safe to use** — Official model releases from known organisations (Mistral AI, Alibaba DAMO, etc.)
+
+- **Review first** — Community fine-tunes of known base models where the code files are inherited unchanged
+
+- **Avoid** — Unverified repositories from unknown authors with custom Python files
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq\#billing-and-cost)    Billing & Cost
+
+_How charges work and how to manage your spend._
+
+When exactly does billing start and stop? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#when-exactly-does-billing-start-and-stop)
+
+Billing starts the moment you click **Deploy Model** and NeevCloud begins provisioning the GPU instance — even while the model is still loading and not yet accepting requests.
+
+Billing stops when you delete the deployment. There is no pause, suspend, or idle state. The GPU instance is reserved and billed continuously until deletion.
+
+> \[!IMPORTANT\] If a deployment fails to start — for example, because the model weights could not be loaded — check whether billing was triggered and contact NeevCloud support if you were charged for a deployment that never reached the Running state.
+
+Is there a minimum billing period per deployment? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#is-there-a-minimum-billing-period-per-deployment)
+
+Billing is metered per hour. If you deploy and delete a model within the same hour, you are charged for that partial hour. There is no minimum commitment beyond the current billing period. This means short-lived deployments for testing or one-off batch jobs are possible, but you should factor in the provisioning and teardown time when estimating cost.
+
+Does the hourly rate change based on how many requests I send? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#does-the-hourly-rate-change-based-on-how-many-requests-i-send)
+
+No. The hourly rate is fixed for the GPU configuration and does not change with request volume. You pay the same rate whether you send zero requests or saturate the GPU at maximum concurrency. This makes cost fully predictable — your bill depends only on how many hours a deployment runs, not on traffic patterns.
+
+How can I reduce my Dedicated Inferencing spend? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#how-can-i-reduce-my-dedicated-inferencing-spend)
+
+- **Delete idle deployments:** If you are not actively sending requests — for example, overnight or over weekends — delete the deployment. You can redeploy from the catalogue in a few minutes when you need it again.
+
+- **Use a smaller model for non-production environments:** Run a 7B or 8B model in development and staging. Reserve the 70B or 120B model for production where quality matters.
+
+- **Match GPU to throughput requirements:** You can select a smaller GPU configuration in the deployment drawer if your workload does not need high parallelism. A model that fits on a single RTX 5090 does not need a two-GPU configuration for light traffic.
+
+- **Maximise concurrent request usage:** Since you pay the same hourly rate regardless of traffic, make sure you are actually using the concurrency headroom of your deployment. If you are consistently under 10% GPU utilisation, consider whether you need a dedicated deployment or whether the Model API would serve you better.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq\#limits-and-performance)    Limits & Performance
+
+_Configuration limits, throughput, and capacity constraints._
+
+What are the limits for Maximum Context Length and Maximum Concurrent Requests? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#what-are-the-limits-for-maximum-context-length-and-maximum-concurrent-requests)
+
+The limits shown in the deployment drawer are:
+
+- **Maximum Context Length:** 1 to 512 tokens for embedding models. For LLMs the upper limit depends on the model's maximum supported sequence length.
+
+- **Maximum Concurrent Requests:** 1 to 1,024 requests handled simultaneously.
+
+
+These limits are set at deployment time. They cannot be changed without deleting and redeploying. Setting concurrency very high without sufficient VRAM headroom will cause the deployment to run out of memory under load. Start conservatively and increase based on measured GPU memory utilisation.
+
+How many deployments can I run simultaneously? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#how-many-deployments-can-i-run-simultaneously)
+
+The number of concurrent deployments you can run depends on your account tier and available GPU quota in your selected region. If you need a higher quota for a large-scale production rollout, contact NeevCloud support to discuss your requirements.
+
+What throughput can I expect from a single deployment? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#what-throughput-can-i-expect-from-a-single-deployment)
+
+Throughput depends on the model size, GPU configuration, request type, and the Maximum Concurrent Requests setting you configure. Indicative ranges from the catalogue:
+
+Model
+
+GPU Config
+
+Typical Concurrency Range
+
+**Llama 3.1 8B**
+
+1× RTX 5090
+
+20–100 concurrent requests
+
+**GPT-OSS-20B**
+
+2× RTX 5090
+
+10–40 concurrent requests
+
+**Llama 3.3 70B**
+
+2× RTX 5090
+
+5–20 concurrent requests
+
+**GPT-OSS-120B**
+
+2× RTX 5090
+
+2–10 concurrent requests
+
+These are practical ranges based on real-world workloads. Actual throughput for your specific request size and generation length will vary.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq\#troubleshooting)    Troubleshooting
+
+_Common issues and how to resolve them._
+
+My deployment is stuck in In Progress. What should I do? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#my-deployment-is-stuck-in-in-progress.-what-should-i-do)
+
+A deployment stuck in **In Progress** for longer than expected is usually caused by one of the following:
+
+- **Large model size:** Models above 70B parameters can take 10–20 minutes to load. Wait a bit longer before assuming something is wrong.
+
+- **GPU provisioning delay:** If GPU capacity in your selected region is constrained, the instance may take longer to provision. Try a different region or GPU configuration.
+
+- **Model loading failure:** If the model weights could not be downloaded (for example, an invalid HuggingFace repository path or a bad access token for a private repo), the deployment may hang or fail. Check the repository path and credentials in the deployment details.
+
+
+If the deployment has been in **In Progress** for more than 30 minutes, delete it and try again. Contact NeevCloud support if the issue persists.
+
+My Bring Your Own Model deployment failed to load. What are the common causes? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#my-bring-your-own-model-deployment-failed-to-load.-what-are-the-common-causes)
+
+The most common causes of a failed BYOM deployment are:
+
+- **Incorrect repository path:** Double-check the repository path format: `huggingface.co/<org>/<model-name>`. Extra slashes or typos will cause a 404.
+
+- **Missing or expired access token:** For private repos, verify your HuggingFace access token is still valid and has read access to the repository.
+
+- **Gated model without accepted terms:** If the model is gated, make sure you have accepted the access agreement on HuggingFace under your account before attempting to deploy.
+
+- **Insufficient VRAM:** If the model is too large for the selected GPU configuration, loading will fail with an out-of-memory error. Check the model's VRAM requirement and select a larger GPU.
+
+- **Missing**`--trust-remote-code` **:** Some models with custom architecture code will fail to load unless this flag is passed in Extra Arguments.
+
+- **Invalid Extra Arguments:** A typo or unsupported flag in the Extra Arguments field will cause the serving process to exit on startup. Check for formatting errors — arguments should be space-separated.
+
+
+My endpoint is Running but inference requests are timing out or returning errors. What should I check? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq#my-endpoint-is-running-but-inference-requests-are-timing-out-or-returning-errors.-what-should-i-chec)
+
+- **Check Maximum Concurrent Requests:** If your concurrency setting is too low and you are sending more simultaneous requests than the limit, excess requests will be queued or rejected.
+
+- **Check Maximum Context Length:** Requests with a prompt that exceeds the configured context length limit will be rejected. Increase the limit or shorten your prompts.
+
+- **Check GPU utilisation:** If you have set concurrency very high and the GPU is running out of VRAM under load, performance will degrade significantly. Reduce the Maximum Concurrent Requests setting.
+
+- **Check the request format:** Make sure your request body matches the endpoint's expected format. Check the model's documentation for the correct input schema.
+
+
+If none of these resolve the issue, check the deployment logs in the NeevCloud console or contact support with the deployment ID and a sample failing request.
+
+[PreviousBilling](https://docs.ai.neevcloud.com/ai-inference/overview-3/billing) [NextOverview](https://docs.ai.neevcloud.com/ai-storage/overview)
+
+Last updated 21 days ago

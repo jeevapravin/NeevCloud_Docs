@@ -1,0 +1,195 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization.md).
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#pricing-model)    Pricing Model
+
+NeevCloud uses transparent, usage-based pricing that aligns costs with actual consumption. You're never paying for idle resources or overprovisioned capacity.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#pay-per-token-structure)    Pay-Per-Token Structure
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#how-token-billing-works)    How Token Billing Works
+
+Tokens are the fundamental unit of text processing in language models. Roughly speaking:
+
+- 1 token ≈ 4 characters of English text
+
+- 1 token ≈ ¾ of a word
+
+- 100 tokens ≈ 75 words
+
+
+When you make a request:
+
+- Your input (prompt, context, etc.) is counted as input tokens
+
+- The model's response is counted as output tokens
+
+- You're billed for both, with output tokens typically costing more
+
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#example-calculation)    Example Calculation
+
+Let's say a model charges:
+
+- $0.50 per million input tokens
+
+- $1.50 per million output tokens
+
+
+If you send a 1,000-token prompt and receive a 500-token response:
+
+- Input cost: (1,000 / 1,000,000) × $0.50 = $0.0005
+
+- Output cost: (500 / 1,000,000) × $1.50 = $0.00075
+
+- **Total cost per request: $0.00125**
+
+
+For 10,000 similar requests per day, your monthly cost would be approximately $375.
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#why-output-tokens-cost-more)    Why Output Tokens Cost More
+
+Generating text requires more computation than processing it. When you send input tokens, the model:
+
+- Reads and encodes the text
+
+- Builds internal representations
+
+
+When the model generates output tokens, it:
+
+- Runs complex neural network calculations for each token
+
+- Samples from probability distributions
+
+- Maintains coherence across the entire response
+
+- Performs this iteratively for each output token
+
+
+This is why output tokens typically cost 2-3x more than input tokens.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#no-hidden-fees)    No Hidden Fees
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#whats-included-in-token-pricing)    What's Included in Token Pricing
+
+Your per-token cost covers:
+
+- GPU compute time for inference
+
+- Model loading and memory allocation
+
+- Load balancing and autoscaling
+
+- Redundancy and failover
+
+- Monitoring and logging infrastructure
+
+- API gateway and networking
+
+- Data transfer and bandwidth
+
+
+You don't pay separately for any infrastructure components.
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#what-you-dont-pay-for)    What You Don't Pay For
+
+- Idle time between requests
+
+- Model deployment or setup
+
+- Minimum usage commitments
+
+- Infrastructure maintenance
+
+- Failed requests (you're only charged for successful requests that return tokens)
+
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#no-minimum-commitments)    No Minimum Commitments
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#complete-flexibility)    Complete Flexibility
+
+You can:
+
+- Start using a model with a single request
+
+- Scale up to millions of requests per day
+
+- Scale back down to zero requests
+
+- Enable or disable models at any time
+
+- Switch between models without penalties
+
+
+There are no contracts, no reserved capacity requirements, and no charges when you're not making requests.
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#ideal-for-variable-workloads)    Ideal for Variable Workloads
+
+This model works well when:
+
+- Testing multiple models to find the best fit
+
+- Running pilot programs with uncertain demand
+
+- Building applications with unpredictable usage patterns
+
+- Handling seasonal or event-driven traffic spikes
+
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#real-time-billing-visibility)    Real-Time Billing Visibility
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#dashboard-transparency)    Dashboard Transparency
+
+Your NeevCloud dashboard shows:
+
+- Current costs updating as requests complete
+
+- Per-model cost breakdown
+
+- Token usage trends over time
+
+- Projected monthly costs based on current usage patterns
+
+
+This visibility helps you:
+
+- Stay within budget constraints
+
+- Identify cost spikes immediately
+
+- Make data-driven decisions about model selection and optimization
+
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#no-billing-surprises)    No Billing Surprises
+
+You'll never receive an unexpected bill. The dashboard shows exactly what you'll be charged before the invoice is generated.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#cost-efficient-scaling)    Cost-Efficient Scaling
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#automatic-optimization)    Automatic Optimization
+
+As your usage increases, the per-token efficiency improves because:
+
+- Models stay loaded in memory (no repeated loading costs)
+
+- Request batching optimizes GPU utilization
+
+- Infrastructure is fully utilized, reducing per-request overhead
+
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/pricing-cost-optimization\#right-sizing-your-usage)    Right-Sizing Your Usage
+
+Use the monitoring tools to optimize costs:
+
+- If quality meets your needs with a smaller model, switch to save costs
+
+- If response times are critical, upgrade to a larger model despite higher costs
+
+- If output length is excessive, add `max_tokens` limits to control costs
+
+
+The pay-per-token model gives you complete control over the cost-quality-performance tradeoff.
+
+[PreviousMonitoring & Analytics](https://docs.ai.neevcloud.com/ai-inference/overview-1/monitoring-analytics) [NextNext Steps](https://docs.ai.neevcloud.com/ai-inference/overview-1/next-step)
+
+Last updated 5 months ago

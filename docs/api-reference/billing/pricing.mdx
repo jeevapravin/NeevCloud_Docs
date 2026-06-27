@@ -1,0 +1,527 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/billing/pricing.md).
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/billing/pricing\#get-api-v1-pricing-products)    List all products in the catalog
+
+gethttps://api.ai.neevcloud.com/billing/api/v1/pricing/products
+
+Retrieve a paginated list of products with optional filtering by name
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+JWT token for authentication
+
+Query parameters
+
+pageinteger · min: 1Optional
+
+Page number for pagination
+
+Default:`1`
+
+limitinteger · min: 1 · max: 100Optional
+
+Number of items per page
+
+Default:`20`
+
+namestring · max: 255Optional
+
+Filter products by name (case-insensitive partial match)
+
+Responses
+
+200
+
+Products retrieved successfully
+
+application/json
+
+Paginated list of products
+
+productsobject · ProductResponse\[\]Required
+
+Product information with timestamps
+
+Show properties
+
+paginationobject · PaginationResponseRequired
+
+Pagination metadata
+
+Show properties
+
+400
+
+Invalid request parameters
+
+application/json
+
+500
+
+Internal server error
+
+application/json
+
+get/api/v1/pricing/products
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /billing/api/v1/pricing/products HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Products retrieved successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "products": [\
+    {\
+      "product_id": "gpu-example-001",\
+      "name": "Example GPU SKU",\
+      "description": "Illustrative billing catalog row.",\
+      "unit": "hours",\
+      "category": "compute",\
+      "product_type": "sku",\
+      "created_at": "2026-04-01T10:00:00Z",\
+      "updated_at": "2026-04-01T10:00:00Z"\
+    }\
+  ],
+  "pagination": {
+    "total_items": 1,
+    "total_pages": 1,
+    "current_page": 1,
+    "items_per_page": 20
+  }
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/billing/pricing\#get-api-v1-products-models-api)    List AI models for inference
+
+gethttps://api.ai.neevcloud.com/billing/api/v1/products/models-api
+
+Retrieve a paginated list of AI models with pricing information and technical attributes. Supports search across model name, description, tags, and features.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+JWT token for authentication
+
+Query parameters
+
+searchstringOptional
+
+Search query to filter models by name, description, tags, or features (case-insensitive partial match)
+
+Example: `gpt-4`
+
+task\_typestring · enumOptional
+
+Task type filter for AI models
+
+Example: `chat`Possible values:`chat``embeddings``image-generation`
+
+providerstringOptional
+
+Filter by provider (e.g., openai, anthropic). Searches within the providers array in attributes.
+
+order\_bystring · enumOptional
+
+Sort order for listing models
+
+Default:`most_recent`Example: `most_recent`Possible values:`most_recent``name_asc``name_desc`
+
+pageintegerOptional
+
+Page number
+
+Default:`1`
+
+limitinteger · max: 100Optional
+
+Items per page
+
+Default:`20`
+
+Responses
+
+200
+
+Models retrieved successfully
+
+application/json
+
+productsobject · ModelProductResponse\[\]Required
+
+Show properties
+
+paginationobject · PaginationResponseRequired
+
+Pagination metadata
+
+Show properties
+
+400
+
+Invalid request parameters
+
+application/json
+
+500
+
+Internal server error
+
+application/json
+
+get/api/v1/products/models-api
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /billing/api/v1/products/models-api HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Models retrieved successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "products": [\
+    {\
+      "product_id": "inference-gpt-4",\
+      "model_id": "openai/gpt-4",\
+      "name": "GPT-4",\
+      "description": "OpenAI GPT-4 model",\
+      "product_type": "model",\
+      "unit": "token",\
+      "attributes": {\
+        "provider": "openai",\
+        "task_type": "chat",\
+        "context_window": 128000\
+      },\
+      "input_token_price": 0.0000025,\
+      "output_token_price": 0.00001,\
+      "currency": "USD"\
+    }\
+  ],
+  "pagination": {
+    "total_items": 1,
+    "total_pages": 1,
+    "current_page": 1,
+    "items_per_page": 20
+  }
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/billing/pricing\#get-api-v1-pricing-plans)    List price definitions with product information
+
+gethttps://api.ai.neevcloud.com/billing/api/v1/pricing/plans
+
+Retrieve currently effective price definitions with joined product information, supporting filters for product\_id(s), region\_id, plan\_id, currency, plan\_type, and resource\_type
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+JWT token for authentication
+
+Query parameters
+
+product\_idstringOptional
+
+Filter by product ID(s) - comma-separated list
+
+Example: `gpu-rtx5090-32g-8cpu-32g,gpu-rtx3090-24g-8cpu-32g`
+
+region\_idstringOptional
+
+Filter by region ID
+
+Example: `as-south-1`
+
+plan\_idstringOptional
+
+Filter by pricing plan ID
+
+Example: `gpu-rtx5090-32g-8cpu-32g-ondemand`
+
+currencystring · enumOptional
+
+Filter by currency
+
+Example: `USD`Possible values:`USD``INR``EUR`
+
+plan\_typestring · enumOptional
+
+Filter by pricing plan type
+
+Example: `reserved`Possible values:`ondemand``reserved`
+
+resource\_typestringOptional
+
+Filter by resource type. Supports both prefix matching (e.g., 'gpu' matches product\_ids starting with 'gpu-') and category matching (e.g., 'llm\_inference', 'storage'). Common prefix values: gpu, storage, network, cpu, airuntime
+
+Example: `gpu`
+
+pageinteger · min: 1Optional
+
+Page number for pagination
+
+Default:`1`
+
+limitinteger · min: 1 · max: 100Optional
+
+Number of items per page
+
+Default:`20`
+
+Responses
+
+200
+
+Price definitions retrieved successfully
+
+application/json
+
+Paginated list of price definitions with product information
+
+pricesobject · PriceDefinitionWithProduct\[\]Required
+
+Price definition with joined product information
+
+Show properties
+
+paginationobject · PaginationResponseRequired
+
+Pagination metadata
+
+Show properties
+
+400
+
+Invalid request parameters
+
+application/json
+
+500
+
+Internal server error
+
+application/json
+
+get/api/v1/pricing/plans
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /billing/api/v1/pricing/plans HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Price definitions retrieved successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "prices": [\
+    {\
+      "price_id": "price-123",\
+      "price_plan_id": "gpu-rtx5090-32g-8cpu-32g-reserved-1m",\
+      "product_id": "gpu-rtx5090-32g-8cpu-32g",\
+      "price_type": "flat",\
+      "unit_price": 2.5,\
+      "currency": "USD",\
+      "region_id": "as-south-1",\
+      "effective_from": "2026-04-01T00:00:00Z",\
+      "effective_until": null,\
+      "version": 1,\
+      "created_at": "2026-04-01T10:30:00Z",\
+      "updated_at": "2026-04-01T10:30:00Z",\
+      "product_name": "RTX 5090 GPU 32GB VRAM 8 CPU 32GB RAM",\
+      "product_description": "NVIDIA RTX 5090 GPU with 32GB VRAM.",\
+      "product_unit": "hours",\
+      "is_active": true,\
+      "plan_type": "reserved",\
+      "off_percent": null,\
+      "amount_saved": null,\
+      "metadata": {}\
+    }\
+  ],
+  "pagination": {
+    "total_items": 1,
+    "total_pages": 1,
+    "current_page": 1,
+    "items_per_page": 20
+  }
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/billing/pricing\#get-api-v1-pricing-plans-plan_id)    Retrieve details of a specific pricing plan
+
+gethttps://api.ai.neevcloud.com/billing/api/v1/pricing/plans/{plan\_id}
+
+Get detailed information about a pricing plan including its price definitions
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+JWT token for authentication
+
+Path parameters
+
+plan\_idstring · min: 1 · max: 100Required
+
+The unique identifier of the pricing plan
+
+Responses
+
+200
+
+Pricing plan details retrieved successfully
+
+application/json
+
+Detailed pricing plan information with price definitions
+
+idstringRequiredExample: `gpu-rtx5090-32g-8cpu-32g-reserved-1m`
+
+descriptionstringRequiredExample: `RTX 5090 32GB Reserved 1 Month`
+
+plan\_typestringRequiredExample: `reserved`
+
+commitment\_durationstring · nullableOptionalExample: `1m`
+
+is\_activebooleanRequiredExample: `true`
+
+created\_atstring · date-timeRequiredExample: `2024-01-15T10:30:00Z`
+
+updated\_atstring · date-timeRequiredExample: `2024-01-15T10:30:00Z`
+
+price\_definitionsobject · PriceDefinition\[\]Required
+
+Price definition for a specific product and plan
+
+Show properties
+
+404
+
+Pricing plan not found
+
+application/json
+
+500
+
+Internal server error
+
+application/json
+
+get/api/v1/pricing/plans/{plan\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /billing/api/v1/pricing/plans/{plan_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Pricing plan details retrieved successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "gpu-example-reserved-1m",
+  "description": "Example reserved plan (illustrative)",
+  "plan_type": "reserved",
+  "commitment_duration": "1m",
+  "is_active": true,
+  "created_at": "2026-04-01T12:00:00Z",
+  "updated_at": "2026-04-01T12:00:00Z",
+  "price_definitions": [\
+    {\
+      "price_id": "price-123",\
+      "price_plan_id": "gpu-example-reserved-1m",\
+      "product_id": "gpu-rtx5090-32g-8cpu-32g",\
+      "price_type": "flat",\
+      "unit_price": 2.5,\
+      "currency": "USD",\
+      "region_id": "as-south-1",\
+      "effective_from": "2026-04-01T00:00:00Z",\
+      "effective_until": null,\
+      "version": 1,\
+      "metadata": {},\
+      "created_at": "2026-04-01T10:30:00Z",\
+      "updated_at": "2026-04-01T10:30:00Z"\
+    }\
+  ]
+}
+```
+
+[PreviousBilling API](https://docs.ai.neevcloud.com/api-reference/billing) [NextBilling](https://docs.ai.neevcloud.com/api-reference/billing/billing)
+
+Last updated 12 days ago

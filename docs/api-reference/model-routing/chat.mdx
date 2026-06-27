@@ -1,0 +1,281 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/model-routing/chat.md).
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/model-routing/chat\#post-v1-chat-completions)    Create Chat Completion
+
+posthttps://inference.ai.neevcloud.com/v1/chat/completions
+
+Creates a model response for the given chat conversation. This endpoint is OpenAI-compatible.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+JWT token or API key for authentication.
+
+Header parameters
+
+OrgIDstringOptional
+
+organization ID for required if request is made using access token.
+
+ProjectIDstringOptional
+
+project ID required if request is made using access token.
+
+Body
+
+application/json
+
+application/json
+
+Request body for chat completion, following OpenAI's API format.
+
+modelstringRequired
+
+ID of the model to use.
+
+Example: `gpt-4`
+
+messagesobject · ChatMessage\[\] · min: 1Required
+
+A list of messages comprising the conversation so far.
+
+Show properties
+
+temperaturenumber · float · max: 2Optional
+
+Sampling temperature between 0 and 2. Higher values make output more random.
+
+Default:`1`Example: `0.7`
+
+top\_pnumber · float · max: 1Optional
+
+Nucleus sampling probability. Use this or temperature, not both.
+
+Default:`1`Example: `1`
+
+ninteger · min: 1 · max: 128Optional
+
+How many chat completion choices to generate for each input message.
+
+Default:`1`Example: `1`
+
+streambooleanOptional
+
+If set, partial message deltas will be sent as server-sent events.
+
+Default:`false`Example: `false`
+
+stopone of · nullableOptional
+
+Up to 4 sequences where the API will stop generating further tokens.
+
+stringOptional
+
+or
+
+string\[\] · max: 4Optional
+
+max\_tokensinteger · min: 1 · nullableOptional
+
+Maximum number of tokens to generate in the chat completion.
+
+Example: `1024`
+
+presence\_penaltynumber · float · min: -2 · max: 2Optional
+
+Penalize new tokens based on whether they appear in the text so far.
+
+Default:`0`Example: `0`
+
+frequency\_penaltynumber · float · min: -2 · max: 2Optional
+
+Penalize new tokens based on their existing frequency in the text.
+
+Default:`0`Example: `0`
+
+logit\_biasobject · nullableOptional
+
+Modify the likelihood of specified tokens appearing in the completion.
+
+Show properties
+
+userstringOptional
+
+A unique identifier representing your end-user for abuse monitoring.
+
+Example: `user-123`
+
+seedinteger · nullableOptional
+
+If specified, attempts to sample deterministically for reproducible outputs.
+
+toolsobject · ChatCompletionTool\[\]Optional
+
+A list of tools the model may call.
+
+Show properties
+
+tool\_choiceone ofOptional
+
+Controls which (if any) tool is called by the model.
+
+string · enumOptionalPossible values:`none``auto``required`
+
+or
+
+object · ChatCompletionNamedToolChoiceOptional
+
+Specifies a tool the model should use.
+
+Show properties
+
+response\_formatobject · ResponseFormatOptional
+
+The format that the model must output.
+
+Show properties
+
+Responses
+
+200
+
+Chat completion response
+
+application/json
+
+Represents a chat completion response returned by model.
+
+idstringRequired
+
+A unique identifier for the chat completion.
+
+Example: `chatcmpl-abc123`
+
+objectstring · enumRequired
+
+The object type, which is always "chat.completion".
+
+Example: `chat.completion`Possible values:`chat.completion`
+
+createdinteger · int64Required
+
+The Unix timestamp (in seconds) of when the chat completion was created.
+
+Example: `1677652288`
+
+modelstringRequired
+
+The model used for the chat completion.
+
+Example: `gpt-4`
+
+choicesobject · ChatCompletionChoice\[\]Required
+
+A list of chat completion choices.
+
+Show properties
+
+usageobject · CompletionUsageOptional
+
+Usage statistics for the completion request.
+
+Show properties
+
+system\_fingerprintstringOptional
+
+A fingerprint representing the backend configuration.
+
+Example: `fp_44709d6fcb`
+
+400
+
+Bad request - invalid parameters
+
+application/json
+
+401
+
+Unauthorized - invalid or missing API key
+
+application/json
+
+429
+
+Rate limit exceeded
+
+application/json
+
+500
+
+Internal server error
+
+application/json
+
+post/v1/chat/completions
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /v1/chat/completions HTTP/1.1
+Host: inference.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 103
+
+{
+  "model": "gpt-4",
+  "messages": [\
+    {\
+      "role": "user",\
+      "content": "Say hello in one sentence."\
+    }\
+  ],
+  "temperature": 0.7
+}
+```
+
+Test it
+
+200
+
+Chat completion response
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "chatcmpl-example",
+  "object": "chat.completion",
+  "created": 1677652288,
+  "model": "gpt-4",
+  "choices": [\
+    {\
+      "index": 0,\
+      "message": {\
+        "role": "assistant",\
+        "content": "Hello — how can I help today?"\
+      },\
+      "finish_reason": "stop"\
+    }\
+  ],
+  "usage": {
+    "prompt_tokens": 14,
+    "completion_tokens": 9,
+    "total_tokens": 23
+  }
+}
+```
+
+[PreviousModel Routing API](https://docs.ai.neevcloud.com/api-reference/model-routing) [NextModels](https://docs.ai.neevcloud.com/api-reference/model-routing/models)
+
+Last updated 16 days ago

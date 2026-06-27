@@ -1,0 +1,126 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/ai-inference/overview-1/authentication.md).
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/authentication\#api-authentication)    API Authentication
+
+To send requests to your model endpoints, your application needs an API key. This key serves as both your identity and your authorization to use NeevCloud resources.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/authentication\#why-api-keys-matter)    Why API Keys Matter
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/authentication\#authentication)    Authentication
+
+The API key proves that requests are coming from your account, not an unauthorized third party. Every request you send includes this key in the Authorization header, and NeevCloud validates it before processing the request.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/authentication\#usage-attribution)    Usage Attribution
+
+NeevCloud tracks which API key is making each request. This allows:
+
+- Accurate billing based on your actual token consumption
+
+- Usage analytics showing which applications or environments are consuming the most tokens
+
+- Rate limiting to prevent accidental or intentional abuse
+
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/authentication\#granular-access-control)    Granular Access Control
+
+You can create multiple API keys for different purposes:
+
+- One key for development environments
+
+- Another for staging environments
+
+- A third for production applications
+
+- Separate keys for different teams or projects
+
+
+If one key is compromised, you can revoke it without affecting other keys or interrupting other systems.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/authentication\#security-isolation)    Security Isolation
+
+If you suspect a key has been exposed (committed to a public repository, shared accidentally, etc.), you can revoke it immediately. Only requests using that specific key will stop working. Your other keys continue functioning normally.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/authentication\#creating-an-api-key)    Creating an API Key
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/authentication\#step-by-step-process)    Step-by-Step Process
+
+1. **Navigate to API Key Management** In your NeevCloud dashboard, go to **AI Inference** → **Security** → **API Keys**. This page shows all your existing keys and their usage.
+
+2. **Create New Key** Click **Create New API Key**. You'll be prompted to provide a name for the key.
+
+3. **Name Your Key Descriptively** Use names that clearly indicate the key's purpose:
+
+
+
+   - "Production Web App"
+
+   - "Development Environment"
+
+   - "Data Pipeline"
+
+   - "Mobile App v2"
+
+
+Good naming makes it easy to identify which key to revoke if there's a security issue.
+
+4. **Copy and Store Securely** **Critical:** The API key is displayed only once. After you close this window, you cannot view it again. Copy the key immediately and store it in a secure location:
+
+
+
+   - Password manager
+
+   - Secrets management system (AWS Secrets Manager, HashiCorp Vault, etc.)
+
+   - Environment variables in your deployment system
+
+
+Never store API keys in:
+
+   - Source code repositories
+
+   - Public documentation
+
+   - Client-side code (JavaScript in browsers)
+
+   - Shared documents or wikis
+
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/authentication\#api-key-best-practices)    API Key Best Practices
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/authentication\#treat-keys-like-passwords)    Treat Keys Like Passwords
+
+Your API key grants access to your NeevCloud resources and will result in charges to your account. Protect it with the same care you'd use for a password or credit card number.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/authentication\#use-environment-variables)    Use Environment Variables
+
+In your application code, load the API key from an environment variable rather than hardcoding it:
+
+GitBook AssistantAskCopy
+
+```
+import os
+api_key = os.environ.get('NEEV_API_KEY')
+```
+
+This prevents accidentally committing the key to version control.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/authentication\#rotate-keys-regularly)    Rotate Keys Regularly
+
+For high-security applications, create new API keys periodically (monthly or quarterly) and deprecate old ones. This limits the exposure window if a key is compromised.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/authentication\#revoke-compromised-keys-immediately)    Revoke Compromised Keys Immediately
+
+If a key is exposed:
+
+- Revoke it in the dashboard immediately
+
+- Generate a new key
+
+- Update your applications with the new key
+
+- Review recent usage for suspicious activity
+
+
+[PreviousGetting Started](https://docs.ai.neevcloud.com/ai-inference/overview-1/getting-started) [NextDeveloper Guide](https://docs.ai.neevcloud.com/ai-inference/overview-1/developer-guide)
+
+Last updated 5 months ago

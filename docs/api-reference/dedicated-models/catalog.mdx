@@ -1,0 +1,275 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/dedicated-models/catalog.md).
+
+Browse the NeevAI model catalog to discover available models, their recommended GPU configurations, and per-hour pricing. Use the `id` field from a catalog item as the `model_id` when creating a deployment.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/dedicated-models/catalog\#get-api-v1beta1-aimodels-catalog)    Browse model catalog
+
+gethttps://api.ai.neevcloud.com/aimodels/api/v1beta1/aimodels-catalog
+
+Lists all AI models available for deployment on NeevAI, along with recommended GPU hardware and estimated per-hour pricing.
+
+Use the url-safe `id` field from a catalog item as `model_id` when creating a deployment, and as the `{model_id}` path parameter on `GET /api/v1beta1/aimodels-catalog/{model_id}`. The `model_id` field holds the slash HuggingFace path used for inference / the Model Routing API. Use the `recommended_gpu.gpu_config_id` as a starting point for `gpu_config_id` in the deployment request (you can also pick a different GPU from the inventory API).
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Query parameters
+
+task\_typestringOptional
+
+Filter by the model's primary task type. Common values: `text-generation`, `text-to-image`, `text-to-speech`, `embeddings`.
+
+searchstringOptional
+
+Case-insensitive search filter applied to the model name and description.
+
+Responses
+
+200
+
+List of available models with pricing and GPU recommendations.
+
+application/json
+
+itemsobject · CatalogItem\[\]Optional
+
+Show properties
+
+401
+
+The request is missing a valid Bearer token.
+
+application/json
+
+403
+
+The authenticated user does not have permission to perform this action.
+
+application/json
+
+500
+
+An unexpected error occurred on the server. Please retry or contact support.
+
+application/json
+
+get/api/v1beta1/aimodels-catalog
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /aimodels/api/v1beta1/aimodels-catalog HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+List of available models with pricing and GPU recommendations.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "items": [\
+    {\
+      "id": "meta-llama-Llama-3.1-8B-Instruct",\
+      "model_id": "meta-llama/Llama-3.1-8B-Instruct",\
+      "name": "Llama 3.1 8B",\
+      "description": "Meta's Llama 3.1 8B instruction-tuned model",\
+      "task_type": "text-generation",\
+      "parameters_size": "8B",\
+      "license": "Llama 3 Community License",\
+      "owner_org_id": "neevai",\
+      "recommended_gpu": {\
+        "gpu_config_id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",\
+        "gpu_count": 1,\
+        "vram_gb": 80\
+      },\
+      "unit_price": 2.5,\
+      "currency": "USD",\
+      "framework": "vllm"\
+    }\
+  ]
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/dedicated-models/catalog\#get-api-v1beta1-aimodels-catalog-id)    Get a single catalog model
+
+gethttps://api.ai.neevcloud.com/aimodels/api/v1beta1/aimodels-catalog/{id}
+
+Returns the full details for one catalog model — configurations (tunable serving parameters), recommended GPU, license, framework, and estimated per-hour pricing — enriched the same way as the list endpoint but for a single model.
+
+The `{id}` path parameter is the catalog item's url-safe `id` (slashes replaced with hyphens, e.g. `openai-gpt-oss-120b`), as returned in the `id` field of `GET /api/v1beta1/aimodels-catalog`. It is NOT the slash HuggingFace path (that is exposed as the `model_id` field on each catalog item).
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+idstringRequired
+
+The catalog item's url-safe `id` (e.g. `openai-gpt-oss-120b`), as returned in the `id` field of `GET /api/v1beta1/aimodels-catalog`.
+
+Example: `openai-gpt-oss-120b`
+
+Responses
+
+200
+
+The requested catalog model with pricing and GPU recommendation.
+
+application/json
+
+idstringOptional
+
+Url-safe catalog id (slashes replaced with hyphens, e.g. "meta-llama-Llama-3.1-405B"). Use this as the `{model_id}` path parameter on the catalog detail endpoint and as `model_id` when creating a deployment.
+
+model\_idstringOptional
+
+The model's slash HuggingFace path (e.g. "meta-llama/Llama-3.1-405B"). This is the identity used for inference / the Model Routing API; pass it as the `model` field in inference requests. It is NOT the deploy `model_id` (use `id` for that).
+
+namestringOptional
+
+Display name (e.g., "Llama 3.1 405B")
+
+descriptionstringOptional
+
+model\_urlstringOptional
+
+URL to the model page (e.g., HuggingFace model page)
+
+task\_typestringOptional
+
+The model's primary task (e.g., text-generation, text-to-image)
+
+parameters\_sizestringOptional
+
+Human-readable parameter count (e.g., "405B", "20B", "335M")
+
+licensestringOptional
+
+License type (e.g., "Apache 2.0", "MIT")
+
+owner\_org\_idstringOptional
+
+Organization that owns/manages this catalog entry (default "neevai")
+
+iconstring · byteOptional
+
+Base64-encoded icon image
+
+recommended\_gpuobject · RecommendedGPUOptional
+
+Show properties
+
+unit\_pricenumberOptional
+
+Price per hour (synced from billing service)
+
+currencystringOptional
+
+Currency code (e.g., "USD")
+
+frameworkstringOptional
+
+Serving framework (e.g., "vllm", "tgi")
+
+configurationsobject · ConfigParameter\[\]Optional
+
+Tunable serving parameters for this model, each with its default, minimum, and maximum allowed value. Submit chosen values via the `config` object in the deploy request (`POST .../aimodels`); values outside the advertised range are rejected.
+
+Show properties
+
+401
+
+The request is missing a valid Bearer token.
+
+application/json
+
+403
+
+The authenticated user does not have permission to perform this action.
+
+application/json
+
+404
+
+The requested resource was not found.
+
+application/json
+
+500
+
+An unexpected error occurred on the server. Please retry or contact support.
+
+application/json
+
+get/api/v1beta1/aimodels-catalog/{id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /aimodels/api/v1beta1/aimodels-catalog/{id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+The requested catalog model with pricing and GPU recommendation.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "openai-gpt-oss-120b",
+  "model_id": "openai/gpt-oss-120b",
+  "name": "GPT-OSS-120B",
+  "description": "OpenAI's 120B open-weight LLM for text generation",
+  "task_type": "text-generation",
+  "parameters_size": "120B",
+  "license": "Apache 2.0",
+  "owner_org_id": "neevai",
+  "recommended_gpu": {
+    "gpu_config_id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+    "gpu_count": 1,
+    "vram_gb": 80
+  },
+  "unit_price": 2.5,
+  "currency": "USD",
+  "framework": "vllm"
+}
+```
+
+[PreviousAI Model](https://docs.ai.neevcloud.com/api-reference/dedicated-models/ai-model) [NextModel Routing API](https://docs.ai.neevcloud.com/api-reference/model-routing)
+
+Last updated 12 days ago

@@ -1,0 +1,661 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/storage/network-volumes.md).
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/storage/network-volumes\#get-api-v1beta1-orgs-org_id-projects-project_id-volumes)    List Network Volumes
+
+gethttps://api.ai.neevcloud.com/storage/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/volumes
+
+Retrieves a list of network storage volumes for a specific project.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Bearer authentication header of the form Bearer <token>.
+
+Path parameters
+
+org\_idstringRequired
+
+The organization identifier.
+
+project\_idstringRequired
+
+The project identifier.
+
+Query parameters
+
+pageinteger · min: 1Optional
+
+Page number for pagination (starts from 1)
+
+Default:`1`
+
+limitinteger · min: 1 · max: 100Optional
+
+Number of items per page (max 100)
+
+Default:`20`
+
+availablebooleanOptional
+
+Filter for available volumes. When true, returns only volumes with status='Bound'. This is a convenience filter equivalent to status=bound.
+
+Example: `true`
+
+Responses
+
+200
+
+A paginated list of volumes.
+
+application/json
+
+volumesobject · NetworkVolumeResponse\[\]Optional
+
+Array of network volumes
+
+Show properties
+
+paginationobject · ListNetworkVolumesPaginationOptional
+
+Show properties
+
+400
+
+The request is invalid.
+
+application/json
+
+401
+
+Unauthorized access.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+get/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/volumes
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /storage/api/v1beta1/orgs/{org_id}/projects/{project_id}/volumes HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+A paginated list of volumes.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "volumes": [\
+    {\
+      "id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",\
+      "name": "training-data-vol",\
+      "orgID": "org-abc123",\
+      "projectID": "prj-def456",\
+      "regionID": "as-south-1",\
+      "sizeGB": 100,\
+      "planID": "storage-network-standard-1gb-1h",\
+      "status": "bound",\
+      "createdAt": "2026-04-01T10:00:00Z"\
+    }\
+  ],
+  "pagination": {
+    "current_page": 1,
+    "items_per_page": 20,
+    "total_items": 1,
+    "total_pages": 1
+  }
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/storage/network-volumes\#post-api-v1beta1-orgs-org_id-projects-project_id-volumes)    Create a Network Volume
+
+posthttps://api.ai.neevcloud.com/storage/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/volumes
+
+Creates a new network storage volume.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Bearer authentication header of the form Bearer <token>.
+
+Path parameters
+
+org\_idstringRequired
+
+The organization identifier.
+
+project\_idstringRequired
+
+The project identifier.
+
+Body
+
+application/json
+
+application/json
+
+namestringOptional
+
+Name for the volume (optional, will be auto-generated if not provided)
+
+sizeGBinteger · min: 1 · max: 1000Required
+
+Size of the network volume in gigabytes
+
+regionIDstringRequired
+
+Region ID where the network volume should be created
+
+volumeModestring · enumRequired
+
+Use `filesystem` for shared mount workloads and `block` for disk-like workloads.
+
+Default:`filesystem`Possible values:`filesystem``block`
+
+mountPathstringOptional
+
+Mount path for the network volume
+
+attachedToobject · AttachedTo\[\]Optional
+
+Optional list of AIRuntime instances to attach to this volume during creation
+
+Show properties
+
+Responses
+
+201
+
+Network Volume created successfully.
+
+application/json
+
+400
+
+The request is invalid.
+
+application/json
+
+401
+
+Unauthorized access.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+post/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/volumes
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /storage/api/v1beta1/orgs/{org_id}/projects/{project_id}/volumes HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 65
+
+{
+  "name": "training-data-vol",
+  "sizeGB": 100,
+  "regionID": "as-south-1"
+}
+```
+
+Test it
+
+201
+
+Network Volume created successfully.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "name": "training-data-vol",
+  "orgID": "org-abc123",
+  "projectID": "prj-def456",
+  "regionID": "as-south-1",
+  "sizeGB": 100,
+  "planID": "storage-network-standard-1gb-1h",
+  "status": "pending",
+  "airuntime_instances": [],
+  "volumeAttachments": [],
+  "createdAt": "2026-04-01T10:05:00Z",
+  "updatedAt": "2026-04-01T10:05:00Z"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/storage/network-volumes\#get-api-v1beta1-orgs-org_id-projects-project_id-volumes-volume_id)    Get Network Volume
+
+gethttps://api.ai.neevcloud.com/storage/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/volumes/{volume\_id}
+
+Retrieves details of a specific network volume.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Bearer authentication header of the form Bearer <token>.
+
+Path parameters
+
+org\_idstringRequired
+
+The organization identifier.
+
+project\_idstringRequired
+
+The project identifier.
+
+volume\_idstring · uuidRequired
+
+The volume identifier.
+
+Responses
+
+200
+
+Network Volume details.
+
+application/json
+
+idstring · uuidRequired
+
+Unique identifier for the network volume
+
+namestringRequired
+
+Name of the network volume
+
+orgIDstringRequired
+
+Organization identifier
+
+projectIDstringRequired
+
+Project identifier
+
+regionIDstringRequired
+
+Region ID where the network volume is located
+
+sizeGBintegerRequired
+
+Size of the volume in gigabytes
+
+volumeModestringRequired
+
+Volume mode of the volume (filesystem or block)
+
+planIDstringRequired
+
+The pricing plan ID associated with this volume
+
+statusstring · enumRequired
+
+Current status of the volume (PVC state: Pending=creating, Bound=ready, Failed=error)
+
+Possible values:`pending``bound``failed``terminated`
+
+extension\_statusstring · enumOptional
+
+Status of the latest volume extension operation, if any.
+
+Possible values:`resizing``succeeded``failed`
+
+actual\_sizeGBintegerOptional
+
+Last observed provisioned capacity in gigabytes for the latest volume extension operation.
+
+airuntime\_instancesobject · AttachedTo\[\]Optional
+
+List of AIRuntime instances attached to this volume
+
+Show properties
+
+volumeAttachmentsobject · VolumeAttachmentResponse\[\]Optional
+
+Currently-mounted resource attachments for this volume.
+
+Show properties
+
+createdAtstring · date-timeOptional
+
+Timestamp when the volume was created
+
+updatedAtstring · date-timeOptional
+
+Timestamp when the volume was last updated
+
+401
+
+Unauthorized access.
+
+application/json
+
+404
+
+The network volume was not found.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+get/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/volumes/{volume\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /storage/api/v1beta1/orgs/{org_id}/projects/{project_id}/volumes/{volume_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Network Volume details.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "name": "training-data-vol",
+  "orgID": "org-abc123",
+  "projectID": "prj-def456",
+  "regionID": "as-south-1",
+  "sizeGB": 100,
+  "planID": "storage-network-standard-1gb-1h",
+  "status": "bound",
+  "airuntime_instances": [\
+    {\
+      "instance_id": "334e8400-e29b-41d4-a716-446655441111",\
+      "instance_name": "airuntime-llama-1",\
+      "instance_type": "airuntime"\
+    }\
+  ],
+  "volumeAttachments": [],
+  "createdAt": "2026-04-01T10:05:00Z",
+  "updatedAt": "2026-04-02T09:01:00Z"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/storage/network-volumes\#delete-api-v1beta1-orgs-org_id-projects-project_id-volumes-volume_id)    Delete Network Volume
+
+deletehttps://api.ai.neevcloud.com/storage/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/volumes/{volume\_id}
+
+Deletes a network storage volume.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Bearer authentication header of the form Bearer <token>.
+
+Path parameters
+
+org\_idstringRequired
+
+The organization identifier.
+
+project\_idstringRequired
+
+The project identifier.
+
+volume\_idstring · uuidRequired
+
+The volume identifier.
+
+Responses
+
+204
+
+Network Volume deleted successfully.
+
+400
+
+Bad request. The volume cannot be deleted because it is in use.
+
+application/json
+
+401
+
+Unauthorized access.
+
+application/json
+
+404
+
+The network volume was not found.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+delete/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/volumes/{volume\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+DELETE /storage/api/v1beta1/orgs/{org_id}/projects/{project_id}/volumes/{volume_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+204
+
+Network Volume deleted successfully.
+
+```
+No content
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/storage/network-volumes\#post-api-v1beta1-orgs-org_id-projects-project_id-volumes-volume_id-extend)    Extend Network Volume Capacity
+
+posthttps://api.ai.neevcloud.com/storage/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/volumes/{volume\_id}/extend
+
+Queues an asynchronous increase of the network volume size in gigabytes. The new size must be greater than the current size.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Bearer authentication header of the form Bearer <token>.
+
+Path parameters
+
+org\_idstringRequired
+
+The organization identifier.
+
+project\_idstringRequired
+
+The project identifier.
+
+volume\_idstring · uuidRequired
+
+The volume identifier.
+
+Body
+
+application/json
+
+application/json
+
+sizeGBinteger · min: 1Required
+
+New total size of the volume in gigabytes. Must be strictly greater than the current size.
+
+Responses
+
+202
+
+Network volume extension request accepted.
+
+application/json
+
+400
+
+The request is invalid (e.g. new size is not greater than current size, or volume cannot be extended in its current state).
+
+application/json
+
+401
+
+Unauthorized access.
+
+application/json
+
+404
+
+The network volume was not found.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+post/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/volumes/{volume\_id}/extend
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /storage/api/v1beta1/orgs/{org_id}/projects/{project_id}/volumes/{volume_id}/extend HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 12
+
+{
+  "sizeGB": 1
+}
+```
+
+Test it
+
+202
+
+Network volume extension request accepted.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "123e4567-e89b-12d3-a456-426614174000",
+  "name": "text",
+  "orgID": "text",
+  "projectID": "text",
+  "regionID": "text",
+  "sizeGB": 1,
+  "volumeMode": "text",
+  "planID": "text",
+  "status": "pending",
+  "extension_status": "resizing",
+  "actual_sizeGB": 1,
+  "airuntime_instances": [\
+    {\
+      "instance_id": "123e4567-e89b-12d3-a456-426614174000",\
+      "instance_name": "text",\
+      "instance_type": "text"\
+    }\
+  ],
+  "volumeAttachments": [\
+    {\
+      "id": "123e4567-e89b-12d3-a456-426614174000",\
+      "volume_id": "123e4567-e89b-12d3-a456-426614174000",\
+      "resource_type": "text",\
+      "resource_id": "123e4567-e89b-12d3-a456-426614174000",\
+      "resource_name": "text",\
+      "mount_path": "text",\
+      "status": "mounted",\
+      "createdAt": "2026-06-26T10:53:00.045Z"\
+    }\
+  ],
+  "createdAt": "2026-06-26T10:53:00.045Z",
+  "updatedAt": "2026-06-26T10:53:00.045Z"
+}
+```
+
+[PreviousStorage API](https://docs.ai.neevcloud.com/api-reference/storage) [NextGPU Instance API](https://docs.ai.neevcloud.com/api-reference/gpu-instance)
+
+Last updated 16 days ago

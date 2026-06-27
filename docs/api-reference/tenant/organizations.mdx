@@ -1,0 +1,377 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/tenant/organizations.md).
+
+Organization management endpoints
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/organizations\#get-api-v1-orgs)    Get user organizations
+
+gethttps://api.ai.neevcloud.com/tenant/api/v1/orgs
+
+Retrieve all organizations for the current user
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Responses
+
+200
+
+Organizations retrieved successfully
+
+application/json
+
+Response containing a paginated list of organizations
+
+dataobject · OrganizationResponse\[\]Optional
+
+Array of organization objects
+
+Show properties
+
+401
+
+Missing or invalid authentication token.
+
+application/json
+
+403
+
+Insufficient permissions to list organizations.
+
+application/json
+
+404
+
+No organizations found.
+
+application/json
+
+500
+
+Internal server error occurred while retrieving organizations.
+
+application/json
+
+get/api/v1/orgs
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /tenant/api/v1/orgs HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Organizations retrieved successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "data": [\
+    {\
+      "id": "org-2Xk9mPqR",\
+      "name": "My Organization",\
+      "description": "Engineering team organization",\
+      "referral_code": "XTL2MprN",\
+      "status": "active"\
+    }\
+  ]
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/organizations\#get-api-v1-orgs-org_id)    Get organization
+
+gethttps://api.ai.neevcloud.com/tenant/api/v1/orgs/{org\_id}
+
+Retrieve organization by ID
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Path parameters
+
+org\_idstringRequired
+
+Organization ID
+
+Responses
+
+200
+
+Organization retrieved successfully
+
+application/json
+
+Response payload containing organization details
+
+idstringRead-onlyOptional
+
+Unique identifier for the organization
+
+Example: `org-2Xk9mPqR`
+
+namestring · min: 1 · max: 100Optional
+
+Name of the organization
+
+Example: `My Organization`
+
+descriptionstringOptional
+
+Organization's description (if provided)
+
+Example: `Engineering team organization`
+
+referral\_codestringOptional
+
+Referral code for the organization
+
+Example: `XTL2MprN`
+
+statusstring · enumOptional
+
+The lifecycle state of a resource (user/organization/project)
+
+Default:`active`Example: `active`Possible values:`active``suspended``archived``inactive`
+
+400
+
+Invalid organization ID format.
+
+application/json
+
+401
+
+Missing or invalid authentication token.
+
+application/json
+
+403
+
+Insufficient permissions to view organization details.
+
+application/json
+
+404
+
+Organization not found with the provided ID.
+
+application/json
+
+500
+
+Internal server error occurred while retrieving organization.
+
+application/json
+
+get/api/v1/orgs/{org\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /tenant/api/v1/orgs/{org_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Organization retrieved successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "org-2Xk9mPqR",
+  "name": "My Organization",
+  "description": "Engineering team organization",
+  "referral_code": "XTL2MprN",
+  "status": "active"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/organizations\#patch-api-v1-orgs-org_id)    Update organization
+
+patchhttps://api.ai.neevcloud.com/tenant/api/v1/orgs/{org\_id}
+
+Update organization name and description (admin/owner only)
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Path parameters
+
+org\_idstringRequired
+
+Organization ID
+
+Body
+
+application/json
+
+application/json
+
+Request payload for updating an organization. Both name and description are optional; at least one must be provided. Name can be omitted when only updating description. When name is provided it cannot be empty.
+
+namestring · min: 1 · max: 100Optional
+
+Updated name of the organization (1-100 characters). If omitted, the existing name is preserved.
+
+Example: `Updated Organization Name`
+
+descriptionstringOptional
+
+Updated description of the organization. If omitted, the existing description is preserved. If provided as an empty string, the description will be cleared.
+
+Example: `Updated organization description`
+
+Responses
+
+200
+
+Organization updated successfully
+
+application/json
+
+Response payload containing organization details
+
+idstringRead-onlyOptional
+
+Unique identifier for the organization
+
+Example: `org-2Xk9mPqR`
+
+namestring · min: 1 · max: 100Optional
+
+Name of the organization
+
+Example: `My Organization`
+
+descriptionstringOptional
+
+Organization's description (if provided)
+
+Example: `Engineering team organization`
+
+referral\_codestringOptional
+
+Referral code for the organization
+
+Example: `XTL2MprN`
+
+statusstring · enumOptional
+
+The lifecycle state of a resource (user/organization/project)
+
+Default:`active`Example: `active`Possible values:`active``suspended``archived``inactive`
+
+400
+
+Invalid organization ID or request body. At least one of name or description must be provided; both cannot be empty. When name is provided it cannot be empty.
+
+application/json
+
+401
+
+Missing or invalid authentication token.
+
+application/json
+
+403
+
+Insufficient permissions to update organization.
+
+application/json
+
+404
+
+Organization not found.
+
+application/json
+
+500
+
+Internal server error occurred while updating organization.
+
+application/json
+
+patch/api/v1/orgs/{org\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+PATCH /tenant/api/v1/orgs/{org_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 85
+
+{
+  "name": "Updated Organization Name",
+  "description": "Updated organization description"
+}
+```
+
+Test it
+
+200
+
+Organization updated successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "org-2Xk9mPqR",
+  "name": "My Organization",
+  "description": "Engineering team organization",
+  "referral_code": "XTL2MprN",
+  "status": "active"
+}
+```
+
+[PreviousUsers](https://docs.ai.neevcloud.com/api-reference/tenant/users) [NextOrganization Members](https://docs.ai.neevcloud.com/api-reference/tenant/organization-members)
+
+Last updated 16 days ago

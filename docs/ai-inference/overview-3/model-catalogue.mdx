@@ -1,0 +1,340 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue.md).
+
+The model catalogue gives you access to pre-tested open-source models that are ready to deploy on dedicated GPU hardware.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue\#two-tabs-validated-models-and-bring-your-own-models)    Two tabs: Validated Models & Bring Your Own Models
+
+The Dedicated Model section has two tabs: **Validated Models** and **Bring Your Own Models**.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue\#validated-models-one-click-deployment)    Validated Models (One-click deployment)
+
+Browse NeevCloud's pre-validated open-source models. NeevCloud pre-selects the recommended GPU configuration. Click **Deploy** and you're done — no complex configurations required.
+
+- **Best for**: Deploying a standard pre-tested model quickly.
+
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue\#bring-your-own-models)    Bring Your Own Models
+
+Deploy any model from HuggingFace onto dedicated GPU hardware. You specify the HuggingFace repository path, choose the GPU configuration, and pass custom serving arguments.
+
+- **Best for**: Fine-tuned variants, private models, or community models not present in the catalogue.
+
+
+> \[!TIP\] **Start with Validated Models:** If you are deploying a dedicated model for the first time, start with the **Validated Models** tab. If you need a custom model, use the **Bring Your Own Models** tab to import from HuggingFace.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue\#available-models)    Available Models
+
+Model
+
+Parameters
+
+GPU Config
+
+VRAM
+
+Task
+
+License
+
+**GPT-OSS-120B**
+
+120B
+
+2× RTX 5090
+
+62 GB
+
+Text generation
+
+Apache 2.0
+
+**GPT-OSS-20B**
+
+20B
+
+2× RTX 5090
+
+62 GB
+
+Text generation
+
+Apache 2.0
+
+**Llama 3.1 8B**
+
+8B
+
+1× RTX 5090
+
+31 GB
+
+Text generation
+
+Llama 3.1 Community
+
+**Llama 3.3 70B**
+
+70B
+
+2× RTX 5090
+
+62 GB
+
+Text generation
+
+Llama 3.3 Community
+
+**Qwen2.5-VL-72B**
+
+72B
+
+2× RTX 5090
+
+62 GB
+
+Vision-language
+
+Qwen License
+
+**BGE Large EN V1.5**
+
+335M
+
+1× RTX 5090
+
+31 GB
+
+Embeddings
+
+MIT
+
+**BGE Reranker Large**
+
+560M
+
+1× RTX 5090
+
+31 GB
+
+Rerank
+
+MIT
+
+**Whisper Large V3**
+
+1.5B
+
+1× RTX 5090
+
+31 GB
+
+Transcribe
+
+Apache 2.0
+
+> \[!NOTE\] GPU configurations shown in the catalogue are NeevCloud's recommended defaults. You can change the GPU configuration in the deployment drawer before confirming.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue\#paginating-the-catalogue)    Paginating the Catalogue
+
+When more models are available than fit on one screen, the catalogue is paginated. Use the **Previous**, page number, and **Next** controls at the bottom of the catalogue to move between pages. All active filters and the current sort order are preserved as you paginate.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue\#filters-and-search)    Filters & Search
+
+Five filter controls let you narrow the catalogue to models that match your use case, budget, and hardware constraints. All filters can be combined and work the same across both tabs.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue\#filter-by-task)    Filter by Task
+
+Click the **Task** dropdown to show only models designed for a specific inference capability. The catalogue updates immediately. Available task filters:
+
+Filter value
+
+Models shown
+
+**All**
+
+The full catalogue with no task filter applied.
+
+**Chat**
+
+Instruction-tuned models designed for multi-turn conversation.
+
+**Image**
+
+Text-to-image generation models.
+
+**Vision**
+
+Multimodal models that accept both image and text input.
+
+**Audio**
+
+Audio processing models.
+
+**Transcribe**
+
+Speech recognition models that convert audio to text.
+
+**Code**
+
+Models fine-tuned for programming tasks.
+
+**Embeddings**
+
+Dense vector models for semantic search and RAG pipelines.
+
+**Rerank**
+
+Cross-encoder models that re-score retrieval candidates.
+
+**Moderation**
+
+Content safety classification models.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue\#filter-by-price-range)    Filter by Price Range
+
+The **Price Range** slider lets you set a minimum and maximum hourly deployment cost. Drag either end of the slider to define the range. The catalogue updates in real time to show only models within your budget. The full range is ₹0 to ₹9,612/hr.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue\#filter-by-parameters)    Filter by Parameters
+
+Use the **Parameters** filter when you have a VRAM budget in mind and need to stay within a particular model size class. The available parameter breakpoints and their typical VRAM requirements are:
+
+Parameter range
+
+Typical VRAM (FP16)
+
+Example models
+
+**< 100M**
+
+1–2 GB
+
+Small classifiers, lightweight embeddings
+
+**1B**
+
+2–4 GB
+
+Whisper Large V3 (1.5B)
+
+**7B**
+
+14–16 GB
+
+Mistral 7B, LLaMA 3.1 8B
+
+**12B–16B**
+
+24–32 GB
+
+Phi-3 Medium, Gemma 2 12B
+
+**32B**
+
+64 GB
+
+LLaVA 1.6 34B
+
+**70B**
+
+140 GB
+
+LLaMA 3.1 70B
+
+**500B+**
+
+800 GB+ (multi-GPU)
+
+Llama 3.1 405B
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue\#filter-by-license)    Filter by License
+
+Use the **License** filter when your organisation has restrictions on which open-source licenses are permitted in production. Available license options:
+
+- **Apache 2.0**: Permissive commercial use. No copyleft. No restrictions on modifications.
+
+- **MIT**: Permissive commercial use with minimal restrictions.
+
+- **Llama 3.1 Community**: Meta's custom license. Review the terms carefully for commercial deployments above 700 million monthly active users.
+
+- **CreativeML Open RAIL++-M**: Use-restriction based license for image generation models. Review the acceptable-use policy before deploying in production.
+
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue\#sort-with-order-by)    Sort with Order by
+
+The **Order by** dropdown changes how results are sorted. Use it to surface the models most relevant to your current decision:
+
+Sort option
+
+When to use it
+
+**Most Recent**
+
+When you want to see the newest additions to the catalogue first.
+
+**Most Deployed**
+
+When you want battle-tested options that other teams are running in production.
+
+**Name**
+
+When you are looking for a specific model by name and want alphabetical order.
+
+**Price Lowest**
+
+When cost is the primary constraint and you want the cheapest option that fits your task.
+
+**Price Highest**
+
+When you are evaluating the most capable models available and cost is secondary.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue\#reading-a-model-card)    Reading a Model Card
+
+Every model in the catalogue appears as a card. Each field on the card gives you the information you need to decide whether to deploy the model.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue\#card-fields-explained)    Card Fields Explained
+
+- **Model name**: The name of the model. For example: `Llama 3.1 8B`, `Whisper Large V3`, or `Qwen2.5-VL-72B`.
+
+- **Price/hr**: The hourly cost of running a dedicated deployment of this model. Billing starts when you click Deploy and stops when you delete the deployment. Example: ₹142.65/hr.
+
+- **GPU configuration**: The recommended GPU hardware for this model. For example: `1× NVIDIA RTX 5090` or `2× NVIDIA RTX 5090`. Pre-selected by NeevCloud for validated models. You can change this configuration in the deployment drawer before deploying.
+
+- **Task type**: The inference task the model is designed for. For example: `Text Generation`, `Embeddings`, or `Vision-Language`.
+
+- **VRAM**: The GPU VRAM of the configured hardware. Tells you how much memory the model has available to it. VRAM updates dynamically when you change the GPU selection in the deployment drawer.
+
+- **Parameter count**: The size of the model in parameters. For example: `405B`, `70B`, `335M`. Larger models require more VRAM and run on more expensive GPU configurations.
+
+- **License**: The open-source license governing the model. Check this against your organisation's license policy before deploying in production.
+
+- **Deploy button**: Opens the deployment confirmation drawer for this model on the shown GPU configuration.
+
+
+> \[!NOTE\] **GPU recommendation message:** On validated model cards you will see: _"This GPU is recommended by NeevCloud, but you can change it during deployment."_ This means NeevCloud has tested the model on this GPU and confirmed it loads correctly and delivers good inference throughput. You are not locked into this recommendation.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue\#task-types)    Task Types
+
+Each model in the catalogue is tagged with a task type. Use this reference to understand what each task type means and which models handle it.
+
+- **Text generation**: Generates text from a prompt. Includes chat models, completion models, and instruction-tuned LLMs. Use for AI assistants, copilots, and document generation. (Examples: `Llama 3.3 70B`, `GPT-OSS-120B`)
+
+- **Chat**: A subset of text generation models tuned with RLHF or DPO for multi-turn assistant-style interaction. Optimised for back-and-forth dialogue.
+
+- **Vision-language**: Multimodal models that accept both images and text as input and produce text output. Use for OCR, document AI, image understanding, and multimodal agents. (Example: `Qwen2.5-VL-72B`)
+
+- **Transcribe**: Automatic Speech Recognition models that convert audio input to text. Use for meeting transcription, voice interfaces, and audio indexing. (Example: `Whisper Large V3`)
+
+- **Embeddings**: Converts text into dense vector representations for semantic search, clustering, or RAG pipelines. Use when you need to index and retrieve content by meaning. (Example: `BGE Large EN V1.5`)
+
+- **Rerank**: Re-scores a list of candidate passages relative to a query to improve retrieval accuracy. Use as a second-stage retrieval step after embedding-based search. (Example: `BGE Reranker Large`)
+
+- **Image**: Text-to-image generation models. Takes a text prompt and returns a generated image.
+
+- **Code**: Models fine-tuned for code generation, completion, explanation, and review tasks.
+
+- **Moderation**: Classifies whether content violates safety policies. Use to screen inputs or outputs in production pipelines.
+
+
+[PreviousQuickstart](https://docs.ai.neevcloud.com/ai-inference/overview-3/getting-started) [NextDeploy from Catalogue](https://docs.ai.neevcloud.com/ai-inference/overview-3/deploying-model)
+
+Last updated 21 days ago

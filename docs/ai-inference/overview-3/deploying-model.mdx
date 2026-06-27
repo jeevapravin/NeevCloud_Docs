@@ -1,0 +1,52 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/ai-inference/overview-3/deploying-model.md).
+
+Deploy any model from the **Validated Models** catalogue onto a dedicated GPU instance with a live inference endpoint.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/deploying-model\#deployment-process)    Deployment process
+
+1. **Find the model** Use the search bar or filter controls to locate the model you want to deploy. Review the model card to confirm the task type, VRAM, parameter count, license, and hourly price.
+
+2. **Choose a GPU (Optional)** NeevCloud pre-selects the recommended GPU configuration. You can change the GPU configuration before deploying by opening the GPU selector in the deployment drawer and picking a different GPU type or count. The VRAM and estimated hourly cost update dynamically.
+
+3. **Click Deploy** Click the **Deploy** button on the model card. The deployment drawer opens showing the model name, GPU configuration, model configuration options, and estimated hourly cost.
+
+4. **Review the deployment drawer** Confirm the following before proceeding:
+
+
+
+   - **Dedicated Model Name**: Auto-generated name for the deployment. You can rename it to something meaningful. (Example: `neev-model-mpxpgq4n`)
+
+   - **GPU Type**: The GPU that will be provisioned for this deployment. (Example: `NVIDIA GeForce RTX 5090`)
+
+   - **GPU Count**: Number of GPUs in the configuration, shown alongside the VRAM per GPU. (Example: `1 GPU · 31 GB`)
+
+   - **Region**: The datacenter region where the GPU instance will be provisioned. (Example: `as-dev-1`)
+
+   - **Maximum Context Length**: The maximum number of tokens the model can process in a single request. Allowed range: 1–512 for embedding models; higher for LLMs. This is the max tokens a model can handle per request.
+
+   - **Maximum Concurrent Requests**: The number of inference requests the deployment can handle simultaneously. Allowed range: 1–1024. Higher values increase throughput but require more VRAM headroom.
+
+   - **Estimated Cost**: Shown at the bottom of the drawer before you confirm. This is the hourly rate for the GPU configuration selected.
+
+
+5. **Click Deploy Model** The deployment status changes to **In Progress**. NeevCloud provisions the GPU instance and loads the model. This takes a few minutes depending on model size.
+
+6. **Endpoint is live** When the deployment status changes to **Running**, your inference endpoint is live and ready to accept requests.
+
+
+> \[!IMPORTANT\] **Billing starts at provisioning:** Billing begins the moment you click **Deploy Model** and the GPU instance is provisioned. It continues until you delete the deployment. There is no pause or idle mode for dedicated deployments.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/deploying-model\#when-to-change-the-gpu-configuration)    When to change the GPU configuration
+
+The recommended GPU is tested and validated by NeevCloud. You may want to choose a different GPU if:
+
+- You want a cheaper GPU for lower throughput requirements.
+
+- The recommended GPU is currently unavailable and you want an alternative.
+
+- You need lower latency under heavy load and want a higher-tier GPU.
+
+
+[PreviousModel Catalogue](https://docs.ai.neevcloud.com/ai-inference/overview-3/model-catalogue) [NextBring Your Own Model](https://docs.ai.neevcloud.com/ai-inference/overview-3/bring-your-own-model)
+
+Last updated 21 days ago

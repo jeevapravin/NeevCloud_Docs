@@ -1,0 +1,347 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud.md).
+
+Building a GPU-ready environment requires proper configuration of drivers, CUDA, and AI frameworks to ensure compatibility and stable performance. Version mismatches or dependency conflicts can lead to GPU detection issues and unstable runtime behavior.
+
+The Ubuntu 24.04 Template on NeevCloud provides a minimal and clean operating system with pre-configured NVIDIA drivers and CUDA runtime, while allowing users to install and fully customize AI frameworks based on workload requirements. Compared to Ubuntu 22.04, this version includes a newer Linux kernel, updated system packages, and improved compatibility with modern AI toolchains, making it suitable for experimental and next-generation AI workloads.
+
+This tutorial demonstrates how to deploy a GPU instance using the Ubuntu 24.04 Template on NeevCloud GPU and configure it step by step for building a fully custom GPU-based AI environment.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud\#prerequisites)    Prerequisites
+
+Before you start, make sure you have:
+
+- A NeevCloud account
+
+- Basic knowledge of Linux commands
+
+- An SSH key
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud\#step-1-log-in-to-neevcloud-dashboard)    Step 1: Log in to NeevCloud Dashboard
+
+1. Open your browser and go to [NeevCloud Console](https://console.ai.neevcloud.com/).
+
+2. Enter your credentials to log in.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud\#step-2-deploy-ubuntu-24.04-template)    Step 2: Deploy Ubuntu 24.04 Template
+
+1. **Select GPU** — Choose the GPU instance you want to deploy (e.g., NVIDIA A30).
+
+2. **Configure Deployment**
+
+
+
+   - Name: Auto-generated (e.g., `neev-gpu-177`). You can leave it as is or edit if needed.
+
+   - Template: Select Ubuntu 24.04 Template
+
+   - Instance Pricing: Choose On-Demand.
+
+   - Networking: Default settings are sufficient
+
+   - SSH Access: Enable and add your SSH key
+
+
+3. **Configure Storage** — Select Ephemeral Storage
+
+4. **Pricing Check** — Before launching, review the Pricing Summary.
+
+5. **Launch** — Click Deploy GPU and wait for the instance to show Running status.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud\#step-3-connect-via-ssh)    Step 3: Connect via SSH
+
+GitBook AssistantAskCopy
+
+```
+ssh root@<IP_ADDRESS>
+```
+
+Once you successfully SSH into the machine, you are inside a GPU-enabled environment.
+
+> **Important Note (NeevCloud GPU Environment)**
+>
+> Right after SSH login, if you run:
+>
+> GitBook AssistantAskCopy
+>
+> ```
+> nvidia-smi
+> ```
+>
+> You will already see:
+>
+> - NVIDIA Driver installed
+>
+> - CUDA version available (may be newer than Ubuntu 22.04 setups)
+>
+> - GPU detected (e.g., A30, A100, etc.)
+>
+>
+> Compared to Ubuntu 22.04, Ubuntu 24.04 may show more recent driver/CUDA compatibility behaviour depending on instance image version.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud\#step-4-update-system-packages)    Step 4: Update System Packages
+
+Update system packages to get the latest security and dependency updates before installing tools.
+
+GitBook AssistantAskCopy
+
+```
+sudo apt update && sudo apt upgrade -y
+```
+
+- `apt update` → refresh package list
+
+- `apt upgrade -y` → install latest updates automatically
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud\#step-5-verify-python-and-set-up-a-virtual-environment)    Step 5: Verify Python and Set Up a Virtual Environment
+
+Ubuntu 24.04 comes with Python 3 pre-installed. First, verify the Python version:
+
+GitBook AssistantAskCopy
+
+```
+python3 --version
+```
+
+Install the required tools for virtual environments:
+
+GitBook AssistantAskCopy
+
+```
+sudo apt install python3-pip python3-venv -y
+```
+
+Create and activate a virtual environment:
+
+GitBook AssistantAskCopy
+
+```
+python3 -m venv gpu-env
+source gpu-env/bin/activate
+```
+
+Upgrade pip inside the virtual environment:
+
+GitBook AssistantAskCopy
+
+```
+pip install --upgrade pip
+```
+
+> **Note:** Ubuntu 24.04 does not include the `python` command by default. Use `python3` instead.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud\#step-6-install-framework-example-pytorch)    Step 6: Install Framework (Example: PyTorch)
+
+GitBook AssistantAskCopy
+
+```
+pip install torch torchvision torchaudio
+```
+
+This installs the latest compatible PyTorch version automatically.
+
+> **Note:** On Ubuntu 24.04, users often prefer newer PyTorch/CUDA compatibility wheels depending on project requirements.
+
+**Verify GPU Detection**
+
+Create file:
+
+GitBook AssistantAskCopy
+
+```
+nano test.py
+```
+
+Code:
+
+GitBook AssistantAskCopy
+
+```
+import torch
+print("GPU Available:", torch.cuda.is_available())
+```
+
+Run:
+
+GitBook AssistantAskCopy
+
+```
+python3 test.py
+```
+
+If output is:
+
+GitBook AssistantAskCopy
+
+```
+GPU Available: True
+```
+
+GPU is correctly configured.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud\#step-7-run-gpu-workload-stress-test-example)    Step 7: Run GPU Workload (Stress Test Example)
+
+In this step, you will run a sample GPU workload to verify that computations are being executed on the GPU.
+
+Create file:
+
+GitBook AssistantAskCopy
+
+```
+nano gpu_test.py
+```
+
+Copy and paste the following code into the file:
+
+GitBook AssistantAskCopy
+
+```
+import torch
+import time
+
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print("Running on:", device)
+
+start = time.time()
+for i in range(100):
+    x = torch.rand(3000, 3000, device=device)
+    y = torch.rand(3000, 3000, device=device)
+    z = torch.mm(x, y)
+end = time.time()
+
+print("Computation Complete")
+print("Time Taken:", end - start, "seconds")
+```
+
+Run:
+
+GitBook AssistantAskCopy
+
+```
+python3 gpu_test.py
+```
+
+**Code Explanation**
+
+- `torch.cuda.is_available()` → checks GPU availability
+
+- `torch.device("cuda")` → selects GPU
+
+- `torch.rand()` → creates random matrices
+
+- `torch.mm()` → performs matrix multiplication
+
+- The loop increases workload to generate GPU utilization
+
+
+**Expected Output**
+
+GitBook AssistantAskCopy
+
+```
+Running on: cuda
+Computation Complete
+Time Taken: XX.XX seconds
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud\#step-8-monitor-gpu-usage)    Step 8: Monitor GPU Usage
+
+Open another SSH session and run:
+
+GitBook AssistantAskCopy
+
+```
+watch -n 1 nvidia-smi
+```
+
+Or use NeevCloud dashboard GPU monitoring.
+
+**What to look for:**
+
+- GPU utilization %
+
+- Memory usage
+
+- Power consumption
+
+- Performance state P0
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud\#step-9-cleanup-delete-gpu-instance)    Step 9: Cleanup – Delete GPU Instance
+
+To avoid billing charges:
+
+1. Go to GPU AI Service
+
+2. Select the running GPU instance
+
+3. Click Delete Instance and confirm
+
+
+This safely deletes the instance and stops billing.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud\#key-difference-ubuntu-22.04-vs-ubuntu-24.04)    Key Difference: Ubuntu 22.04 vs Ubuntu 24.04
+
+- Ubuntu 22.04 → more stable and widely tested stack
+
+- Ubuntu 24.04 → more modern kernel and updated package ecosystem
+
+- 24.04 is better for newer AI frameworks and experimental workloads
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud\#conclusion)    Conclusion
+
+Ubuntu 24.04 Template on NeevCloud was successfully deployed.
+
+- NVIDIA drivers and CUDA were configured
+
+- GPU detection verified using `nvidia-smi`
+
+- PyTorch environment set up successfully
+
+- GPU workload confirmed successful acceleration
+
+
+The environment is ready for:
+
+- Modern AI/ML development
+
+- Experimental CUDA workflows
+
+- New framework compatibility testing
+
+- Next-generation GPU applications
+
+
+For more information, refer to the official [NeevCloud documentation](https://docs.ai.neevcloud.com/).
+
+[PreviousRunning Ubuntu 22.04 Template for Custom GPU Workloads on NeevCloud GPU](https://docs.ai.neevcloud.com/tutorials/running-ubuntu22.04-template-for-custom-gpu-workloads-on-neevcloud) [NextFrom GPU Setup to Data Persistence: Accessing Network Storage Across Instances](https://docs.ai.neevcloud.com/tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances)
+
+Last updated 2 months ago

@@ -1,0 +1,214 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/tutorials/how-to-use-neevcloud-gpus-with-vs-code-windows.md).
+
+Connecting VS Code to a remote GPU manually can be tricky. It involves generating SSH keys, configuring ports, and setting up Remote SSH — small mistakes in any of these steps can prevent VS Code from connecting at all.
+
+This tutorial shows you how to deploy a GPU instance using the Ubuntu 22.04 Template on NeevCloud GPU and start coding on it from VS Code on Windows.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/how-to-use-neevcloud-gpus-with-vs-code-windows\#prerequisites)    Prerequisites
+
+Before you start, make sure you have:
+
+- A NeevCloud account
+
+- Visual Studio Code installed on Windows
+
+- An SSH key
+
+
+No prior remote SSH or GPU setup experience is required.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/how-to-use-neevcloud-gpus-with-vs-code-windows\#step-1-log-in-to-neevcloud-dashboard)    Step 1: Log In to NeevCloud Dashboard
+
+1. Open your browser and go to [NeevCloud Console](https://console.ai.neevcloud.com/).
+
+2. Enter your credentials to log in.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/how-to-use-neevcloud-gpus-with-vs-code-windows\#step-2-generate-an-ssh-key-on-windows)    Step 2: Generate an SSH Key on Windows
+
+VS Code Remote SSH uses key-based authentication. If you already have an SSH key pair, skip this step.
+
+Open **Command Prompt** or **PowerShell** and run:
+
+GitBook AssistantAskCopy
+
+```
+ssh-keygen -t ed25519 -C "your_email@example.com"
+```
+
+Press **Enter** to accept the default save location. This creates two files:
+
+- `id_ed25519` — your private key (never share this)
+
+- `id_ed25519.pub` — your public key (this gets added to NeevCloud)
+
+
+To copy your public key, run:
+
+GitBook AssistantAskCopy
+
+```
+type %USERPROFILE%\.ssh\id_ed25519.pub
+```
+
+Copy the entire output — you will need it in the next step.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/how-to-use-neevcloud-gpus-with-vs-code-windows\#step-3-deploy-gpu-instance-with-ubuntu-template)    Step 3: Deploy GPU Instance with Ubuntu Template
+
+1. **Select GPU** — Choose the GPU instance you want to deploy for your workload (e.g., NVIDIA A30).
+
+2. **Configure Deployment**
+
+
+
+   - Name: Auto-generated (e.g., `neev-gpu-177`) — leave as is or modify if needed
+
+   - Template: Ubuntu 22.04 Template
+
+   - Instance Pricing: On-Demand
+
+   - Networking: Default settings
+
+   - SSH Access: Enable and add your SSH key
+
+
+3. **Configure Storage** — Select Ephemeral Storage for temporary storage, or Persistent Storage if you want your data to remain after the instance is deleted.
+
+4. **Pricing Check** — Before launching, review the Pricing Summary to confirm configuration.
+
+5. **Launch** — Click Deploy GPU and wait until the instance status shows Running.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/how-to-use-neevcloud-gpus-with-vs-code-windows\#step-4-install-remote-ssh-extension-in-vs-code)    Step 4: Install Remote SSH Extension in VS Code
+
+1. Open VS Code on your Windows machine.
+
+2. Go to the **Extensions** panel (`Ctrl+Shift+X`) and search for:
+
+
+GitBook AssistantAskCopy
+
+```
+Remote - SSH
+```
+
+1. Install the extension published by **Microsoft**.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/how-to-use-neevcloud-gpus-with-vs-code-windows\#step-5-add-your-gpu-instance-as-a-remote-host)    Step 5: Add Your GPU Instance as a Remote Host
+
+1. Open the **Command Palette** with `Ctrl+Shift+P` and search for:
+
+
+GitBook AssistantAskCopy
+
+```
+Remote-SSH: Add New SSH Host
+```
+
+1. Select it and enter the following command in the input box, replacing `<GPU_PUBLIC_IP>` with the IP address from your NeevCloud instance:
+
+
+GitBook AssistantAskCopy
+
+```
+ssh -p 22 root@<GPU_PUBLIC_IP> -i ~/.ssh/id_ed25519
+```
+
+> **Note:** On Windows, `~/.ssh` points to your `C:\Users\YourName\.ssh` folder.
+
+1. Press **Enter**. When asked where to save the configuration, select the default:
+
+
+GitBook AssistantAskCopy
+
+```
+C:\Users\YourName\.ssh\config
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/how-to-use-neevcloud-gpus-with-vs-code-windows\#step-6-connect-vs-code-to-the-gpu-instance)    Step 6: Connect VS Code to the GPU Instance
+
+1. Open the **Command Palette** again (`Ctrl+Shift+P`) and search for:
+
+
+GitBook AssistantAskCopy
+
+```
+Remote-SSH: Connect to Host
+```
+
+1. Select the host you just added. VS Code will prompt you to select the platform — choose **Linux**.
+
+2. Click **Continue**.
+
+
+VS Code will now install its server component on the remote GPU instance and establish the connection. This may take a few moments during the first connection.
+
+Once connected, the bottom-left corner of VS Code will show:
+
+GitBook AssistantAskCopy
+
+```
+SSH: <GPU_PUBLIC_IP>
+```
+
+This confirms VS Code is connected to your GPU instance.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/how-to-use-neevcloud-gpus-with-vs-code-windows\#step-7-verify-gpu-via-terminal-optional)    Step 7: Verify GPU via Terminal (Optional)
+
+Open the integrated terminal in VS Code (``Ctrl+```) and run:
+
+GitBook AssistantAskCopy
+
+```
+nvidia-smi
+```
+
+You should see your GPU listed along with memory and driver information.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/how-to-use-neevcloud-gpus-with-vs-code-windows\#step-8-cleanup-delete-gpu-instance)    Step 8: Cleanup – Delete GPU Instance
+
+To avoid billing charges:
+
+1. Go to **GPU AI Service**
+
+2. Select the running GPU instance
+
+3. Click **Delete Instance**
+
+4. Confirm the deletion
+
+
+This safely deletes the instance and stops billing.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/how-to-use-neevcloud-gpus-with-vs-code-windows\#conclusion)    Conclusion
+
+You have successfully deployed an Ubuntu 22.04 GPU instance on NeevCloud and connected it to VS Code on Windows using Remote SSH.
+
+Your GPU environment is now ready for development, AI/ML experimentation, and remote workflows.
+
+For more information on GPU templates, refer to the official [NeevCloud documentation](https://docs.ai.neevcloud.com/).
+
+[PreviousFine-Tuning LLMs with LoRA Using the Axolotl Template on NeevCloud](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud) [NextAccess Your First Model API in Minutes](https://docs.ai.neevcloud.com/tutorials/access-your-first-model-api-in-minutes)
+
+Last updated 1 month ago

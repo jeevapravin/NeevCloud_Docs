@@ -1,0 +1,202 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/agentic-studio/snapshots.md).
+
+This page explains how to capture, restore, and fork a sandbox using snapshots. Use snapshots to preserve your sandbox filesystem state at a specific point in time — so you can restore it later or branch it into a new sandbox.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/snapshots\#what-is-a-snapshot)    What is a Snapshot?
+
+A snapshot is a point-in-time capture of a sandbox's entire filesystem state. Once a snapshot is taken, you can use it to:
+
+- **Restore** the same sandbox back to that captured state
+
+- **Fork** the current live state into a brand-new sandbox
+
+
+Snapshots are created asynchronously. When you trigger a snapshot, it first enters a **Pending** state and transitions to **Ready** once the capture is complete. You must wait for a snapshot to be **Ready** before you can restore from it.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/snapshots\#create-a-snapshot)    Create a Snapshot
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/snapshots\#console)    Console
+
+1. Go to **AI Agents** → **Sandboxes**
+
+2. Click on the sandbox you want to snapshot
+
+3. Click the **Snapshots** tab in the detail panel
+
+4. Click **\+ Create Snapshot**
+
+5. Enter an optional name for the snapshot (for example, `before-migration`)
+
+6. Click **Create Snapshot**
+
+
+The snapshot will appear in the list with a **Pending** status and transition to **Ready** once the capture is complete.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/snapshots\#sdk)    SDK
+
+TypeScript / JavaScript
+
+Python
+
+GitBook AssistantAskCopy
+
+```
+// Capture the sandbox's filesystem state
+const snapshot = await sandbox.snapshot({ name: "before-migration" });
+
+// Snapshot starts Pending — poll until it reaches Ready
+let snap = await neev.sandboxes.getSnapshot(snapshot.id);
+while (snap.status === "Pending" || snap.status === "Running") {
+  await new Promise((r) => setTimeout(r, 2000));
+  snap = await neev.sandboxes.getSnapshot(snapshot.id);
+}
+
+console.log(snap.status); // Ready
+```
+
+GitBook AssistantAskCopy
+
+```
+import time
+
+# Capture the sandbox's filesystem state
+snapshot = sandbox.snapshot({"name": "before-migration"})
+
+# Snapshot starts Pending — poll until it reaches Ready
+snap = client.sandboxes.get_snapshot(snapshot.id)
+while snap.status in ("Pending", "Running"):
+    time.sleep(2)
+    snap = client.sandboxes.get_snapshot(snapshot.id)
+
+print(snap.status)  # Ready
+```
+
+> **Note:** Always wait for a snapshot to reach **Ready** before attempting to restore from it. Restoring from a Pending snapshot will fail.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/snapshots\#restore-a-sandbox)    Restore a Sandbox
+
+Restoring a sandbox rolls it back to the state captured in a snapshot. The restore happens in place — the same sandbox is overwritten with the snapshot's filesystem state.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/snapshots\#sdk-1)    SDK
+
+TypeScript / JavaScript
+
+Python
+
+GitBook AssistantAskCopy
+
+```
+// Restore the sandbox in place from a Ready snapshot
+await sandbox.restore(snap.id);
+```
+
+GitBook AssistantAskCopy
+
+```
+# Restore the sandbox in place from a Ready snapshot
+sandbox.restore(snap.id)
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/snapshots\#fork-a-sandbox)    Fork a Sandbox
+
+Forking creates a brand-new sandbox from the current live state of an existing sandbox. The source sandbox keeps running — forking does not pause or affect it in any way. Fork does not require an existing snapshot; it atomically captures the current state and spins up a new sandbox from it.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/snapshots\#sdk-2)    SDK
+
+TypeScript / JavaScript
+
+Python
+
+GitBook AssistantAskCopy
+
+```
+// Fork the current live state into a new sandbox
+const fork = await sandbox.fork("my-forked-sandbox");
+await fork.waitUntilReady();
+
+console.log(fork.id, fork.phase); // Ready
+```
+
+GitBook AssistantAskCopy
+
+```
+# Fork the current live state into a new sandbox
+fork = sandbox.fork("my-forked-sandbox")
+fork.wait_until_ready()
+
+print(fork.id, fork.phase)  # Ready
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/snapshots\#list-and-delete-snapshots)    List and Delete Snapshots
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/snapshots\#sdk-3)    SDK
+
+TypeScript / JavaScript
+
+Python
+
+GitBook AssistantAskCopy
+
+```
+// List all snapshots for a sandbox (paginated)
+const { items } = await neev.sandboxes.listSnapshots("sandbox-id");
+
+// Delete a snapshot
+await neev.sandboxes.deleteSnapshot(snap.id);
+```
+
+GitBook AssistantAskCopy
+
+```
+# List all snapshots for a sandbox (paginated)
+items = client.sandboxes.list_snapshots("sandbox-id")
+
+# Delete a snapshot
+client.sandboxes.delete_snapshot(snap.id)
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/agentic-studio/snapshots\#snapshot-vs-fork)    Snapshot vs Fork
+
+Snapshot + Restore
+
+Fork
+
+**What it does**
+
+Captures state, restores the same sandbox in place
+
+Branches current live state into a new sandbox
+
+**Source sandbox**
+
+Continues running (snapshot is independent)
+
+Continues running unaffected
+
+**Requires existing snapshot**
+
+Yes — snapshot must be Ready before restoring
+
+No — captures live state atomically
+
+**Use when**
+
+You want to roll back the same sandbox to a known state
+
+You want to create a copy of a sandbox without stopping it
+
+[PreviousCreate Pause Delete Sandbox](https://docs.ai.neevcloud.com/agentic-studio/create-pause-delete-sandbox) [NextMetrics](https://docs.ai.neevcloud.com/agentic-studio/metrics)
+
+Last updated 9 days ago

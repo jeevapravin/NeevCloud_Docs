@@ -1,0 +1,795 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/gpu-instance/airuntime.md).
+
+Create, list, inspect, and delete **GPU Instances** (referred to internally as AI Runtimes). A GPU Instance is a running container on dedicated GPU hardware within your project. Access it via the browser (Jupyter, custom UIs) or SSH once `status` is `Running`.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/gpu-instance/airuntime\#get-api-v1beta1-orgs-org_id-projects-project_id-airuntimes)    List GPU Instances
+
+gethttps://api.ai.neevcloud.com/gpu/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/airuntimes
+
+Retrieves a paginated list of all GPU Instances (AI Runtimes) in the project.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+org\_idstringRequired
+
+The organization identifier.
+
+project\_idstringRequired
+
+The project identifier.
+
+Query parameters
+
+pageinteger · min: 1Optional
+
+Page number for pagination (starts from 1).
+
+Default:`1`
+
+limitinteger · min: 1 · max: 100Optional
+
+Number of instances to return per page (max 100).
+
+Default:`20`
+
+Responses
+
+200
+
+A paginated list of GPU Instances.
+
+application/json
+
+A response object containing a list of AI Runtimes and pagination details.
+
+dataobject · AIRuntimeListItem\[\]Optional
+
+Summary representation of an AI Runtime for list responses.
+
+Show properties
+
+paginationobject · PaginationResponseOptional
+
+Show properties
+
+400
+
+The request is invalid.
+
+application/json
+
+401
+
+Unauthorized access.
+
+application/json
+
+404
+
+The project was not found.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+get/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/airuntimes
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /gpu/api/v1beta1/orgs/{org_id}/projects/{project_id}/airuntimes HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+A paginated list of GPU Instances.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "data": [\
+    {\
+      "id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",\
+      "name": "my-jupyter-env",\
+      "region": "as-south-1",\
+      "project": "my-project",\
+      "gpuConfigID": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",\
+      "planId": "gpu-h200-on-demand-1h",\
+      "templateID": "tpl-jupyterlab-pytorch",\
+      "gpuCount": 1,\
+      "status": "Running",\
+      "createdAt": "2026-04-01T10:00:00Z"\
+    },\
+    {\
+      "id": "b2c3d4e5-f6a7-8b9c-0d1e-2f3a4b5c6d7e",\
+      "name": "training-run-001",\
+      "region": "as-south-1",\
+      "project": "my-project",\
+      "gpuConfigID": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",\
+      "planId": "gpu-h200-on-demand-1h",\
+      "templateID": "tpl-my-training-image",\
+      "gpuCount": 4,\
+      "status": "Pending",\
+      "createdAt": "2026-04-01T11:00:00Z"\
+    }\
+  ],
+  "pagination": {
+    "total_items": 2,
+    "total_pages": 1,
+    "current_page": 1,
+    "items_per_page": 20
+  }
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/gpu-instance/airuntime\#post-api-v1beta1-orgs-org_id-projects-project_id-airuntimes)    Create a GPU Instance
+
+posthttps://api.ai.neevcloud.com/gpu/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/airuntimes
+
+Creates a new GPU Instance from a platform template or your organization's custom template.
+
+**Steps before calling this endpoint:**
+
+1. Get a `templateID` from `GET /api/v1beta1/airuntime-templates` (platform templates) or `GET /api/v1beta1/orgs/{org_id}/airuntime-templates` (custom templates).
+
+2. Get a `gpuConfigID` from `GET /api/v1beta1/inventory` — use the `config_id` field.
+
+3. Get a `planId` from the inventory response's `price_per_gpu_per_hour` context or from the NeevAI console pricing page.
+
+
+The instance starts asynchronously. Poll `GET .../airuntimes/{airuntime_id}` until `status` is `Running`, then access it via `uiAccess.proxyUrl` or `sshAccess.proxyCommand`.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+org\_idstringRequired
+
+The organization identifier.
+
+project\_idstringRequired
+
+The project identifier.
+
+Body
+
+application/json
+
+application/json
+
+Configuration for creating a GPU Instance (AI Runtime).
+
+namestring · max: 63Required
+
+A unique name for this GPU Instance within the project. Must be lowercase and may only contain alphanumeric characters and hyphens (DNS-1123 label format).
+
+Example: `my-jupyter-env`Pattern: `^[a-z0-9]([-a-z0-9]*[a-z0-9])?$`
+
+regionstringRequired
+
+The region where the GPU Instance will run. Must be a region where the requested GPU type has availability (see `GET /api/v1beta1/inventory`).
+
+Example: `as-south-1`
+
+templateIDstringRequired
+
+The identifier of the Template to use for this instance. Templates define the container image and pre-installed applications (e.g. JupyterLab, SSH).
+
+- Get platform template IDs from `GET /api/v1beta1/airuntime-templates`. \- Get custom template IDs from `GET /api/v1beta1/orgs/{org_id}/airuntime-templates`.
+Template IDs follow the format `tpl-<name>`.
+
+Example: `tpl-jupyterlab-pytorch`
+
+gpuConfigIDstringRequired
+
+The GPU hardware configuration ID that determines the GPU type, VRAM, and associated CPU/memory allocation. Obtain from the `config_id` field in `GET /api/v1beta1/inventory`.
+
+Example: `a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d`
+
+gpuCountinteger · int32 · min: 1Required
+
+Number of GPUs to allocate. Must be between `min_gpu_count` and `max_gpu_count` as returned by the inventory API for the selected `gpuConfigID`.
+
+Example: `1`
+
+sshKeysstring\[\] · max: 10Optional
+
+Optional list of SSH public keys to install on the instance. Required if you want SSH access. Supported formats: `ssh-rsa` (RSA ≥2048 bits) and `ssh-ed25519`.
+
+Example: `ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBkX1lQ3g6L9z3x user@example.com`
+
+planIdstringRequired
+
+The billing plan identifier that determines the hourly rate for this GPU Instance. Plan IDs are visible in the NeevAI console pricing page and follow the format `gpu-<model>-<commitment>` (e.g. `gpu-h200-on-demand-1h`, `gpu-a100-reserved-1m`).
+
+Example: `gpu-h200-on-demand-1h`
+
+customPortsobject · CustomPortSpec\[\] · max: 10Optional
+
+Optional list of additional container ports to expose externally. Useful when your container runs a custom web service on a non-standard port. Maximum 10 custom ports. Custom ports are TCP and are managed independently of `udpPortRanges`.
+
+Show properties
+
+udpPortRangesobject · UdpPortRangeSpec\[\] · max: 5Optional
+
+Optional list of UDP port ranges to expose externally for real-time, low-latency traffic (e.g. call-center voice / RTP). Each entry is an inclusive range; a single port is expressed as `startPort == endPort`. At most 5 ranges, 20 ports per range, and 64 UDP ports in total across all ranges. UDP ranges are managed independently of TCP `customPorts`, so the same port number may appear in both.
+
+Show properties
+
+storageone ofOptional
+
+Optional storage configuration for persistent storage (local or network).
+
+object · EphemeralStorageSpecOptional
+
+Ephemeral storage backed by node disk. Data is lost when pod terminates.
+
+Show properties
+
+or
+
+object · LocalStorageConfigOptional
+
+Configuration for local storage volume.
+
+Show properties
+
+or
+
+object · NetworkStorageConfigOptional
+
+Configuration for network storage volume. Either create a new volume (provide sizeGB) or reuse an existing volume (provide existing\_volume\_id). Network storage can be shared across multiple GPU instances in the same region.
+
+Show properties
+
+Responses
+
+201
+
+The GPU Instance was created successfully and is initializing.
+
+application/json
+
+400
+
+The request payload is invalid.
+
+application/json
+
+401
+
+Unauthorized access.
+
+application/json
+
+404
+
+The project or template was not found.
+
+application/json
+
+409
+
+A GPU Instance with the same name already exists in the project.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+post/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/airuntimes
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /gpu/api/v1beta1/orgs/{org_id}/projects/{project_id}/airuntimes HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 267
+
+{
+  "name": "my-jupyter-env",
+  "region": "as-south-1",
+  "templateID": "tpl-jupyterlab-pytorch",
+  "gpuConfigID": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "gpuCount": 1,
+  "planId": "gpu-h200-on-demand-1h",
+  "sshKeys": [\
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBkX1lQ3g6L9z3x user@example.com"\
+  ]
+}
+```
+
+JupyterLab on 1x H200 GPU with SSH access
+
+JupyterLab on 1x H200 GPU with SSH accessCustom training container on 4x H200 GPUs with persistent storage
+
+Test it
+
+201
+
+The GPU Instance was created successfully and is initializing.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "name": "my-jupyter-env",
+  "region": "as-south-1",
+  "project": "my-project",
+  "gpuConfigID": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "planId": "gpu-h200-on-demand-1h",
+  "templateID": "tpl-jupyterlab-pytorch",
+  "templateName": "JupyterLab with PyTorch",
+  "gpuCount": 1,
+  "status": "Pending",
+  "createdAt": "2026-04-01T10:00:00Z",
+  "uiAccess": null,
+  "sshAccess": null
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/gpu-instance/airuntime\#get-api-v1beta1-orgs-org_id-projects-project_id-airuntimes-airuntime_id)    Get GPU Instance details
+
+gethttps://api.ai.neevcloud.com/gpu/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/airuntimes/{airuntime\_id}
+
+Fetches the current state of a specific GPU Instance. Use this to poll the `status` field after creation. Once `status` is `Running`, the `uiAccess` and `sshAccess` fields are populated with connection details.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+org\_idstringRequired
+
+The organization identifier.
+
+project\_idstringRequired
+
+The project identifier.
+
+airuntime\_idstring · uuidRequired
+
+The unique identifier of the GPU Instance.
+
+Responses
+
+200
+
+Current state and connection details of the GPU Instance.
+
+application/json
+
+Represents the state and configuration of an AI Runtime instance.
+
+idstring · uuidRead-onlyRequired
+
+The unique system-generated identifier for the AI Runtime.
+
+Example: `a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d`
+
+namestringRequired
+
+The user-defined name of the AI Runtime.
+
+Example: `my-tensorflow-airuntime`
+
+regionstringRequired
+
+The region where the AI Runtime is deployed.
+
+Example: `as-south-1`
+
+projectstringRequired
+
+The project this AI Runtime belongs to.
+
+Example: `my-data-science-team`
+
+gpuConfigIDstringRequired
+
+The ID of the GPU configuration to use for the AI Runtime.
+
+Example: `a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d`
+
+planIdstringRequired
+
+The pricing plan ID for billing the AI Runtime.
+
+Example: `gpu-a100-40g-4cpu-16g-reserved-1m`
+
+templateIDstringRead-onlyOptional
+
+Template identifier used during deployment.
+
+Example: `my-data-processing-template`
+
+templateNamestring · nullableRead-onlyOptional
+
+Human-readable name of the template used during deployment.
+
+Example: `JupyterLab with PyTorch`
+
+gpuCountinteger · int32Read-onlyOptional
+
+Number of GPUs allocated.
+
+Example: `2`
+
+sshKeysstring\[\]Read-onlyOptional
+
+SSH public keys for accessing the AI Runtime instance.
+
+Example: `["ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQC...","ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI..."]`
+
+customPortsobject · CustomPortSpec\[\]Optional
+
+List of custom (TCP) ports exposed.
+
+Show properties
+
+udpPortRangesobject · UdpPortRangeSpec\[\]Optional
+
+List of UDP port ranges exposed.
+
+Show properties
+
+statusstring · enumRead-onlyRequired
+
+The current operational status of the AI Runtime.
+
+Example: `Running`Possible values:`Pending``Running``Succeeded``Failed``Terminating`
+
+reasonstring · nullableRead-onlyOptional
+
+The reason for the current status. Populated when the AI Runtime is in a Failed state, containing the exact Kubernetes container error (e.g. CrashLoopBackOff, ImagePullBackOff).
+
+Example: `CrashLoopBackOff: back-off 5m0s restarting failed container`
+
+createdAtstring · date-timeRead-onlyRequired
+
+The timestamp when the AI Runtime was created.
+
+Example: `2025-01-15T10:30:00Z`
+
+storageobject · StorageResponseOptional
+
+Represents a storage volume.
+
+Show properties
+
+uiAccessobject · nullableRead-onlyOptional
+
+Primary UI application access information
+
+Show properties
+
+sshAccessobject · nullableRead-onlyOptional
+
+SSH access information
+
+Show properties
+
+400
+
+The request is invalid.
+
+application/json
+
+401
+
+Unauthorized access.
+
+application/json
+
+404
+
+An AI Runtime with the specified ID was not found.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+get/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/airuntimes/{airuntime\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /gpu/api/v1beta1/orgs/{org_id}/projects/{project_id}/airuntimes/{airuntime_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Current state and connection details of the GPU Instance.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "name": "my-jupyter-env",
+  "region": "as-south-1",
+  "project": "my-project",
+  "gpuConfigID": "a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+  "planId": "gpu-h200-on-demand-1h",
+  "templateID": "tpl-jupyterlab-pytorch",
+  "templateName": "JupyterLab with PyTorch",
+  "gpuCount": 1,
+  "status": "Running",
+  "createdAt": "2026-04-01T10:00:00Z",
+  "uiAccess": {
+    "name": "JupyterLab",
+    "directUrl": "http://10.10.10.10:32000",
+    "proxyUrl": "http://my-org-my-project-my-jupyter-env.httpproxy.ai.neevcloud.com",
+    "password": null
+  },
+  "sshAccess": {
+    "directCommand": "ssh root@10.99.1.26 -p 30022",
+    "proxyCommand": "ssh my-org-my-project-my-jupyter-env@sshproxy.ai.neevcloud.com -i ~/.ssh/id_rsa"
+  }
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/gpu-instance/airuntime\#delete-api-v1beta1-orgs-org_id-projects-project_id-airuntimes-airuntime_id)    Delete an AI Runtime
+
+deletehttps://api.ai.neevcloud.com/gpu/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/airuntimes/{airuntime\_id}
+
+Permanently deletes a specific AI Runtime by its unique ID.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+org\_idstringRequired
+
+The organization identifier.
+
+project\_idstringRequired
+
+The project identifier.
+
+airuntime\_idstring · uuidRequired
+
+The unique identifier of the AI Runtime to delete.
+
+Responses
+
+204
+
+The AI Runtime was deleted successfully.
+
+400
+
+The request is invalid.
+
+application/json
+
+401
+
+Unauthorized access.
+
+application/json
+
+404
+
+An AI Runtime with the specified ID was not found.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+delete/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/airuntimes/{airuntime\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+DELETE /gpu/api/v1beta1/orgs/{org_id}/projects/{project_id}/airuntimes/{airuntime_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+204
+
+The AI Runtime was deleted successfully.
+
+```
+No content
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/gpu-instance/airuntime\#get-api-v1beta1-orgs-org_id-projects-project_id-airuntimes-airuntime_id-metrics)    Get AI Runtime utilization metrics
+
+gethttps://api.ai.neevcloud.com/gpu/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/airuntimes/{airuntime\_id}/metrics
+
+Fetches real-time resource utilization metrics (CPU, RAM, GPU) for a specific AI Runtime.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+org\_idstringRequired
+
+The organization identifier.
+
+project\_idstringRequired
+
+The project identifier.
+
+airuntime\_idstring · uuidRequired
+
+The unique identifier of the AI Runtime.
+
+Responses
+
+200
+
+Resource utilization metrics for the AI Runtime.
+
+application/json
+
+Resource utilization metrics for an AI Runtime.
+
+cpuUtilizationPercentnumber · floatRequired
+
+CPU utilization percentage (0-100)
+
+Example: `45.5`
+
+ramUtilizationPercentnumber · floatRequired
+
+RAM utilization percentage (0-100)
+
+Example: `67.3`
+
+gpuUtilizationPercentnumber · floatRequired
+
+GPU utilization percentage (0-100)
+
+Example: `85.2`
+
+400
+
+The request is invalid.
+
+application/json
+
+401
+
+Unauthorized access.
+
+application/json
+
+404
+
+An AI Runtime with the specified ID was not found.
+
+application/json
+
+500
+
+An unexpected internal server error occurred.
+
+application/json
+
+get/api/v1beta1/orgs/{org\_id}/projects/{project\_id}/airuntimes/{airuntime\_id}/metrics
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /gpu/api/v1beta1/orgs/{org_id}/projects/{project_id}/airuntimes/{airuntime_id}/metrics HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Resource utilization metrics for the AI Runtime.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "cpuUtilizationPercent": 45.5,
+  "ramUtilizationPercent": 67.3,
+  "gpuUtilizationPercent": 85.2
+}
+```
+
+[PreviousGPU Instance API](https://docs.ai.neevcloud.com/api-reference/gpu-instance) [NextAIRuntime Templates](https://docs.ai.neevcloud.com/api-reference/gpu-instance/airuntime-templates)
+
+Last updated 16 days ago

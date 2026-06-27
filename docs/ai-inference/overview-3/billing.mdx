@@ -1,0 +1,42 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/ai-inference/overview-3/billing.md).
+
+Dedicated Inferencing uses hourly billing. You pay for the GPU time your deployment consumes, regardless of how many requests you make.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/billing\#how-billing-works)    How billing works
+
+1. **Billing starts at provisioning** The moment you click **Deploy Model** and NeevCloud begins provisioning the GPU instance, billing starts. This is true even if the model is still loading and not yet accepting requests.
+
+2. **Billing runs continuously** Unlike serverless inference, dedicated deployments do not pause or idle when there are no incoming requests. The GPU is reserved for you at all times, so billing continues whether you send one request per minute or thousands per second.
+
+3. **Billing stops at deletion** Billing stops when you delete the deployment. There is no pause, suspend, or idle mode. If you are not actively using an endpoint, delete the deployment to avoid unnecessary charges.
+
+
+> \[!IMPORTANT\] There is no idle mode. You cannot pause or suspend a dedicated deployment and resume it later. The GPU instance is provisioned and billed until it is explicitly deleted.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/billing\#hourly-rates)    Hourly rates
+
+Each model card shows the hourly rate for its recommended GPU configuration. The estimated hourly cost is also shown at the bottom of the deployment drawer before you confirm. Rates vary by GPU type and count.
+
+- **1× RTX 5090**: From ₹142.65/hr
+
+- **2× RTX 5090**: From ₹285.30/hr
+
+- **Max rate in catalogue**: Up to ₹9,612/hr
+
+
+> \[!NOTE\] Rates are indicative and may vary by region and GPU availability. Always check the estimated cost in the deployment drawer.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/billing\#cost-optimisation-tips)    Cost optimisation tips
+
+- **Use smaller models for dev/test**: Run a smaller parameter variant (such as 8B instead of 70B) during development to reduce hourly costs. Switch to the production model when you are ready.
+
+- **Delete idle deployments**: If you are not actively sending requests, delete the deployment. You can redeploy at any time from the catalogue.
+
+- **Use the Price Lowest sort**: In the catalogue, use **Order by → Price Lowest** to find the most cost-efficient model for your task type.
+
+- **Match GPU to workload**: You can select a smaller GPU configuration in the deployment drawer if your throughput requirements are low. A model that fits on a single RTX 5090 does not need a two-GPU configuration for light workloads.
+
+
+[PreviousBring Your Own Model](https://docs.ai.neevcloud.com/ai-inference/overview-3/bring-your-own-model) [NextFAQ](https://docs.ai.neevcloud.com/ai-inference/overview-3/faq)
+
+Last updated 21 days ago

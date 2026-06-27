@@ -1,0 +1,67 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/ai-inference/overview-2.md).
+
+The **Model Playground** is an interactive environment that allows you to experiment with large language models (LLMs) in real-time. This interface provides you with granular control over model parameters, enabling you to fine-tune behavior and analyze performance characteristics.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-2\#purpose-and-use-cases)    Purpose and Use Cases
+
+You can use the Model Playground for several critical tasks in your AI/ML workflow:
+
+- **Model evaluation**: Test different models against your specific use cases to determine which performs best for your requirements.
+
+
+
+  - Compare response quality, latency, and token efficiency across model variants.
+
+
+- **Parameter optimization**: Experiment with temperature, sampling methods, and token limits to achieve the desired balance between creativity and determinism.
+
+- **Prompt engineering**: Iterate on system prompts and user queries to refine model outputs and improve task completion accuracy.
+
+- **Performance benchmarking**: Measure token generation rates and response times under different configurations.
+
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-2\#interface-components)    Interface Components
+
+The interface is divided into three primary sections that you will interact with:
+
+1. **Configuration Panel (Left Side)**: This is where you select your model and adjust inference parameters. Your choices here directly impact the behavior and performance of the model.
+
+2. **Prompt Editor (Center)**: You enter your system prompts and queries here. This is your primary interface for providing input to the model.
+
+3. **Output Panel (Below Prompt)**: You will see the model's responses here, along with critical performance metrics including token count and time-to-first-token (TTFT).
+
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-2\#inference-optimization-strategies)    Inference Optimization Strategies
+
+Since inference is your operational concern when using the Model Playground, understanding how to optimize it is critical. Here are strategies you should consider:
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-2\#latency-optimization)    Latency Optimization
+
+- **Reduce max tokens**: Lower values allow the model to stop earlier, reducing total generation time. However, ensure you allow enough tokens to complete responses fully.
+
+- **Use smaller models when appropriate**: For simpler tasks (classification, short-form generation), smaller models can provide adequate quality with significantly lower latency.
+
+- **Batch requests**: If you have multiple independent queries, batching them in a single API call can improve throughput, though individual latency may increase slightly.
+
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-2\#quality-optimization)    Quality Optimization
+
+- **Iterate on system prompts**: Small changes to how you frame the task in the system prompt can dramatically affect output quality. Test variations systematically.
+
+- **Provide examples**: Few-shot learning (providing 2-5 examples of desired input-output pairs) often improves performance more than elaborate instructions.
+
+- **Constrain outputs**: If you need structured outputs (JSON, specific formats), explicitly require this and validate the output programmatically.
+
+
+#### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-2\#cost-optimization)    Cost Optimization
+
+- **Minimize prompt length**: Every token in your system prompt and user query counts toward your bill. Be concise while maintaining clarity.
+
+- **Use temperature wisely**: Lower temperatures make outputs more deterministic, which can reduce the need for multiple generation attempts to get satisfactory results.
+
+- **Cache common prompts**: If you repeatedly use the same system prompt or prefix, some platforms offer caching mechanisms to reduce repeated processing costs.
+
+
+[PreviousFAQ](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq) [NextQuick Start](https://docs.ai.neevcloud.com/ai-inference/overview-2/quick-start)
+
+Last updated 4 months ago

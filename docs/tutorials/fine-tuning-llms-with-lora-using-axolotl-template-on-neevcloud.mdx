@@ -1,0 +1,315 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud.md).
+
+Fine-tuning Large Language Models (LLMs) using traditional methods can be resource-intensive and time-consuming. It often requires full model training, complex environment setup, and careful dependency management.
+
+**LoRA (Low-Rank Adaptation)** addresses this by enabling efficient fine-tuning with significantly fewer trainable parameters, reducing both compute requirements and training time.
+
+The **Axolotl LLM Template on NeevCloud GPU** provides a pre-configured GPU environment that simplifies this workflow. It allows users to directly run LoRA-based fine-tuning and test models without setting up the entire stack manually.
+
+This tutorial explains how to deploy a GPU instance, fine-tune an LLM using LoRA with Axolotl, monitor GPU training, and validate the fine-tuned model using inference.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud\#prerequisites)    Prerequisites
+
+Before you start, make sure you have:
+
+- A NeevCloud account
+
+- Basic knowledge of Linux commands
+
+- An SSH key
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud\#step-1-log-in-to-neevcloud-dashboard)    Step 1: Log in to NeevCloud Dashboard
+
+1. Open your browser and go to [NeevCloud Console](https://console.ai.neevcloud.com/).
+
+2. Enter your credentials to log in.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud\#step-2-deploy-axolotl-llm-template)    Step 2: Deploy Axolotl LLM Template
+
+1. **Select GPU** \- Choose the GPU instance you want to deploy (e.g., NVIDIA A30 or any available GPU).
+
+2. **Configure Deployment**
+
+
+
+   - Name: Auto-generated (e.g., `neev-gpu-177`) — leave as is or modify if needed
+
+   - Template: Axolotl LLM Template
+
+   - Instance Pricing: On-Demand
+
+   - Networking: Default settings
+
+   - SSH Access: Enable and add your SSH key
+
+
+3. **Configure Storage** \- Select Persistent Storage to ensure trained model outputs (LoRA adapters, checkpoints) are retained and can be reused for inference.
+
+
+> **Note:** Do not select Ephemeral or Local Disk Storage, as they do not retain data after instance deletion.
+
+1. **Pricing Check** — Before launching, review the Pricing Summary to avoid unexpected charges.
+
+2. **Launch** — Click Deploy GPU and wait until the instance status shows Running.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud\#step-3-verify-gpu-availability-optional)    Step 3: Verify GPU Availability (Optional)
+
+Connect using SSH:
+
+GitBook AssistantAskCopy
+
+```
+ssh root@<IP_ADDRESS>
+```
+
+This gives you terminal access to the deployed instance, where you can run Axolotl commands, start training, monitor logs, and test inference.
+
+Verify GPU:
+
+GitBook AssistantAskCopy
+
+```
+nvidia-smi
+```
+
+You should see GPU name, memory, and driver details
+
+This confirming the GPU is ready for training.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud\#step-4-activate-the-environment)    Step 4: Activate the Environment
+
+1. Connect to your GPU instance using SSH:
+
+
+GitBook AssistantAskCopy
+
+```
+ssh root@<IP_ADDRESS>
+```
+
+1. Run the following command:
+
+
+GitBook AssistantAskCopy
+
+```
+source ~/miniconda3/bin/activate py3.11
+```
+
+This activates the pre-configured Conda environment where Axolotl and its dependencies are installed.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud\#step-5-resolve-dependency-compatibility-if-required)    Step 5: Resolve Dependency Compatibility (If Required)
+
+If you encounter a Keras compatibility error while running Axolotl, install the compatible package:
+
+GitBook AssistantAskCopy
+
+```
+pip install tf-keras
+```
+
+This installs a backward-compatible Keras package required by the Transformers library.
+
+> **Note:** This step may not be required on all template versions.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud\#step-6-verify-axolotl-installation)    Step 6: Verify Axolotl Installation
+
+GitBook AssistantAskCopy
+
+```
+axolotl --help
+```
+
+This verifies that the Axolotl CLI is installed and accessible.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud\#step-7-explore-available-example-configurations)    Step 7: Explore Available Example Configurations
+
+Navigate to the Axolotl workspace:
+
+GitBook AssistantAskCopy
+
+```
+cd /workspace/axolotl
+```
+
+View available example configurations:
+
+GitBook AssistantAskCopy
+
+```
+ls examples
+```
+
+For this tutorial, we use the **Llama 3** example.
+
+View available Llama 3 configs:
+
+GitBook AssistantAskCopy
+
+```
+ls examples/llama-3
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud\#step-8-optional-customize-training-configuration)    Step 8 (Optional): Customize Training Configuration
+
+You can use the default configuration directly, or adjust it for quick testing.
+
+Open the config file:
+
+GitBook AssistantAskCopy
+
+```
+nano examples/llama-3/lora-1b.yml
+```
+
+For a faster validation run, you may reduce training steps:
+
+GitBook AssistantAskCopy
+
+```
+max_steps: 10
+eval_steps: 5
+```
+
+> **Note:** Do not use `eval_steps` together with `evals_per_epoch`.
+
+This step is optional and useful for quick validation.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud\#step-9-run-lora-fine-tuning)    Step 9: Run LoRA Fine-Tuning
+
+Start training:
+
+GitBook AssistantAskCopy
+
+```
+axolotl train examples/llama-3/lora-1b.yml
+```
+
+This starts LoRA fine-tuning and displays:
+
+- Training loss
+
+- Learning rate
+
+- GPU memory usage
+
+- Training progress
+
+
+To monitor GPU usage in real time, open another terminal and run:
+
+GitBook AssistantAskCopy
+
+```
+watch -n 1 nvidia-smi
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud\#step-10-verify-training-output)    Step 10: Verify Training Output
+
+You can either let the training complete fully, or stop it after at least one checkpoint is saved:
+
+GitBook AssistantAskCopy
+
+```
+Ctrl + C
+```
+
+This stops the training. Any checkpoints or adapter files saved before interruption will remain available.
+
+Verify that the trained LoRA adapter files were created:
+
+GitBook AssistantAskCopy
+
+```
+find . -name "adapter_model.safetensors"
+```
+
+If saved successfully, you should see the path of the generated adapter file — confirming that the fine-tuned model artifacts are ready for inference testing.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud\#step-11-run-inference)    Step 11: Run Inference
+
+Load the fine-tuned model:
+
+GitBook AssistantAskCopy
+
+```
+axolotl inference examples/llama-3/lora-1b.yml
+```
+
+This loads the trained model and opens an interactive inference session.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud\#step-12-test-the-model)    Step 12: Test the Model
+
+When prompted:
+
+GitBook AssistantAskCopy
+
+```
+Give me an instruction (Ctrl + D to submit):
+```
+
+Enter a prompt, for example:
+
+GitBook AssistantAskCopy
+
+```
+Explain GPU in simple words
+```
+
+Then press **Enter**, followed by **Ctrl + D**.
+
+The model will generate a response based on your fine-tuned adapter.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud\#conclusion)    Conclusion
+
+The Axolotl Template on NeevCloud GPU enables efficient LoRA-based fine-tuning of LLMs without complex setup.
+
+In this tutorial, we:
+
+- Deployed a GPU instance
+
+- Used a pre-configured environment
+
+- Performed LoRA-based fine-tuning
+
+- Verified GPU training
+
+- Tested the model using inference
+
+
+This workflow demonstrates how developers can quickly customize LLMs with minimal setup and efficiently run training workloads on NeevCloud GPU.
+
+[PreviousRunning ComfyUI Using AI Template on NeevCloud GPU](https://docs.ai.neevcloud.com/tutorials/running-comfyui-using-ai-template-on-neevcloud-gpu) [NextHow to Use NeevCloud GPUs with VS Code (Windows)](https://docs.ai.neevcloud.com/tutorials/how-to-use-neevcloud-gpus-with-vs-code-windows)
+
+Last updated 1 month ago

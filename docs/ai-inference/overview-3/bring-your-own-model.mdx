@@ -1,0 +1,103 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/ai-inference/overview-3/bring-your-own-model.md).
+
+Deploy any model from HuggingFace onto dedicated GPU hardware. Point NeevCloud to a repository, choose your GPU, and get a live inference endpoint — without managing containers, serving frameworks, or GPU VMs manually.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/bring-your-own-model\#when-to-use-this)    When to use this
+
+Use Bring Your Own Model when the model you need is not in the NeevCloud catalogue. Common scenarios include:
+
+- A fine-tuned or domain-adapted variant of an open-source base model.
+
+- A private or proprietary model hosted in a private HuggingFace repository.
+
+- A newer community model that has not yet been added to the validated catalogue.
+
+- A model that requires custom serving arguments or a non-default chat template.
+
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/bring-your-own-model\#adding-a-model)    Adding a model
+
+Navigate to **AI Inference → Dedicated Model → Bring Your Own Models** and click **Add Model**. The Add Model drawer opens.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/bring-your-own-model\#add-model-fields)    Add Model fields
+
+- **Model Repository** (Required): The full HuggingFace repository path for the model you want to deploy.
+
+
+
+  - _Format:_`huggingface.co/<org>/<model-name>` — for example, `huggingface.co/DeepSeek-OCR`
+
+
+- **Branch Name / Revision** (Optional): The branch name, tag, or commit hash to use when loading the model. Defaults to `main` if left blank. Use this to pin a specific model version. (Example: `v1.2` or a full commit SHA)
+
+- **Registry Username** (Optional): Your HuggingFace username. Required for private repositories that need authenticated access.
+
+- **Access Token** (Optional): Your HuggingFace access token. Required only for private repositories. Generate this from your HuggingFace account settings under Access Tokens. Leave blank for public repositories. Treat this token like a password — do not share it.
+
+- **Extra Arguments** (Optional): Space-separated flags passed to the model serving framework at startup. Use this to configure serving behaviour that is not covered by the standard deployment options.
+
+
+
+  - _Example:_`--runner pooling --trust-remote-code --max-model-len 4096 --chat-template examples/template_vlm2vec_phi3v.jinja`
+
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/bring-your-own-model\#common-extra-arguments)    Common Extra Arguments
+
+The following flags are commonly used when deploying custom models:
+
+Argument
+
+What it does
+
+When to use it
+
+`--runner pooling`
+
+Enables pooling-based inference for embedding models.
+
+When deploying an embedding or reranker model that uses pooling to produce vector outputs.
+
+`--trust-remote-code`
+
+Allows the model to execute custom code from the HuggingFace repository.
+
+When the model uses custom architecture or tokenizer code that is not part of the base transformers library. Only use with repositories you trust.
+
+`--max-model-len`
+
+Sets the maximum sequence length (in tokens) the model will process.
+
+When you need to override the default context window. For example, `--max-model-len 4096` caps context at 4,096 tokens.
+
+`--chat-template`
+
+Specifies a custom Jinja2 chat template file for formatting multi-turn prompts.
+
+When the model uses a non-standard prompt format not included in the base tokenizer. For example: `--chat-template examples/template_vlm2vec_phi3v.jinja`
+
+> \[!CAUTION\] **Use**`--trust-remote-code` **carefully:** This flag allows the model to run arbitrary code from the HuggingFace repository during loading. Only use it with repositories from authors you trust. Avoid it with unverified community models.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/bring-your-own-model\#example-deploying-a-private-embedding-model)    Example: deploying a private embedding model
+
+If you have a fine-tuned embedding model in a private HuggingFace repository, fill in the drawer as follows:
+
+- **Model Repository**: `huggingface.co/your-org/your-embedding-model`
+
+- **Branch / Revision**: `v2.1`
+
+- **Registry Username**: `your-hf-username`
+
+- **Access Token**: `hf_xxxxxxxxxxxxxxxxxxxx`
+
+- **Extra Arguments**: `--runner pooling --max-model-len 512`
+
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-3/bring-your-own-model\#after-adding-the-model)    After adding the model
+
+Once you click **Add Model**, NeevCloud validates the repository path and access credentials. If validation succeeds, the model appears in your **Bring Your Own Models** list. You can then select a GPU configuration and deploy it the same way you would deploy a model from the catalogue.
+
+Deployment steps are the same. After adding a model, the GPU selection, model configuration, and billing behaviour are identical to deploying from the catalogue. See [Deploy from catalogue](https://docs.ai.neevcloud.com/ai-inference/overview-3/deploying-model) for the full deployment flow.
+
+[PreviousDeploy from Catalogue](https://docs.ai.neevcloud.com/ai-inference/overview-3/deploying-model) [NextBilling](https://docs.ai.neevcloud.com/ai-inference/overview-3/billing)
+
+Last updated 22 days ago

@@ -1,0 +1,254 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/tutorials/connect-neevcloud-gpu-to-vs-code.md).
+
+Connecting VS Code to a **NeevCloud GPU instance** allows you to write code on your laptop while executing it on a high-performance cloud GPU.
+
+This setup provides a seamless experience: you use your local VS Code editor—with all your extensions, themes, and settings—while the heavy computational work is handled remotely by the GPU. You don't need to switch contexts or use a browser-based console; it feels just like coding locally.
+
+This guide walks you through the setup and explains how to verify your code is running on the GPU.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials\#prerequisites)    Prerequisites
+
+Make sure you have:
+
+- A **GPU deployed using NeevCloud GPU AI Service**
+
+- Public IP and **SSH enabled** (default)
+
+- Ability to SSH from terminal:
+
+
+
+
+
+
+
+
+
+
+
+GitBook AssistantAskCopy
+
+
+
+```
+ssh root@<GPU_PUBLIC_IP>
+```
+
+- VS Code with **Remote – SSH** extension installed
+
+
+Once SSH works, VS Code can connect to the GPU.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials\#step-1-install-remote-ssh-extension-in-vs-code)    Step 1: Install Remote SSH extension in VS Code
+
+1. Open **VS Code**
+
+2. Go to **Extensions** (left sidebar)
+
+3. Search for **Remote – SSH**
+
+4. Install **Remote – SSH** by Microsoft
+
+
+This extension allows VS Code to open and edit files on a remote GPU as if they were local.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials\#step-2-add-your-neevcloud-gpu-as-an-ssh-host)    Step 2: Add your NeevCloud GPU as an SSH host
+
+1. Press **Ctrl + Shift + P** (or **Cmd + Shift + P** on Mac)
+
+2. Select **Remote-SSH: Add New SSH Host**
+
+3. Enter your SSH command:
+
+
+
+
+
+
+
+
+
+
+
+GitBook AssistantAskCopy
+
+
+
+```
+ssh -p 2222 root@<GPU_PUBLIC_IP> -i ~/.ssh/id_ed25519
+```
+
+4. Save the config when prompted (default is fine)
+
+
+VS Code now remembers your NeevCloud GPU as a reusable host.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials\#step-3-connect-vs-code-to-the-gpu-instance)    Step 3: Connect VS Code to the GPU instance
+
+1. Open Command Palette again
+
+2. Select **Remote-SSH: Connect to Host**
+
+3. Choose your GPU host eg: `10.99.1.26`
+
+
+VS Code will:
+
+- Open a **new window**
+
+- Install a small **VS Code Server** on the GPU
+
+
+First-time setup may take up to a minute.
+
+You are connected when:
+
+- Bottom-left shows **SSH:**
+
+- Any terminal you open runs on the GPU
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials\#how-your-code-uses-gpu-compute-after-connection-important)    How your code uses GPU compute after connection (Important)
+
+Once connected via Remote SSH:
+
+**VS Code does NOT run code on your laptop anymore**
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/tutorials\#what-actually-happens)    What actually happens
+
+- Your code files live on the **GPU instance**
+
+- When you click **Run**, **Debug**, or open a terminal:
+
+
+
+  - Commands execute on the **NeevCloud GPU**
+
+  - GPU drivers, CUDA, and AI libraries are used
+
+
+- Your local machine is only:
+
+
+
+  - Displaying the editor
+
+  - Sending keystrokes and commands
+
+
+Think of it as:
+
+> VS Code UI on your laptop + GPU compute on NeevCloud
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials\#running-gpu-workloads-from-vs-code)    Running GPU workloads from VS Code
+
+After SSH connection, you can run GPU workloads exactly like you would on a local machine.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/tutorials\#run-from-terminal)    Run from Terminal
+
+Open terminal in VS Code:
+
+GitBook AssistantAskCopy
+
+```
+nvidia-smi
+```
+
+This confirms the GPU is available.
+
+Run training or inference:
+
+GitBook AssistantAskCopy
+
+```
+python train.py
+python inference.py
+```
+
+These commands execute **on the NeevCloud GPU**.
+
+* * *
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/tutorials\#run-using-vs-code-run-debug)    Run using VS Code Run / Debug
+
+- Click **Run** on a Python file
+
+- Or press **F5** to debug
+
+
+The process:
+
+- Starts on the GPU
+
+- Uses CUDA, PyTorch, TensorFlow, vLLM, etc.
+
+- Consumes GPU memory and compute
+
+
+You can debug GPU-backed code just like local code.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials\#using-frameworks-and-libraries)    Using frameworks and libraries
+
+NeevCloud GPU AI Service provides pre-built templates that already include:
+
+- CUDA & NVIDIA drivers
+
+- PyTorch / TensorFlow / vLLM (based on template)
+
+- Python / Conda environments
+
+
+As long as:
+
+- Your code uses GPU-enabled libraries
+
+- The environment supports CUDA
+
+
+Your workloads will automatically run on GPU.
+
+Example:
+
+GitBook AssistantAskCopy
+
+```
+import torch
+print(torch.cuda.is_available())
+```
+
+This will return `True` on a NeevCloud GPU instance.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials\#why-this-approach-is-recommended-on-neevcloud)    Why this approach is recommended on NeevCloud
+
+Using VS Code + Remote SSH with NeevCloud GPU AI Service gives:
+
+- Full IDE experience
+
+- True remote GPU execution
+
+- Faster iteration for AI/ML workflows
+
+- Works for training, inference, and experimentation
+
+
+This is the **recommended developer workflow** for NeevCloud GPU deployments.
+
+[NextRunning an LLM model using the vLLM AI template](https://docs.ai.neevcloud.com/tutorials/llm-inference-using-the-vllm-ai-template-on-neevcloud)
+
+Last updated 6 months ago

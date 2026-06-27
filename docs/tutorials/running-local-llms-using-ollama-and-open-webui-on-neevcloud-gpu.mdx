@@ -1,0 +1,262 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu.md).
+
+Setting up Large Language Models (LLMs) using tools like Ollama typically requires configuring GPU environments, deploying Ollama, and setting up a web-based UI such as Open WebUI. This process can be complex and often results in configuration errors such as missing dependencies or unsupported model setups.
+
+The Ollama + Open WebUI Template on NeevCloud eliminates this complexity by providing a pre-configured GPU environment where users can directly deploy and run LLMs through a browser interface.
+
+This tutorial explains how to deploy a GPU instance, configure Ollama, download models (via SSH or directly from Open WebUI), and interact with LLMs deployed on NeevCloud GPU using a browser interface.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu\#prerequisites)    Prerequisites
+
+Before you start, make sure you have:
+
+- A NeevCloud account
+
+- Basic understanding of SSH
+
+- An SSH key
+
+
+No prior LLM setup experience required
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu\#step-1-log-in-to-neevcloud-dashboard)    Step 1: Log in to NeevCloud Dashboard
+
+1. Open your browser and go to [NeevCloud Console](https://console.ai.neevcloud.com/).
+
+2. Enter your credentials to log in.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu\#step-2-deploy-ollama--open-webui-template)    Step 2: Deploy Ollama + Open WebUI Template
+
+1. **Select GPU** — Choose the GPU instance you want to deploy for the workload (e.g., NVIDIA H100).
+
+2. **Configure Deployment**
+
+
+
+   - Name: Auto-generated (e.g., `neev-gpu-177`). You can leave it as is or edit if needed.
+
+   - Template: Select Ollama Open WebUI Template
+
+   - Instance Pricing: Choose On-Demand.
+
+   - Networking: Default settings are sufficient
+
+   - SSH Access: Enable and add your SSH key
+
+
+3. **Configure Storage** — Select Ephemeral Storage
+
+4. **Pricing Check** — Before launching, review the Pricing Summary. This helps avoid unexpected charges.
+
+5. **Launch** — Click Deploy GPU and wait for the instance to show Running status.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu\#step-3-optional-verify-gpu-via-ssh)    Step 3: Optional – Verify GPU via SSH
+
+Connect using SSH:
+
+GitBook AssistantAskCopy
+
+```
+ssh root@<IP_ADDRESS>
+```
+
+Verify GPU availability:
+
+GitBook AssistantAskCopy
+
+```
+nvidia-smi
+```
+
+You should see GPU details including memory, driver version, and utilization capability.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu\#step-4-verify-ollama-setup-and-install-llm-model)    Step 4: Verify Ollama Setup and Install LLM Model
+
+Connect to the instance via SSH:
+
+GitBook AssistantAskCopy
+
+```
+ssh root@<IP_ADDRESS>
+```
+
+Check Ollama installation:
+
+GitBook AssistantAskCopy
+
+```
+ollama --version
+```
+
+Check available models:
+
+GitBook AssistantAskCopy
+
+```
+ollama list
+```
+
+> **Note:** Models are NOT pre-installed by default in the environment.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu\#option-1-install-model-using-ssh-recommended-and-reliable)    Option 1: Install Model using SSH (Recommended & Reliable)
+
+Install a model:
+
+GitBook AssistantAskCopy
+
+```
+ollama pull gemma:2b
+```
+
+Verify installation:
+
+GitBook AssistantAskCopy
+
+```
+ollama list
+```
+
+Expected output:
+
+GitBook AssistantAskCopy
+
+```
+gemma:2b (~1.7 GB)
+```
+
+Once the model is successfully pulled, it will automatically become available in Open WebUI.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu\#option-2-install-model-using-open-webui-ui-based-method)    Option 2: Install Model using Open WebUI (UI-Based Method)
+
+Alternatively, models can also be installed directly from the Open WebUI interface.
+
+1. Open Open WebUI in browser
+
+2. Click on Select a model → + (Add Model)
+
+3. Search for a valid Ollama model (e.g., `llama3`, `gemma:2b`)
+
+4. Click Pull `"<model_name>"` from Ollama
+
+
+The model will start downloading and will be installed directly on the GPU instance.
+
+> **Important Notes:**
+>
+> - Only Ollama-supported models can be pulled via UI
+>
+> - Unsupported models (e.g., Gemini, incorrect names) will fail to download
+>
+> - If the UI does not trigger the download, use the SSH method as a fallback
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu\#step-5-access-open-webui-on-neevcloud)    Step 5: Access Open WebUI on NeevCloud
+
+1. Go to the Detail View page of your deployed GPU instance.
+
+2. Click on "Open in Browser".
+
+3. You will be redirected to the Open WebUI setup page.
+
+4. Create your admin account by entering your name, email, and password.
+
+5. Once setup is complete, refresh the page if needed.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu\#step-6-run-llm-in-open-webui)    Step 6: Run LLM in Open WebUI
+
+Select `gemma:2b` from the model dropdown.
+
+Enter a prompt such as:
+
+GitBook AssistantAskCopy
+
+```
+Explain machine learning in simple terms
+```
+
+The model will generate responses using GPU acceleration.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu\#step-7-monitor-gpu-usage)    Step 7: Monitor GPU Usage
+
+Open a new SSH session and run:
+
+GitBook AssistantAskCopy
+
+```
+watch -n 1 nvidia-smi
+```
+
+Observe:
+
+- GPU utilization increases during inference
+
+- Memory usage increases when the model loads
+
+- Utilization drops after completion
+
+
+This confirms that LLM inference is running on GPU.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu\#step-8-cleanup-delete-gpu-instance)    Step 8: Cleanup – Delete GPU Instance
+
+To avoid billing charges:
+
+1. Go to GPU AI Service
+
+2. Select the running GPU instance
+
+3. Click Delete Instance
+
+4. Confirm deletion
+
+
+This safely deletes the instance and stops billing.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu\#conclusion)    Conclusion
+
+The Ollama + Open WebUI Template on NeevCloud provides a ready-to-use environment for running LLMs on GPU infrastructure without manual setup complexity.
+
+In this tutorial, we successfully:
+
+- Deployed a GPU instance
+
+- Accessed Open WebUI via browser
+
+- Configured the Ollama backend
+
+- Installed the Gemma 2B model (via SSH or UI)
+
+- Resolved the "Model not found" issue
+
+- Verified GPU-based inference
+
+
+The environment is now ready for LLM experimentation and development on NeevCloud.
+
+For more information on AI templates, refer to the official [NeevCloud documentation](https://docs.ai.neevcloud.com/)
+
+[PreviousRunning TensorFlow CUDA Template on NeevCloud GPU](https://docs.ai.neevcloud.com/tutorials/running-tensorflow-cuda-template-on-neevcloud-gpu) [NextRunning Ubuntu 22.04 Template for Custom GPU Workloads on NeevCloud GPU](https://docs.ai.neevcloud.com/tutorials/running-ubuntu22.04-template-for-custom-gpu-workloads-on-neevcloud)
+
+Last updated 2 months ago

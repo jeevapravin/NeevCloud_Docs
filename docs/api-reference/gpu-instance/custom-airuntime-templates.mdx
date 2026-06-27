@@ -1,0 +1,500 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/gpu-instance/custom-airuntime-templates.md).
+
+Create and manage **Custom Templates** — organization-scoped container configurations built from your own private images. Custom templates let you standardize your team's GPU environment and reuse it across multiple GPU Instances.
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/gpu-instance/custom-airuntime-templates\#get-api-v1beta1-orgs-org_id-airuntime-templates)    List custom AIRuntime Templates
+
+gethttps://api.ai.neevcloud.com/gpu/api/v1beta1/orgs/{org\_id}/airuntime-templates
+
+Retrieves a list of custom AIRuntime Templates for the organization.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+org\_idstringRequired
+
+The organization identifier.
+
+Responses
+
+200
+
+A list of custom AIRuntime Templates.
+
+application/json
+
+List of custom AIRuntime Templates.
+
+dataobject · CustomTemplateResponse\[\]Optional
+
+Represents a custom AIRuntime Template owned by an organization.
+
+Show properties
+
+401
+
+Unauthorized.
+
+application/json
+
+500
+
+Internal server error.
+
+application/json
+
+get/api/v1beta1/orgs/{org\_id}/airuntime-templates
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /gpu/api/v1beta1/orgs/{org_id}/airuntime-templates HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+A list of custom AIRuntime Templates.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "data": [\
+    {\
+      "id": "tpl-abc123",\
+      "name": "my-llama-template",\
+      "description": "Fine-tuned Llama model with custom tools",\
+      "image": "ghcr.io/myorg/myimage:v1",\
+      "oci_registry_username": "myuser",\
+      "apps": [\
+        {\
+          "name": "JupyterLab",\
+          "port": 8888,\
+          "protocol": "HTTP",\
+          "isUI": true\
+        }\
+      ],\
+      "owner_org_id": "org-abc123",\
+      "created_by": "123e4567-e89b-12d3-a456-426614174000",\
+      "category": "LLM",\
+      "created_at": "2026-03-22T10:00:00Z"\
+    }\
+  ]
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/gpu-instance/custom-airuntime-templates\#post-api-v1beta1-orgs-org_id-airuntime-templates)    Create a custom AIRuntime Template
+
+posthttps://api.ai.neevcloud.com/gpu/api/v1beta1/orgs/{org\_id}/airuntime-templates
+
+Creates a new custom AIRuntime Template scoped to the organization. The image is validated asynchronously; the template starts as 'Inactive' and is only switched to 'Active' once validation passes.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+org\_idstringRequired
+
+The organization identifier.
+
+Body
+
+application/json
+
+application/json
+
+Request body for creating a custom AIRuntime Template.
+
+namestring · min: 3 · max: 100Required
+
+Unique name within the organization (3–100 chars). Letters, numbers, spaces, hyphens, underscores allowed.
+
+Example: `my-llama-template`
+
+descriptionstringRequired
+
+Human-readable description of the template.
+
+Example: `Fine-tuned Llama model with custom tools`
+
+imagestringRequired
+
+Fully-qualified OCI image reference including a mandatory tag or digest (e.g. ghcr.io/org/image:v1).
+
+Example: `ghcr.io/myorg/myimage:v1`
+
+oci\_registry\_usernamestringOptional
+
+Registry username for private registries (optional).
+
+Example: `myuser`
+
+oci\_registry\_tokenstringWrite-onlyOptional
+
+Access token for private registries. Never returned in any API response.
+
+Example: `ghp_secrettoken`
+
+categorystringRequired
+
+Category to classify the template (e.g. LLM, Diffusion, Vision).
+
+Example: `LLM`
+
+Responses
+
+201
+
+The custom template was created and image validation has started.
+
+application/json
+
+400
+
+Invalid request (validation error or org quota exceeded).
+
+application/json
+
+401
+
+Unauthorized.
+
+application/json
+
+409
+
+A template with the same name already exists in this org.
+
+application/json
+
+500
+
+Internal server error.
+
+application/json
+
+post/api/v1beta1/orgs/{org\_id}/airuntime-templates
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /gpu/api/v1beta1/orgs/{org_id}/airuntime-templates HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Content-Type: application/json
+Accept: */*
+Content-Length: 209
+
+{
+  "name": "my-llama-template",
+  "description": "Fine-tuned Llama model with custom tools",
+  "image": "ghcr.io/myorg/myimage:v1",
+  "oci_registry_username": "myuser",
+  "oci_registry_token": "ghp_secrettoken",
+  "category": "LLM"
+}
+```
+
+Test it
+
+201
+
+The custom template was created and image validation has started.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "tpl-abc123",
+  "name": "my-llama-template",
+  "description": "Fine-tuned Llama model with custom tools",
+  "image": "ghcr.io/myorg/myimage:v1",
+  "oci_registry_username": "myuser",
+  "apps": [\
+    {\
+      "name": "JupyterLab",\
+      "port": 8888,\
+      "protocol": "HTTP",\
+      "isUI": true\
+    }\
+  ],
+  "owner_org_id": "org-abc123",
+  "created_by": "123e4567-e89b-12d3-a456-426614174000",
+  "category": "LLM",
+  "created_at": "2026-03-22T10:00:00Z"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/gpu-instance/custom-airuntime-templates\#get-api-v1beta1-orgs-org_id-airuntime-templates-template_id)    Get a custom AIRuntime Template
+
+gethttps://api.ai.neevcloud.com/gpu/api/v1beta1/orgs/{org\_id}/airuntime-templates/{template\_id}
+
+Retrieves the details of a specific custom AIRuntime Template.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+org\_idstringRequired
+
+The organization identifier.
+
+template\_idstringRequired
+
+The unique identifier of the template.
+
+Responses
+
+200
+
+Detailed information about the custom template.
+
+application/json
+
+Represents a custom AIRuntime Template owned by an organization.
+
+idstringRead-onlyRequired
+
+Unique identifier for the template.
+
+Example: `tpl-abc123`
+
+namestringRequired
+
+Name of the template.
+
+Example: `my-llama-template`
+
+descriptionstringRequired
+
+Human-readable description.
+
+Example: `Fine-tuned Llama model with custom tools`
+
+imagestringRequired
+
+Container image reference.
+
+Example: `ghcr.io/myorg/myimage:v1`
+
+oci\_registry\_usernamestring · nullableOptional
+
+Registry username (if set).
+
+Example: `myuser`
+
+appsobject · AppSpec\[\]Optional
+
+Exposed applications.
+
+Show properties
+
+owner\_org\_idstringRequired
+
+Organization that owns this template.
+
+Example: `org-abc123`
+
+created\_bystring · uuid · nullableRead-onlyOptional
+
+UUID of the user who created the template.
+
+categorystring · nullableOptional
+
+Optional category classifying the template (e.g. LLM, Diffusion, Vision).
+
+Example: `LLM`
+
+created\_atstring · date-timeRead-onlyRequired
+
+Creation timestamp.
+
+Example: `2026-03-22T10:00:00Z`
+
+401
+
+Unauthorized.
+
+application/json
+
+404
+
+Template not found.
+
+application/json
+
+500
+
+Internal server error.
+
+application/json
+
+get/api/v1beta1/orgs/{org\_id}/airuntime-templates/{template\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /gpu/api/v1beta1/orgs/{org_id}/airuntime-templates/{template_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Detailed information about the custom template.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "tpl-abc123",
+  "name": "my-llama-template",
+  "description": "Fine-tuned Llama model with custom tools",
+  "image": "ghcr.io/myorg/myimage:v1",
+  "oci_registry_username": "myuser",
+  "apps": [\
+    {\
+      "name": "JupyterLab",\
+      "port": 8888,\
+      "protocol": "HTTP",\
+      "isUI": true\
+    }\
+  ],
+  "owner_org_id": "org-abc123",
+  "created_by": "123e4567-e89b-12d3-a456-426614174000",
+  "category": "LLM",
+  "created_at": "2026-03-22T10:00:00Z"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/gpu-instance/custom-airuntime-templates\#delete-api-v1beta1-orgs-org_id-airuntime-templates-template_id)    Delete a custom AIRuntime Template
+
+deletehttps://api.ai.neevcloud.com/gpu/api/v1beta1/orgs/{org\_id}/airuntime-templates/{template\_id}
+
+Permanently deletes a custom AIRuntime Template.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Obtain an **`access_token`** from `POST /api/v1/auth/login` on the tenant API (same credentials as the console). In Authorize, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`).
+
+Path parameters
+
+org\_idstringRequired
+
+The organization identifier.
+
+template\_idstringRequired
+
+The unique identifier of the template.
+
+Responses
+
+200
+
+The template was deleted successfully.
+
+application/json
+
+messagestringOptionalExample: `custom template deleted successfully`
+
+401
+
+Unauthorized.
+
+application/json
+
+404
+
+Template not found.
+
+application/json
+
+500
+
+Internal server error.
+
+application/json
+
+delete/api/v1beta1/orgs/{org\_id}/airuntime-templates/{template\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+DELETE /gpu/api/v1beta1/orgs/{org_id}/airuntime-templates/{template_id} HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+The template was deleted successfully.
+
+GitBook AssistantAskCopy
+
+```
+{
+  "message": "custom template deleted successfully"
+}
+```
+
+[PreviousAIRuntime Templates](https://docs.ai.neevcloud.com/api-reference/gpu-instance/airuntime-templates) [NextDedicated Model Deployment API](https://docs.ai.neevcloud.com/api-reference/dedicated-models)
+
+Last updated 16 days ago

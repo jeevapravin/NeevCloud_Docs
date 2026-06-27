@@ -1,0 +1,1526 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq.md).
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq\#what-model-api-is-and-isnt)    What Model API Is & Isn't
+
+What is NeevCloud Model API designed for? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#what-is-neevcloud-model-api-designed-for)
+
+NeevCloud Model API is designed for **inference-only** workloads. You send requests to pre-trained, ready-to-use AI models via API endpoints and receive predictions, generations, or classifications in return.
+
+Think of it as **AI-as-a-Service** where you consume model capabilities without managing any infrastructure.
+
+What is Model API NOT designed for? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#what-is-model-api-not-designed-for)
+
+**Model API is NOT for:**
+
+- **Training your own models from scratch** \- Model API only provides inference on pre-trained models. You cannot train new models using this service.
+
+- **Fine-tuning existing models** \- You cannot customize or retrain the models available through Model API. The models are fixed and shared across all users.
+
+- **Long-running batch processing jobs** \- Model API is optimized for real-time, request-response patterns, not for hours-long batch inference jobs. For batch workloads, you need dedicated compute instances.
+
+- **GPU compute rental** \- You don't get direct access to GPUs. Model API abstracts away all infrastructure. If you need raw GPU access for custom workloads, you should look at GPU AI Service instead.
+
+- **Model hosting for your custom models** \- You cannot upload your own model files and host them via Model API. Only models in the NeevCloud catalog are available for you to use. If need to host your own models, look at Dedicated Model offering.
+
+- **Persistent storage or stateful applications** \- Model API endpoints are stateless. Each request is independent. You cannot store data between requests on our infrastructure.
+
+
+How is Model API different from GPU Instances? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#how-is-model-api-different-from-gpu-instances)
+
+Feature
+
+Model API
+
+GPU Instances
+
+**Use Case**
+
+Inference on pre-trained models
+
+Training, fine-tuning, custom workloads
+
+**Infrastructure**
+
+Fully managed
+
+You manage the instance
+
+**Pricing**
+
+Pay per token (usage-based)
+
+Pay per hour (even when idle)
+
+**Deployment**
+
+Instant (select and use)
+
+Manual setup required
+
+**Customization**
+
+Use models as-is
+
+Full control, install anything
+
+**Scaling**
+
+Automatic
+
+Manual configuration
+
+**Access**
+
+API endpoint only
+
+SSH, Jupyter, full server access
+
+**Best For**
+
+Production inference, prototyping
+
+ML research, training, custom pipelines
+
+**Simple rule:** If you need to call an existing AI model to generate text, classify images, or process data → use **Model API**. If you need to train models, run custom code on GPUs, or fine-tune → use **GPU Instances**.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq\#use-cases-and-applications)    Use Cases & Applications
+
+What CAN I build with Model API? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#what-can-i-build-with-model-api)
+
+**Model API is PERFECT for:**
+
+**Conversational AI & Chatbots**
+
+- Customer support automation
+
+- Virtual assistants
+
+- Internal knowledge base chatbots
+
+- Multi-turn dialogue systems
+
+
+**Content Generation**
+
+- Blog post drafting
+
+- Marketing copy generation
+
+- Email composition
+
+- Social media content
+
+- Product descriptions
+
+
+**Code Assistance**
+
+- Code completion
+
+- Code explanation
+
+- Bug detection
+
+- Documentation generation
+
+- Code translation between languages
+
+
+**Text Analysis & Classification**
+
+- Sentiment analysis
+
+- Topic classification
+
+- Content moderation
+
+- Spam detection
+
+- Intent recognition
+
+
+**Data Extraction & Transformation**
+
+- Named entity recognition
+
+- Information extraction from documents
+
+- Data normalization
+
+- Schema mapping
+
+
+**Translation & Localization**
+
+- Language translation
+
+- Text summarization in multiple languages
+
+- Cross-lingual content adaptation
+
+
+**Question Answering**
+
+- Document Q&A
+
+- FAQ automation
+
+- Research assistance
+
+- Information retrieval
+
+
+**Image Understanding** (Vision models)
+
+- Image classification
+
+- Object detection
+
+- Visual question answering
+
+- Image captioning
+
+
+**Embeddings & Semantic Search**
+
+- Document similarity
+
+- Recommendation systems
+
+- Semantic search
+
+- Clustering and categorization
+
+
+What SHOULD I NOT try to build with Model API? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#what-should-i-not-try-to-build-with-model-api)
+
+**Training or Fine-Tuning Pipelines**
+
+- You cannot train models on your own data
+
+- You cannot fine-tune models for your specific domain
+
+- You cannot adjust model weights or architecture
+
+- **Alternative:** Use GPU Instances for training, then deploy custom models elsewhere
+
+
+**Real-Time Streaming Video/Audio Processing**
+
+- Model API is request-response based, not designed for continuous streaming
+
+- Latency requirements for real-time video are incompatible with API calls
+
+- **Alternative:** Use dedicated GPU instances with streaming infrastructure
+
+
+**Long-Running Background Jobs**
+
+- Model API requests have timeout limits (typically 60-120 seconds)
+
+- Not suitable for tasks requiring hours of processing
+
+- **Alternative:** Use GPU Instances or batch processing services
+
+
+**Stateful Applications Requiring Persistent Storage**
+
+- Model API endpoints don't store data between requests
+
+- You cannot save files, maintain databases, or keep state on our infrastructure
+
+- **Alternative:** Store state in your own database/storage, use Model API only for inference
+
+
+**Applications Requiring Model Customization**
+
+- You cannot modify model behavior beyond prompt engineering
+
+- You cannot adjust training data or model architecture
+
+- You cannot implement custom loss functions or training loops
+
+- **Alternative:** Train your own model on GPU Instances
+
+
+**Offline/On-Premise Deployments**
+
+- Model API requires internet connectivity
+
+- All inference happens on NeevCloud infrastructure
+
+- **Alternative:** Download open-source models and run them on Dedicated Model offering
+
+
+Can I use Model API for production applications? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-use-model-api-for-production-applications)
+
+**Yes, absolutely.** Model API is production-ready with:
+
+- 99.9%+ uptime SLA
+
+- Automatic scaling for traffic spikes
+
+- Load balancing across multiple GPU instances
+
+- Real-time monitoring and alerting
+
+
+**However, consider these factors:**
+
+**Good fit if:**
+
+- Your application can tolerate 100ms-2s response times
+
+- You need reliable, scalable inference
+
+- You want to avoid infrastructure management
+
+- Your traffic patterns are variable or unpredictable
+
+
+**Not ideal if:**
+
+- You need sub-10ms latency
+
+- You must run inference offline without internet
+
+- You need complete control over model versions and updates
+
+
+Can I use Model API for research or experimentation? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-use-model-api-for-research-or-experimentation)
+
+**Yes!** Model API is excellent for:
+
+- Prototyping AI features before building production systems
+
+- Comparing different model architectures and sizes
+
+- Testing hypotheses about model capabilities
+
+- Running experiments without GPU infrastructure
+
+
+**But NOT for:**
+
+- Training or fine-tuning models (use GPU Instances)
+
+- Benchmarking raw GPU performance
+
+- Research requiring model internals access (gradients, activations, weights)
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq\#technical-capabilities)    Technical Capabilities
+
+Can I use multiple models in the same application? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-use-multiple-models-in-the-same-application)
+
+**Yes!** You can:
+
+- Select multiple models and get separate endpoints for each
+
+- Call different models based on task requirements
+
+- Compare model outputs side-by-side, use Model Playground to test.
+
+- Route requests to different models based on complexity
+
+
+**Example multi-model architecture:**
+
+- Use a small, fast model for simple queries
+
+- Route complex queries to a larger, more capable model
+
+- Use a specialized coding model for code-related tasks
+
+- Use a moderation model to filter inputs before processing
+
+
+Each model has its own endpoint and is billed separately based on its token usage.
+
+What programming languages can I use with Model API? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#what-programming-languages-can-i-use-with-model-api)
+
+Model API is language-agnostic. Since it's a REST API, you can use **any language that can make HTTP requests:**
+
+**Officially documented:**
+
+- Python (using `requests` or `httpx`)
+
+- JavaScript/TypeScript (using `fetch` or `axios`)
+
+- cURL (command line)
+
+
+**Fully supported (bring your own HTTP client):**
+
+- Java
+
+- Go
+
+- Ruby
+
+- PHP
+
+- C#/.NET
+
+- Rust
+
+- Swift
+
+- Kotlin
+
+- R
+
+- Any other language with HTTP support
+
+
+Can I make requests from mobile apps? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-make-requests-from-mobile-apps)
+
+**Yes, but with important security considerations:**
+
+**Recommended approach:**
+
+1. Build a backend API that holds your NeevCloud API key
+
+2. Your mobile app calls YOUR backend
+
+3. Your backend forwards requests to NeevCloud Model API
+
+4. Response flows back through your backend to the app
+
+
+**DO NOT:**
+
+- Embed your NeevCloud API key directly in mobile app code
+
+- Make direct API calls from client-side mobile apps
+
+- Store API keys in app configuration files
+
+
+**Why?** Mobile apps can be decompiled, and API keys can be extracted. This would allow anyone to use your API key and incur charges on your account.
+
+Can I make requests from browser-based JavaScript? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-make-requests-from-browser-based-javascript)
+
+**Only through a backend proxy.**
+
+**Never do this:**
+
+GitBook AssistantAskCopy
+
+```
+// DANGEROUS - Exposes your API key to anyone viewing page source
+const apiKey = "neev_abc123...";
+fetch('https://api.neevcloud.com/v1/chat/completions', {
+  headers: { 'Authorization': `Bearer ${apiKey}` }
+});
+```
+
+**Correct approach:**
+
+1. Build a backend endpoint (Node.js, Python, etc.)
+
+2. Frontend calls your backend
+
+3. Backend makes authenticated requests to NeevCloud
+
+4. Backend returns results to frontend
+
+
+What's the maximum input/output length? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#whats-the-maximum-input-output-length)
+
+**This varies by model.** Check each model's specifications:
+
+**Typical limits:**
+
+- **Small models (7B-13B):** 2K-8K token context window
+
+- **Medium models (30B-70B):** 8K-32K token context window
+
+- **Large models (70B+):** 32K-128K token context window
+
+
+**Context window** = maximum total tokens (input + output combined)
+
+**Example:** A model with a 32K context window can handle:
+
+- 30K input tokens + 2K output tokens
+
+- 16K input tokens + 16K output tokens
+
+- 1K input tokens + 31K output tokens
+
+
+Set `max_tokens` in your request to control output length and costs.
+
+Do models support function calling / tool use? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#do-models-support-function-calling-tool-use)
+
+**Some models do, some don't.**
+
+Check the model's detail page for "Function Calling" capability. Models that support this feature can:
+
+- Generate structured JSON outputs
+
+- Decide when to call external tools/APIs
+
+- Parse function parameters from natural language
+
+
+**Models that typically support function calling:**
+
+- Latest GPT-style models
+
+- Claude-style models
+
+- Newer instruction-tuned models
+
+
+**Models that typically DON'T:**
+
+- Base/foundation models without instruction tuning
+
+- Smaller models (<7B parameters)
+
+- Specialized models (embeddings, moderation)
+
+
+Can I get streaming responses? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-get-streaming-responses)
+
+**Check model-specific documentation.**
+
+Some models support **streaming** where tokens are returned incrementally as they're generated, rather than waiting for the complete response.
+
+**Benefits of streaming:**
+
+- Better user experience (users see output immediately)
+
+- Reduced perceived latency
+
+- Ability to process partial results
+
+
+**Limitations:**
+
+- Slightly more complex client code
+
+- Must handle connection interruptions
+
+- Not all models support it
+
+
+Do you support batch processing / asynchronous requests? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#do-you-support-batch-processing-asynchronous-requests)
+
+**Model API is primarily synchronous** (request → wait → response).
+
+**For batch processing:**
+
+- You can make multiple parallel requests from your application
+
+- You're responsible for managing concurrency and rate limiting
+
+- Consider implementing a queue system in your application for large batches
+
+
+**NOT supported:**
+
+- Upload a batch file and get results hours later
+
+- Long-running jobs (>2 minutes)
+
+- Scheduled/deferred processing on our infrastructure
+
+
+**Alternative:** For large-scale batch workloads, use GPU Instances where you have full control over processing.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq\#infrastructure-and-deployment)    Infrastructure & Deployment
+
+Do I need to set up servers or infrastructure? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#do-i-need-to-set-up-servers-or-infrastructure)
+
+**No.** That's the entire point of Model API.
+
+You don't need:
+
+- GPU instances
+
+- Kubernetes clusters
+
+- Load balancers
+
+- Monitoring systems
+
+- Logging infrastructure
+
+- Container registries
+
+- Model deployment pipelines
+
+
+You get an API endpoint. Send requests, get responses. All infrastructure is managed by NeevCloud.
+
+Can I deploy models to my own infrastructure? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-deploy-models-to-my-own-infrastructure)
+
+**No, not through Model API.**
+
+Model API models run exclusively on NeevCloud infrastructure. You cannot:
+
+- Download model weights
+
+- Deploy models to your own servers
+
+- Run models on-premise
+
+- Export models to other cloud providers
+
+
+**If you need this:** Look for open-source models you can download and deploy yourself on GPU Instances or your own infrastructure.
+
+Can I control which geographic region models run in? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-control-which-geographic-region-models-run-in)
+
+**No.** Model API automatically routes requests to available capacity, which may be distributed across multiple regions for redundancy and performance.
+
+**If you need geographic control:**
+
+- Use GPU Instances where you can select specific regions
+
+- Or deploy models on your own infrastructure
+
+
+How does autoscaling work? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#how-does-autoscaling-work)
+
+**Completely automatic and transparent.**
+
+When you make requests:
+
+1. If GPU instances are available → immediate processing
+
+2. If all instances are busy → request queues briefly
+
+3. If demand increases → more GPU instances spin up automatically
+
+4. If demand decreases → instances scale down to reduce costs
+
+
+You never configure autoscaling. You never see the instances. You just send requests.
+
+What happens if a model endpoint goes down? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#what-happens-if-a-model-endpoint-goes-down)
+
+**Automatic failover.**
+
+- Requests route to healthy instances automatically
+
+- Failed instances are replaced without your intervention
+
+- 99.9% uptime SLA (less than 43 minutes downtime/month)
+
+
+**Your responsibility:**
+
+- Implement retry logic in your application for transient failures
+
+- Handle error responses gracefully
+
+- Monitor your application's success rate
+
+
+Can I reserve capacity for guaranteed performance? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-reserve-capacity-for-guaranteed-performance)
+
+**No.** Model API is shared infrastructure with automatic scaling.
+
+**If you need guaranteed capacity:**
+
+- Use GPU Instances where you can reserve specific instance types
+
+- Or use Dedicated Model offering
+
+
+**Model API is best for:** Variable workloads where automatic scaling is more cost-effective than reserved capacity.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq\#customization-and-training)    Customization & Training
+
+Can I fine-tune models on my own data? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-fine-tune-models-on-my-own-data)
+
+**No.** Model API provides access to pre-trained models only. You cannot:
+
+- Upload training data
+
+- Fine-tune existing models
+
+- Adjust model weights
+
+- Retrain models on your domain-specific data
+
+
+**If you need fine-tuning:**
+
+1. Rent GPU Instances from NeevCloud
+
+2. Load an open-source base model
+
+3. Fine-tune with your own training scripts and data
+
+4. Deploy your custom model (on your own infrastructure or dedicated instances)
+
+
+Can I modify model behavior? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-modify-model-behavior)
+
+**Only through prompt engineering.**
+
+You can control model behavior by:
+
+- Crafting effective prompts and instructions
+
+- Providing examples (few-shot learning)
+
+- Using system messages (for models that support them)
+
+- Adjusting parameters like temperature, top\_p, max\_tokens
+
+
+You **cannot**:
+
+- Change model architecture
+
+- Modify training data
+
+- Adjust model weights
+
+- Add custom layers or logic
+
+
+Can I upload my own custom model to Model API? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-upload-my-own-custom-model-to-model-api)
+
+**No.** Model API is a catalog of pre-selected, pre-deployed models.
+
+**If you have a custom model:**
+
+- Deploy it on GPU Instances (you manage the instance)
+
+- Use your own infrastructure
+
+- Consider NeevCloud's other services (if available) for custom model hosting
+
+
+What if the available models don't fit my needs? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#what-if-the-available-models-dont-fit-my-needs)
+
+**Options:**
+
+1. **Explore all available models** \- The catalog includes most of the models across different architectures, sizes, and specializations. Use filters to find models optimized for your task.
+
+2. **Try prompt engineering** \- Often, creative prompting can coax the right behavior from an existing model without customization.
+
+3. **Combine multiple models** \- Use different models for different subtasks in your pipeline.
+
+4. **Request model additions** \- Contact NeevCloud if there's a specific open-source model you'd like added to the catalog.
+
+5. **Use GPU Instances for custom models** \- Train and deploy your own models with full control.
+
+
+Can I control model versions? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-control-model-versions)
+
+**Limited control.**
+
+- NeevCloud manages model versions and updates
+
+- If a model is updated, the endpoint may point to the new version
+
+- You cannot pin to specific model versions through Model API
+
+- Major version changes are typically announced in advance
+
+
+**If you need version control:**
+
+- Download open-source models and manage versions yourself
+
+- Use GPU Instances where you control what's deployed
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq\#data-and-privacy)    Data & Privacy
+
+What happens to the data I send in requests? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#what-happens-to-the-data-i-send-in-requests)
+
+**Check NeevCloud's privacy policy for authoritative information.**
+
+**Typically:**
+
+- Request data is processed for inference
+
+- Responses are returned to you
+
+- Logs may be retained for debugging and monitoring
+
+
+**Questions to ask NeevCloud support:**
+
+- Is my data used to train or improve models?
+
+- How long are requests/responses logged?
+
+- Can I request data deletion?
+
+- Is data encrypted in transit and at rest?
+
+- Are there data residency guarantees?
+
+
+Can I send sensitive or confidential data? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-send-sensitive-or-confidential-data)
+
+**Be cautious.**
+
+**Consider:**
+
+- Model API processes data on shared infrastructure
+
+- Other users' requests run on the same GPU pool
+
+- Data may be logged for operational purposes
+
+
+**Best practices:**
+
+- **Don't send:** Credit card numbers, passwords, medical records, or other regulated data unless you've confirmed NeevCloud's compliance with relevant regulations (HIPAA, PCI-DSS, etc.)
+
+- **Do anonymize:** Remove or hash personally identifiable information when possible
+
+- **Do encrypt:** Use HTTPS (which Model API enforces automatically)
+
+- **Do review:** Read NeevCloud's data processing agreement and privacy policy
+
+
+**For highly sensitive data:**
+
+- Use on-premise deployments with models you control
+
+- Or use dedicated GPU instances with stricter isolation
+
+
+Is my data used to train future models? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#is-my-data-used-to-train-future-models)
+
+**This depends on NeevCloud's specific policies.**
+
+**Typical scenarios:**
+
+- Some providers use request data to improve models
+
+- Some offer opt-out mechanisms
+
+- Some guarantee data is never used for training
+
+
+**Check NeevCloud's documentation or ask support directly.**
+
+Can I request data deletion? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-request-data-deletion)
+
+**Contact NeevCloud support.**
+
+Your rights regarding data deletion depend on:
+
+- NeevCloud's privacy policy
+
+- Your geographic location (GDPR, CCPA, etc.)
+
+- Your account type and agreement
+
+
+Are requests isolated between users? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#are-requests-isolated-between-users)
+
+**Yes, from an access perspective.**
+
+- You cannot see other users' requests or responses
+
+- Each API key is isolated to its account
+
+- Authentication ensures requests are attributed correctly
+
+
+**However:**
+
+- Multiple users' requests may be processed on the same GPU hardware
+
+
+**For maximum isolation:** Use dedicated GPU instances.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq\#performance-and-scalability)    Performance & Scalability
+
+What's the typical response time? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#whats-the-typical-response-time)
+
+**Varies significantly based on:**
+
+- **Model size:** Larger models are slower
+
+
+
+  - Small models (7B): 100-500ms
+
+  - Medium models (30B-70B): 500ms-2s
+
+  - Large models (180B+): 1-5s
+
+
+- **Input length:** More tokens to process = longer latency
+
+- **Output length:** Each generated token adds time
+
+- **Current load:** During peak usage, queueing may add latency
+
+- **First request vs. subsequent:** First request may be slower as model loads into memory
+
+
+**Benchmark on actual workloads** to determine if latency meets your requirements.
+
+Can I reduce latency? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-reduce-latency)
+
+**Strategies:**
+
+1. **Use smaller models** \- Sacrifice some quality for speed
+
+2. **Reduce input length** \- Trim unnecessary context
+
+3. **Limit output length** \- Set lower `max_tokens`
+
+4. **Use streaming** \- Start displaying results before completion (if supported)
+
+5. **Implement caching** \- Cache responses for common queries
+
+6. **Optimize prompts** \- Remove redundant instructions
+
+
+**What you CAN'T control:**
+
+- Network latency between your server and NeevCloud
+
+- Internal queueing and load balancing
+
+- Model loading time
+
+
+How many requests can I make per second? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#how-many-requests-can-i-make-per-second)
+
+**No fixed rate limit is typically documented** \- it depends on:
+
+- Your account tier
+
+- The specific model you're using
+
+- Current system load
+
+
+**Best practices:**
+
+- Start with reasonable request rates
+
+- Implement exponential backoff for 429 (rate limit) errors
+
+- Monitor your dashboard for throttling
+
+- Contact support if you anticipate very high request volumes
+
+
+**If you need guaranteed high throughput:** Consider dedicated GPU instances.
+
+Can I make requests in parallel? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-make-requests-in-parallel)
+
+**Yes!** Model API supports concurrent requests.
+
+- You can send multiple requests simultaneously from different threads/processes
+
+- The infrastructure handles parallelization automatically
+
+- Each request is processed independently
+
+
+**Practical limits:**
+
+- Your account may have rate limits
+
+- Very high concurrency may trigger throttling
+
+- Be respectful of shared resources
+
+
+What happens if I exceed rate limits? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#what-happens-if-i-exceed-rate-limits)
+
+**Typical behavior:**
+
+- You receive a `429 Too Many Requests` HTTP error
+
+- The response includes a `Retry-After` header suggesting when to retry
+
+- Your request is not processed
+
+
+**Your application should:**
+
+- Detect 429 errors
+
+- Wait before retrying (exponential backoff recommended)
+
+- Log rate limit incidents for monitoring
+
+
+How do I handle high-traffic applications? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#how-do-i-handle-high-traffic-applications)
+
+**Architecture recommendations:**
+
+1. **Implement request queuing** \- Queue requests in your application rather than overwhelming the API
+
+2. **Use caching** \- Cache frequent queries to reduce API calls
+
+3. **Load balancing** \- Distribute requests across multiple API keys if needed
+
+4. **Batch where possible** \- Combine related inputs into single requests (where model supports it)
+
+5. **Monitor and alert** \- Track request success rate, latency, and errors
+
+6. **Implement circuit breakers** \- Stop sending requests if error rate exceeds threshold
+
+
+Can I run offline without internet? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-run-offline-without-internet)
+
+**No.** Model API requires internet connectivity.
+
+**For offline use:**
+
+- Download open-source models
+
+- Deploy them on your own infrastructure or edge devices
+
+- Accept the overhead of managing deployment and updates
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq\#pricing-and-billing)    Pricing & Billing
+
+How much does Model API cost? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#how-much-does-model-api-cost)
+
+**It depends entirely on your usage:**
+
+- Different models have different per-token prices
+
+- You pay separately for input tokens and output tokens
+
+- Output tokens typically cost 2-3x more than input tokens
+
+
+**Example pricing** (hypothetical):
+
+- Small model: $0.10 per million input tokens, $0.30 per million output tokens
+
+- Large model: $1.00 per million input tokens, $3.00 per million output tokens
+
+
+**Check each model's pricing** on its detail page.
+
+Are there any hidden fees? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#are-there-any-hidden-fees)
+
+**No.** You only pay for tokens consumed.
+
+**No charges for:**
+
+- API calls that fail or error out
+
+- Model selection or endpoint creation
+
+- Idle time when you're not making requests
+
+- Infrastructure, networking, or bandwidth
+
+- Setup, deployment, or teardown
+
+
+How do I estimate costs for my application? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#how-do-i-estimate-costs-for-my-application)
+
+**Step-by-step estimation:**
+
+1. **Estimate average input size** (in tokens)
+
+
+
+   - Use ~0.75 tokens per word as rough approximation
+
+   - Test actual prompts to get accurate counts
+
+
+2. **Estimate average output size** (in tokens)
+
+
+
+   - Consider max\_tokens setting
+
+   - Actual output may be shorter
+
+
+3. **Calculate cost per request**
+
+
+
+   - (Input tokens / 1,000,000) × Input price
+
+   - (Output tokens / 1,000,000) × Output price
+
+   - Total = Input cost + Output cost
+
+
+4. **Multiply by expected request volume**
+
+
+
+   - Daily requests × cost per request × 30 days
+
+
+**Example:**
+
+- Model: $0.50/M input tokens, $1.50/M output tokens
+
+- Average request: 1,000 input tokens, 500 output tokens
+
+- Cost per request: (1000/1M × $0.50) + (500/1M × $1.50) = $0.00125
+
+- 10,000 requests/day: $0.00125 × 10,000 × 30 = $375/month
+
+
+Why are output tokens more expensive? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#why-are-output-tokens-more-expensive)
+
+**Computational difference:**
+
+**Processing input tokens:**
+
+- Read and encode text
+
+- Build internal representations
+
+- Single forward pass through the model
+
+
+**Generating output tokens:**
+
+- Run neural network calculations for EACH token
+
+- Sample from probability distributions
+
+- Maintain coherence
+
+- Iterative process (100 output tokens = 100 inference passes)
+
+
+Generating text is 2-3x more computationally expensive, hence higher pricing.
+
+Can I negotiate enterprise pricing? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-negotiate-enterprise-pricing)
+
+**Contact NeevCloud sales for:**
+
+- High-volume discounts
+
+- Reserved capacity pricing
+
+- Custom SLAs
+
+- Dedicated support
+
+- Volume commitments
+
+
+What payment methods are accepted? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#what-payment-methods-are-accepted)
+
+**Check NeevCloud billing settings.**
+
+**Typically:**
+
+- Credit/debit cards, UPI
+
+- ACH bank transfer (for enterprise)
+
+- Invoice billing (for qualified accounts)
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq\#integration-and-development)    Integration & Development
+
+Do you provide SDKs or client libraries? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#do-you-provide-sdks-or-client-libraries)
+
+**Check NeevCloud's documentation.**
+
+**Typical offerings:**
+
+- Official Python SDK
+
+- Official JavaScript/TypeScript SDK
+
+- REST API documentation for any language
+
+
+**If no official SDK exists:** Use any HTTP client library in your preferred language. The API is standard REST/JSON.
+
+Is there API documentation / OpenAPI spec? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#is-there-api-documentation-openapi-spec)
+
+**Check NeevCloud's developer portal.**
+
+Most providers offer:
+
+- Interactive API documentation
+
+- OpenAPI/Swagger specifications
+
+- Request/response examples
+
+- Authentication guides
+
+
+Can I test the API before building my application? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-test-the-api-before-building-my-application)
+
+**Yes! Multiple ways:**
+
+1. **Model Playground** \- Interactive browser-based testing
+
+2. **cURL examples** \- Test from command line
+
+3. **Postman/Insomnia** \- Import OpenAPI spec and test visually
+
+4. **Development API keys** \- Create separate keys for testing
+
+
+How do I handle errors? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#how-do-i-handle-errors)
+
+**Common HTTP status codes:**
+
+- `200 OK` \- Request succeeded
+
+- `400 Bad Request` \- Invalid parameters
+
+- `401 Unauthorized` \- Invalid or missing API key
+
+- `429 Too Many Requests` \- Rate limit exceeded
+
+- `500 Internal Server Error` \- Server-side issue
+
+- `503 Service Unavailable` \- Model endpoint temporarily unavailable
+
+
+**Best practices:**
+
+- Check status codes before parsing response
+
+- Implement retry logic with exponential backoff
+
+- Log errors for debugging
+
+- Handle timeouts gracefully
+
+
+Should I implement retry logic? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#should-i-implement-retry-logic)
+
+**Yes, for production applications.**
+
+**Recommended retry strategy:**
+
+GitBook AssistantAskCopy
+
+```
+import time
+import requests
+
+def call_api_with_retry(payload, max_retries=3):
+    for attempt in range(max_retries):
+        try:
+            response = requests.post(url, json=payload, headers=headers, timeout=30)
+
+            if response.status_code == 200:
+                return response.json()
+
+            if response.status_code == 429:  # Rate limit
+                wait_time = 2 ** attempt  # Exponential backoff
+                time.sleep(wait_time)
+                continue
+
+            if response.status_code >= 500:  # Server error
+                wait_time = 2 ** attempt
+                time.sleep(wait_time)
+                continue
+
+            # 4xx errors (except 429) - don't retry
+            response.raise_for_status()
+
+        except requests.exceptions.Timeout:
+            if attempt < max_retries - 1:
+                time.sleep(2 ** attempt)
+                continue
+            raise
+
+    raise Exception("Max retries exceeded")
+```
+
+How do I monitor API usage in my application? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#how-do-i-monitor-api-usage-in-my-application)
+
+**Application-level monitoring:**
+
+1. **Log all requests** \- Track success/failure rates
+
+2. **Measure latency** \- Track response times
+
+3. **Count tokens** \- Log input/output token consumption
+
+4. **Track costs** \- Calculate spend per request
+
+5. **Alert on anomalies** \- High error rates, unexpected costs
+
+
+**Tools:**
+
+- Application Performance Monitoring (APM) tools
+
+- Custom logging and analytics
+
+- NeevCloud dashboard for overall usage
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq\#limitations-and-constraints)    Limitations & Constraints
+
+What are the technical limitations? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#what-are-the-technical-limitations)
+
+**Request/Response Constraints:**
+
+- **Timeout limits:** Typically 60-120 seconds per request
+
+- **Context window limits:** Varies by model (2K-128K tokens)
+
+- **Max output length:** Limited by context window
+
+- **Request size:** JSON payload size limits (typically a few MB)
+
+
+**Functional Constraints:**
+
+- **No training or fine-tuning**
+
+- **No custom model uploads**
+
+- **No persistent storage**
+
+- **No streaming (on some models)**
+
+- **No guaranteed geographic region**
+
+
+**Performance Constraints:**
+
+- **Latency:** 100ms-5s depending on model
+
+- **Rate limits:** Vary by account and model
+
+- **Concurrency:** Shared infrastructure limits
+
+
+Can I use Model API for real-time applications? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-use-model-api-for-real-time-applications)
+
+**Depends on your definition of "real-time."**
+
+**Good for:**
+
+- Chatbots (humans tolerate 1-2s delays)
+
+- Content generation workflows
+
+- Asynchronous processing
+
+- Background jobs
+
+
+**Not suitable for:**
+
+- Video game AI requiring <10ms responses
+
+- Real-time video streaming processing
+
+- High-frequency trading systems
+
+- Ultra-low-latency applications
+
+
+What's the maximum request size? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#whats-the-maximum-request-size)
+
+**Check model-specific documentation.**
+
+**Typical limits:**
+
+- Maximum input tokens: Determined by context window (2K-128K)
+
+- Maximum JSON payload: Usually 1-10 MB
+
+- Maximum file uploads: Varies if model supports file inputs
+
+
+Can I cancel a request in progress? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-cancel-a-request-in-progress)
+
+**Typically no.** Once a request is sent:
+
+- It will be processed until completion or timeout
+
+- You'll be charged for tokens generated up to that point
+
+- Closing the HTTP connection may abort the request (implementation-dependent)
+
+
+**Best practice:** Set appropriate `max_tokens` to limit costs and processing time.
+
+What happens if my request times out? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#what-happens-if-my-request-times-out)
+
+**Typical behavior:**
+
+- Request is terminated
+
+- Partial response (if any) may or may not be returned
+
+- You may still be charged for tokens processed before timeout
+
+
+**Your application should:**
+
+- Set reasonable timeout values
+
+- Handle timeout exceptions
+
+- Retry with shorter inputs or lower `max_tokens` if timeouts persist
+
+
+Are there content restrictions? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#are-there-content-restrictions)
+
+**Check NeevCloud's terms of service and acceptable use policy.**
+
+**Common restrictions:**
+
+- No illegal content generation
+
+- No malicious use (phishing, scams, malware)
+
+- No violation of third-party rights
+
+- Content moderation may apply
+
+
+**Some models have additional safety filters** that refuse certain requests.
+
+What if I need capabilities not available in Model API? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#what-if-i-need-capabilities-not-available-in-model-api)
+
+**Options:**
+
+1. **Use GPU Instances** \- Full control over infrastructure and models
+
+2. **Hybrid approach** \- Use Model API for standard tasks, GPU Instances for custom needs
+
+3. **Deploy on-premise** \- Download open-source models and run yourself
+
+4. **Request features** \- Contact NeevCloud to suggest new capabilities
+
+5. **Use alternative providers** \- Evaluate other AI API services
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq\#decision-guide-is-model-api-right-for-you)    Decision Guide: Is Model API Right for You?
+
+Use Model API if you need: [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#use-model-api-if-you-need)
+
+- **Fast time-to-market** \- Start building AI features immediately without infrastructure setup
+
+- **Variable workloads** \- Traffic patterns are unpredictable or seasonal
+
+- **Cost optimization** \- Pay only for what you use, no idle GPU costs
+
+- **Zero DevOps** \- Focus on application logic, not infrastructure
+
+- **Production-ready inference** \- Pre-trained models with SLA guarantees
+
+- **Scalability** \- Automatic scaling without configuration
+
+- **Multiple models** \- Easy experimentation with different architectures
+
+
+Don't use Model API if you need: [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#dont-use-model-api-if-you-need)
+
+- **Custom model training** \- Train models on your own data
+
+- **Fine-tuning** \- Adapt models to your specific domain
+
+- **Sub-10ms latency** \- Ultra-low-latency requirements
+
+- **Offline deployment** \- Run without internet connectivity
+
+- **Complete data control** \- On-premise processing for sensitive data
+
+- **Model customization** \- Modify architecture or weights
+
+- **Long-running jobs** \- Batch processing taking hours
+
+- **Raw GPU access** \- Run custom code on GPUs
+
+
+Consider both Model API AND GPU Instances if: [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#consider-both-model-api-and-gpu-instances-if)
+
+- You need inference (Model API) + training (GPU Instances)
+
+- You want to prototype with Model API, then deploy custom models on GPU Instances
+
+- You need standard models (Model API) for most tasks but custom models for specialized workloads
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq\#still-have-questions)    Still Have Questions?
+
+Where can I get help? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#where-can-i-get-help)
+
+1. **Documentation** \- Check NeevCloud's official docs
+
+2. **Support Portal** \- Submit tickets for technical issues
+
+3. **Community Forum** \- Ask questions and share experiences
+
+4. **Sales Team** \- Discuss enterprise needs and pricing
+
+5. **Discord/Slack** \- Join NeevCloud's developer community (if available)
+
+
+How do I stay updated on new models? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#how-do-i-stay-updated-on-new-models)
+
+- **Dashboard notifications** \- Check "Most Recent" filter
+
+- **Email updates** \- Subscribe to NeevCloud newsletters
+
+- **Release notes** \- Follow official changelogs
+
+- **Social media** \- Follow NeevCloud on Twitter/LinkedIn
+
+
+Can I request specific models be added? [Direct link to heading](https://docs.ai.neevcloud.com/ai-inference/overview-1/faq#can-i-request-specific-models-be-added)
+
+**Yes!** We accept model requests:
+
+- Submit through support portal
+
+- Provide use case justification
+
+- Explain why existing models don't fit
+
+- Note if it's an open-source model (easier to add)
+
+
+Popular open-source models have a better chance of being added to the catalog.
+
+[PreviousNext Steps](https://docs.ai.neevcloud.com/ai-inference/overview-1/next-step) [NextModel Playground](https://docs.ai.neevcloud.com/ai-inference/overview-2)
+
+Last updated 2 months ago

@@ -1,0 +1,24 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/storage.md).
+
+The Storage API manages **Network Volumes** — persistent, region-local storage that you attach to GPU Instances (AI Runtimes). Network Volumes let your data, datasets, model checkpoints, and outputs survive beyond the lifetime of any single instance, so you can stop and recreate compute without losing state.
+
+Volumes are scoped to a project. A newly created volume may report a `pending` status until its underlying persistent volume claim binds, after which it becomes available to mount.
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/storage\#what-you-can-do)    What you can do
+
+- **List volumes** — page through every Network Volume in a project, with their size and current state.
+
+- **Create a volume** — provision a new in-region Network Volume of a chosen capacity (for example, 100 GiB) for use by AI Runtimes in the project.
+
+- **Extend a volume** — increase an existing volume's capacity. The new size must be larger than the current size; the resize is applied asynchronously.
+
+- **Inspect a volume** — fetch a single volume by ID to read its status, capacity, and binding details.
+
+- **Delete a volume** — remove a Network Volume when it is no longer needed.
+
+
+All endpoints are nested under `/api/v1beta1/orgs/{org_id}/projects/{project_id}/volumes`. Use the interactive reference below to explore request bodies and response schemas.
+
+[PreviousReferrals](https://docs.ai.neevcloud.com/api-reference/tenant/referrals) [NextNetwork Volumes](https://docs.ai.neevcloud.com/api-reference/storage/network-volumes)
+
+Last updated 11 days ago

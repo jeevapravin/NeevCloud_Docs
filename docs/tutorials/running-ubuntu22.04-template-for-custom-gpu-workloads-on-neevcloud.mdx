@@ -1,0 +1,319 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/tutorials/running-ubuntu22.04-template-for-custom-gpu-workloads-on-neevcloud.md).
+
+Building a GPU-ready environment requires proper configuration of drivers, CUDA, and frameworks to ensure compatibility and stable performance.
+
+The Ubuntu 22.04 Template on NeevCloud provides a minimal operating system with pre-configured NVIDIA drivers and CUDA runtime, while leaving AI framework installation open for full customization based on workload requirements.
+
+This tutorial shows you how to deploy a GPU instance using the Ubuntu 22.04 Template on NeevCloud GPU and configure it for a custom GPU workload end to end.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-ubuntu22.04-template-for-custom-gpu-workloads-on-neevcloud\#prerequisites)    Prerequisites
+
+Before you start, make sure you have:
+
+- A NeevCloud account
+
+- Basic knowledge of Linux commands
+
+- An SSH key
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-ubuntu22.04-template-for-custom-gpu-workloads-on-neevcloud\#step-1-log-in-to-neevcloud-dashboard)    Step 1: Log in to NeevCloud Dashboard
+
+1. Open your browser and go to [NeevCloud Console](https://console.ai.neevcloud.com/).
+
+2. Enter your credentials to log in.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-ubuntu22.04-template-for-custom-gpu-workloads-on-neevcloud\#step-2-deploy-ubuntu-22.04-template)    Step 2: Deploy Ubuntu 22.04 Template
+
+1. **Select GPU** — Choose the GPU instance you want to deploy (e.g., NVIDIA A100).
+
+2. **Configure Deployment**
+
+
+
+   - Name: Auto-generated (e.g., `neev-gpu-177`). You can leave it as is or edit if needed.
+
+   - Template: Select Ubuntu 22.04 template
+
+   - Instance Pricing: Choose On-Demand.
+
+   - Networking: Default settings are sufficient
+
+   - SSH Access: Enable and add your SSH key
+
+
+3. **Configure Storage** — Select Ephemeral Storage
+
+4. **Pricing Check** — Before launching, review the Pricing Summary. This helps avoid unexpected charges.
+
+5. **Launch** — Click Deploy GPU and wait for the instance to show Running status.
+
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-ubuntu22.04-template-for-custom-gpu-workloads-on-neevcloud\#step-3-connect-via-ssh)    Step 3: Connect via SSH
+
+GitBook AssistantAskCopy
+
+```
+ssh root@<IP_ADDRESS>
+```
+
+After successful login, you are inside the GPU instance.
+
+> **Important Note (NeevCloud GPU Environment)**
+>
+> The Ubuntu 22.04 Template comes pre-configured with:
+>
+> - NVIDIA drivers
+>
+> - CUDA runtime
+>
+>
+> Therefore, the GPU is immediately available after SSH login.
+
+Verify using:
+
+GitBook AssistantAskCopy
+
+```
+nvidia-smi
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-ubuntu22.04-template-for-custom-gpu-workloads-on-neevcloud\#step-4-update-system-packages)    Step 4: Update System Packages
+
+Before installing any dependencies, update system packages to ensure stability and latest security patches.
+
+GitBook AssistantAskCopy
+
+```
+sudo apt update && sudo apt upgrade -y
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-ubuntu22.04-template-for-custom-gpu-workloads-on-neevcloud\#step-5-verify-python-and-set-up-a-virtual-environment)    Step 5: Verify Python and Set Up a Virtual Environment
+
+Verify that Python 3 is installed:
+
+GitBook AssistantAskCopy
+
+```
+python3 --version
+```
+
+Install the required Python tools:
+
+GitBook AssistantAskCopy
+
+```
+sudo apt update
+sudo apt install python3-pip python3-venv -y
+```
+
+Create and activate a virtual environment:
+
+GitBook AssistantAskCopy
+
+```
+python3 -m venv gpu-env
+source gpu-env/bin/activate
+```
+
+Upgrade pip inside the virtual environment:
+
+GitBook AssistantAskCopy
+
+```
+pip install --upgrade pip
+```
+
+> **Note:** Use `python3` instead of `python`, as only `python3` is available by default.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-ubuntu22.04-template-for-custom-gpu-workloads-on-neevcloud\#step-6-install-framework-example-pytorch)    Step 6: Install Framework (Example: PyTorch)
+
+Before installing PyTorch, ensure CUDA and PyTorch versions are compatible.
+
+The NeevCloud Ubuntu 22.04 Template already includes a pre-configured CUDA runtime, so you only need to install the framework based on your workload.
+
+**Install PyTorch**
+
+GitBook AssistantAskCopy
+
+```
+pip install torch torchvision torchaudio
+```
+
+This installs the latest compatible version of PyTorch for your environment.
+
+> **Note:** If you need a specific version, you can generate the appropriate installation command from the official [PyTorch](https://pytorch.org/get-started/locally/) website based on your system configuration.
+
+**Verify GPU Detection**
+
+Create a test file:
+
+GitBook AssistantAskCopy
+
+```
+nano test.py
+```
+
+Add the following code:
+
+GitBook AssistantAskCopy
+
+```
+import torch
+print("GPU Available:", torch.cuda.is_available())
+```
+
+Run the script:
+
+GitBook AssistantAskCopy
+
+```
+python3 test.py
+```
+
+If the output is `True`, the GPU is successfully accessible from PyTorch.
+
+This confirms that the installed PyTorch version is correctly configured and ready for GPU-based workloads.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-ubuntu22.04-template-for-custom-gpu-workloads-on-neevcloud\#step-7-run-gpu-workload-stress-test-example)    Step 7: Run GPU Workload (Stress Test Example)
+
+In this step, you will run a sample GPU workload to verify that computations are being executed on the GPU.
+
+Create file:
+
+GitBook AssistantAskCopy
+
+```
+nano gpu_test.py
+```
+
+Copy and paste the following code into the file:
+
+GitBook AssistantAskCopy
+
+```
+import torch
+import time
+
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+print("Running on:", device)
+
+start = time.time()
+for i in range(100):
+    x = torch.rand(3000, 3000, device=device)
+    y = torch.rand(3000, 3000, device=device)
+    z = torch.mm(x, y)
+end = time.time()
+
+print("Computation Complete")
+print("Time Taken:", end - start, "seconds")
+```
+
+Run:
+
+GitBook AssistantAskCopy
+
+```
+python3 gpu_test.py
+```
+
+**Code Explanation**
+
+- `torch.cuda.is_available()` checks whether a GPU is available
+
+- `torch.device("cuda")` selects the GPU for computation
+
+- `torch.rand()` creates random tensors directly on the selected device
+
+- `torch.mm()` performs matrix multiplication on the GPU
+
+- The loop increases computational load to generate noticeable GPU utilization
+
+
+**Expected Output**
+
+GitBook AssistantAskCopy
+
+```
+Running on: cuda
+Computation Complete
+Time Taken: XX.XX seconds
+```
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-ubuntu22.04-template-for-custom-gpu-workloads-on-neevcloud\#step-8-monitor-gpu-usage)    Step 8: Monitor GPU Usage
+
+Open another SSH session and run:
+
+GitBook AssistantAskCopy
+
+```
+watch -n 1 nvidia-smi
+```
+
+Or check GPU usage in the NeevCloud console dashboard.
+
+**What to look for:**
+
+- GPU utilization %
+
+- Memory usage
+
+- Power consumption
+
+- Performance state P0
+
+
+This confirms the workload is running on the GPU.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-ubuntu22.04-template-for-custom-gpu-workloads-on-neevcloud\#step-9-cleanup-delete-gpu-instance)    Step 9: Cleanup – Delete GPU Instance
+
+To avoid billing charges:
+
+1. Go to GPU AI Service
+
+2. Select the running GPU instance
+
+3. Click Delete Instance and confirm
+
+
+This safely deletes the instance and stops billing.
+
+* * *
+
+## [Direct link to heading](https://docs.ai.neevcloud.com/tutorials/running-ubuntu22.04-template-for-custom-gpu-workloads-on-neevcloud\#conclusion)    Conclusion
+
+- Ubuntu 22.04 Template on NeevCloud was successfully deployed.
+
+- NVIDIA drivers and CUDA runtime are pre-installed in NeevCloud Ubuntu 22.04 Template.
+
+- A heavy GPU workload confirmed GPU acceleration and memory usage.
+
+- The environment is ready for custom AI/ML, CUDA-based applications, or high-performance GPU workloads.
+
+
+For more information, refer to the official [NeevCloud documentation](https://docs.ai.neevcloud.com/)
+
+[PreviousRunning Local LLMs Using Ollama and Open WebUI on NeevCloud GPU](https://docs.ai.neevcloud.com/tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu) [NextBuilding Custom AI Environments Using Ubuntu 24.04 Template on NeevCloud](https://docs.ai.neevcloud.com/tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud)
+
+Last updated 2 months ago

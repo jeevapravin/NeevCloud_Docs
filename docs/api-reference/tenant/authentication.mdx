@@ -1,0 +1,1102 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/tenant/authentication.md).
+
+User authentication and authorization endpoints
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/authentication\#post-api-v1-auth-login)    User login
+
+posthttps://api.ai.neevcloud.com/tenant/api/v1/auth/login
+
+Authenticate user with email and password
+
+Body
+
+application/json
+
+application/json
+
+Request payload for user login
+
+emailstring · emailRequired
+
+User's email address
+
+Example: `john.doe@example.com`
+
+passwordstring · passwordWrite-onlyRequired
+
+User's password
+
+Example: `SecurePass@123`
+
+Responses
+
+200
+
+User authenticated successfully
+
+application/json
+
+Response payload for successful user login
+
+userobject · UserResponseRequired
+
+Response payload containing user details
+
+Show properties
+
+access\_tokenstringRequired
+
+Access token for authenticated API requests (use in Authorize for this and other NeevAI APIs).
+
+Example: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`
+
+token\_typestring · enumRequired
+
+Type of access token
+
+Example: `Bearer`Possible values:`Bearer`
+
+expires\_inintegerRequired
+
+Access token expiration time in seconds
+
+Example: `3600`
+
+refresh\_tokenstringOptional
+
+Optional refresh token for obtaining new access tokens
+
+Example: `refresh_token_string`
+
+400
+
+Invalid login data format or missing required fields.
+
+application/json
+
+401
+
+Invalid email or password.
+
+application/json
+
+404
+
+User not found with the provided email.
+
+application/json
+
+500
+
+Internal server error occurred while authenticating user.
+
+application/json
+
+post/api/v1/auth/login
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /tenant/api/v1/auth/login HTTP/1.1
+Host: api.ai.neevcloud.com
+Content-Type: application/json
+Accept: */*
+Content-Length: 61
+
+{
+  "email": "user@example.com",
+  "password": "<use-your-password>"
+}
+```
+
+Test it
+
+200
+
+User authenticated successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.illustrative",
+  "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.illustrative",
+  "token_type": "Bearer",
+  "expires_in": 900,
+  "user": {
+    "id": "123e4567-e89b-12d3-a456-426614174000",
+    "email": "user@example.com",
+    "first_name": "Ada",
+    "last_name": "Example",
+    "status": "active",
+    "email_verified": true,
+    "phone_verified": false,
+    "created_at": "2026-04-01T10:00:00Z",
+    "updated_at": "2026-04-01T10:00:00Z"
+  }
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/authentication\#post-api-v1-auth-logout)    User logout
+
+posthttps://api.ai.neevcloud.com/tenant/api/v1/auth/logout
+
+Logout user and invalidate authentication tokens
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+Use the **`access_token`** from `POST /api/v1/auth/login` (same credentials as the console). In **Authorize**, paste **only that token** — do not prepend `Bearer`, and do not use inference keys (`sk-nc-*`) here. The same token authenticates this API and AI Models / AI Runtime.
+
+Responses
+
+200
+
+User logged out successfully
+
+application/json
+
+Response payload for successful user logout
+
+messagestringRequired
+
+Logout confirmation message
+
+Example: `User logged out successfully`
+
+401
+
+Missing or invalid authentication token.
+
+application/json
+
+500
+
+Internal server error occurred while logging out user.
+
+application/json
+
+post/api/v1/auth/logout
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /tenant/api/v1/auth/logout HTTP/1.1
+Host: api.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+User logged out successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "message": "User logged out successfully"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/authentication\#post-api-v1-auth-refresh)    Refresh access token
+
+posthttps://api.ai.neevcloud.com/tenant/api/v1/auth/refresh
+
+Generate a new access token using a valid refresh token
+
+Body
+
+application/json
+
+application/json
+
+Request payload for refreshing access token
+
+refresh\_tokenstringRequired
+
+Valid refresh token
+
+Example: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`
+
+Responses
+
+200
+
+Access token refreshed successfully
+
+application/json
+
+Response payload for successful token refresh
+
+access\_tokenstringRequired
+
+New access token for authenticated API requests
+
+Example: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`
+
+token\_typestring · enumRequired
+
+Type of access token
+
+Example: `Bearer`Possible values:`Bearer`
+
+expires\_inintegerRequired
+
+Access token expiration time in seconds
+
+Example: `3600`
+
+refresh\_tokenstringOptional
+
+New refresh token for subsequent token refreshes
+
+Example: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`
+
+400
+
+Invalid refresh token format or missing required fields.
+
+application/json
+
+401
+
+Invalid or expired refresh token.
+
+application/json
+
+500
+
+Internal server error occurred while refreshing token.
+
+application/json
+
+post/api/v1/auth/refresh
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /tenant/api/v1/auth/refresh HTTP/1.1
+Host: api.ai.neevcloud.com
+Content-Type: application/json
+Accept: */*
+Content-Length: 59
+
+{
+  "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+```
+
+Test it
+
+200
+
+Access token refreshed successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/authentication\#post-api-v1-auth-forgot-password)    Forgot password
+
+posthttps://api.ai.neevcloud.com/tenant/api/v1/auth/forgot-password
+
+Send password reset email
+
+Body
+
+application/json
+
+application/json
+
+Request payload for initiating password reset
+
+emailstring · emailRequired
+
+Email address of the account to reset password for
+
+Example: `john.doe@example.com`
+
+Responses
+
+200
+
+Password reset email sent
+
+application/json
+
+Response indicating password reset email was sent
+
+messagestringRequired
+
+Confirmation message about password reset email
+
+Example: `Password reset email sent`
+
+400
+
+Invalid email format or missing required fields.
+
+application/json
+
+404
+
+User not found with the provided email.
+
+application/json
+
+500
+
+Internal server error occurred while sending reset email.
+
+application/json
+
+post/api/v1/auth/forgot-password
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /tenant/api/v1/auth/forgot-password HTTP/1.1
+Host: api.ai.neevcloud.com
+Content-Type: application/json
+Accept: */*
+Content-Length: 32
+
+{
+  "email": "john.doe@example.com"
+}
+```
+
+Test it
+
+200
+
+Password reset email sent
+
+GitBook AssistantAskCopy
+
+```
+{
+  "message": "Password reset email sent"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/authentication\#post-api-v1-auth-reset-password)    Reset password
+
+posthttps://api.ai.neevcloud.com/tenant/api/v1/auth/reset-password
+
+Reset user password using the reset token received via email
+
+Body
+
+application/json
+
+application/json
+
+Request payload for resetting user password
+
+reset\_tokenstringRequired
+
+Password reset token received via email
+
+Example: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMTIzZTQ1NjctZTg5Yi0xMmQzLWE0NTYtNDI2NjE0MTc0MDAwIiwiaWF0IjoxNjkxOTYyMzQ1LCJleHAiOjE2OTE5NjU5NDV9.signature`
+
+new\_passwordstring · password · min: 8 · max: 50Write-onlyRequired
+
+New password for the user account. Must be at least 8 characters long, and contain at least one uppercase letter, one lowercase letter, one digit, and one special character.
+
+Example: `NewSecurePass@123`
+
+Responses
+
+200
+
+Password reset successfully
+
+application/json
+
+Response payload for successful password reset
+
+messagestringRequired
+
+Password reset confirmation message
+
+Example: `Password reset successfully`
+
+400
+
+Invalid reset token, password format, or missing required fields.
+
+application/json
+
+401
+
+Invalid or expired reset token.
+
+application/json
+
+404
+
+User not found with the provided reset token.
+
+application/json
+
+500
+
+Internal server error occurred while resetting password.
+
+application/json
+
+post/api/v1/auth/reset-password
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /tenant/api/v1/auth/reset-password HTTP/1.1
+Host: api.ai.neevcloud.com
+Content-Type: application/json
+Accept: */*
+Content-Length: 212
+
+{
+  "reset_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjoiMTIzZTQ1NjctZTg5Yi0xMmQzLWE0NTYtNDI2NjE0MTc0MDAwIiwiaWF0IjoxNjkxOTYyMzQ1LCJleHAiOjE2OTE5NjU5NDV9.signature",
+  "new_password": "NewSecurePass@123"
+}
+```
+
+Test it
+
+200
+
+Password reset successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "message": "Password reset successfully"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/authentication\#post-api-v1-auth-signup)    User signup
+
+posthttps://api.ai.neevcloud.com/tenant/api/v1/auth/signup
+
+Create a new user account with email, password, and personal details
+
+Query parameters
+
+invite\_tokenstringOptional
+
+Optional invitation token for joining an organization
+
+Example: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`
+
+referral\_codestringOptional
+
+Optional referral code for refer-and-earn attribution
+
+Example: `AB12CD34EF`
+
+Body
+
+application/json
+
+application/json
+
+Request payload for creating or updating a user
+
+emailstring · emailRequired
+
+Valid email address for the user account
+
+Example: `john.doe@example.com`
+
+phone\_numberstringRequired
+
+Valid phone number for the user account
+
+Example: `+14155552671`Pattern: `^\+[1-9][0-9]{7,14}$`
+
+passwordstring · password · min: 8 · max: 50Write-onlyRequired
+
+Secure password for the user account. Must be at least 8 characters long, and contain at least one uppercase letter, one lowercase letter, one digit, and one special character.
+
+Example: `SecurePass@123`
+
+first\_namestring · min: 1 · max: 50Required
+
+User's first name
+
+Example: `John`Pattern: `^[A-Za-z\-']+$`
+
+middle\_namestring · min: 1 · max: 50Optional
+
+User's middle name (optional)
+
+Example: `Michael`Pattern: `^[A-Za-z\-']+$`
+
+last\_namestring · min: 1 · max: 50Required
+
+User's last name
+
+Example: `Doe`Pattern: `^[A-Za-z\-']+$`
+
+Responses
+
+201
+
+User registered successfully
+
+application/json
+
+400
+
+Invalid user data format or missing required fields.
+
+application/json
+
+409
+
+Email already exists.
+
+application/json
+
+500
+
+Internal server error occurred while registering user.
+
+application/json
+
+post/api/v1/auth/signup
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /tenant/api/v1/auth/signup HTTP/1.1
+Host: api.ai.neevcloud.com
+Content-Type: application/json
+Accept: */*
+Content-Length: 152
+
+{
+  "email": "john.doe@example.com",
+  "phone_number": "+14155552671",
+  "password": "SecurePass@123",
+  "first_name": "John",
+  "middle_name": "Michael",
+  "last_name": "Doe"
+}
+```
+
+Test it
+
+201
+
+User registered successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "user": {
+    "id": "123e4567-e89b-12d3-a456-426614174000",
+    "email": "john.doe@example.com",
+    "first_name": "John",
+    "middle_name": "Michael",
+    "last_name": "Doe",
+    "phone_number": "+14155552671",
+    "status": "active",
+    "email_verified": false,
+    "phone_verified": false,
+    "oauth_provider": "google",
+    "oauth_provider_id": "123456789",
+    "email_verified_at": "2025-08-13T12:35:00Z",
+    "phone_verified_at": "2025-08-13T12:36:00Z",
+    "created_at": "2025-08-13T12:34:56Z",
+    "updated_at": "2025-08-14T09:21:45Z",
+    "roles": {
+      "organizations": [\
+        {\
+          "org_id": "org-jhyR3C6vCqP",\
+          "role": "admin"\
+        }\
+      ],
+      "projects": [\
+        {\
+          "org_id": "org-jhyR3C6vCqP",\
+          "project_id": "prj-QDmnerkgMg",\
+          "role": "admin"\
+        }\
+      ]
+    }
+  },
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": "refresh_token_string"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/authentication\#post-api-v1-auth-verify-email)    Verify email address
+
+posthttps://api.ai.neevcloud.com/tenant/api/v1/auth/verify-email
+
+Verify email address using OTP code
+
+Body
+
+application/json
+
+application/json
+
+Request payload for email verification
+
+emailstring · emailRequired
+
+Email address of the user to verify
+
+Example: `john.doe@example.com`
+
+verification\_codestringRequired
+
+OTP verification code sent to email
+
+Example: `123456`Pattern: `^[0-9]{6}$`
+
+Responses
+
+200
+
+Email verified successfully
+
+application/json
+
+Response payload for successful user login
+
+userobject · UserResponseRequired
+
+Response payload containing user details
+
+Show properties
+
+access\_tokenstringRequired
+
+Access token for authenticated API requests (use in Authorize for this and other NeevAI APIs).
+
+Example: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`
+
+token\_typestring · enumRequired
+
+Type of access token
+
+Example: `Bearer`Possible values:`Bearer`
+
+expires\_inintegerRequired
+
+Access token expiration time in seconds
+
+Example: `3600`
+
+refresh\_tokenstringOptional
+
+Optional refresh token for obtaining new access tokens
+
+Example: `refresh_token_string`
+
+400
+
+Invalid verification code or missing required fields.
+
+application/json
+
+401
+
+Invalid or expired verification code.
+
+application/json
+
+404
+
+User not found or email already verified.
+
+application/json
+
+500
+
+Internal server error occurred while verifying email.
+
+application/json
+
+post/api/v1/auth/verify-email
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /tenant/api/v1/auth/verify-email HTTP/1.1
+Host: api.ai.neevcloud.com
+Content-Type: application/json
+Accept: */*
+Content-Length: 61
+
+{
+  "email": "john.doe@example.com",
+  "verification_code": "123456"
+}
+```
+
+Test it
+
+200
+
+Email verified successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "user": {
+    "id": "123e4567-e89b-12d3-a456-426614174000",
+    "email": "john.doe@example.com",
+    "first_name": "John",
+    "middle_name": "Michael",
+    "last_name": "Doe",
+    "phone_number": "+14155552671",
+    "status": "active",
+    "email_verified": false,
+    "phone_verified": false,
+    "oauth_provider": "google",
+    "oauth_provider_id": "123456789",
+    "email_verified_at": "2025-08-13T12:35:00Z",
+    "phone_verified_at": "2025-08-13T12:36:00Z",
+    "created_at": "2025-08-13T12:34:56Z",
+    "updated_at": "2025-08-14T09:21:45Z",
+    "roles": {
+      "organizations": [\
+        {\
+          "org_id": "org-jhyR3C6vCqP",\
+          "role": "admin"\
+        }\
+      ],
+      "projects": [\
+        {\
+          "org_id": "org-jhyR3C6vCqP",\
+          "project_id": "prj-QDmnerkgMg",\
+          "role": "admin"\
+        }\
+      ]
+    }
+  },
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": "refresh_token_string"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/authentication\#post-api-v1-auth-verify-phone)    Verify phone number
+
+posthttps://api.ai.neevcloud.com/tenant/api/v1/auth/verify-phone
+
+Verify phone number using OTP code
+
+Body
+
+application/json
+
+application/json
+
+Request payload for phone verification
+
+emailstring · emailRequired
+
+Email address of the user to verify phone for
+
+Example: `john.doe@example.com`
+
+verification\_codestringRequired
+
+OTP verification code sent to phone
+
+Example: `654321`Pattern: `^[0-9]{6}$`
+
+Responses
+
+200
+
+Phone number verified successfully
+
+application/json
+
+Response payload for successful user login
+
+userobject · UserResponseRequired
+
+Response payload containing user details
+
+Show properties
+
+access\_tokenstringRequired
+
+Access token for authenticated API requests (use in Authorize for this and other NeevAI APIs).
+
+Example: `eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...`
+
+token\_typestring · enumRequired
+
+Type of access token
+
+Example: `Bearer`Possible values:`Bearer`
+
+expires\_inintegerRequired
+
+Access token expiration time in seconds
+
+Example: `3600`
+
+refresh\_tokenstringOptional
+
+Optional refresh token for obtaining new access tokens
+
+Example: `refresh_token_string`
+
+400
+
+Invalid verification code or missing required fields.
+
+application/json
+
+401
+
+Invalid or expired verification code.
+
+application/json
+
+404
+
+User not found or phone already verified.
+
+application/json
+
+500
+
+Internal server error occurred while verifying phone.
+
+application/json
+
+post/api/v1/auth/verify-phone
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /tenant/api/v1/auth/verify-phone HTTP/1.1
+Host: api.ai.neevcloud.com
+Content-Type: application/json
+Accept: */*
+Content-Length: 61
+
+{
+  "email": "john.doe@example.com",
+  "verification_code": "654321"
+}
+```
+
+Test it
+
+200
+
+Phone number verified successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "user": {
+    "id": "123e4567-e89b-12d3-a456-426614174000",
+    "email": "john.doe@example.com",
+    "first_name": "John",
+    "middle_name": "Michael",
+    "last_name": "Doe",
+    "phone_number": "+14155552671",
+    "status": "active",
+    "email_verified": false,
+    "phone_verified": false,
+    "oauth_provider": "google",
+    "oauth_provider_id": "123456789",
+    "email_verified_at": "2025-08-13T12:35:00Z",
+    "phone_verified_at": "2025-08-13T12:36:00Z",
+    "created_at": "2025-08-13T12:34:56Z",
+    "updated_at": "2025-08-14T09:21:45Z",
+    "roles": {
+      "organizations": [\
+        {\
+          "org_id": "org-jhyR3C6vCqP",\
+          "role": "admin"\
+        }\
+      ],
+      "projects": [\
+        {\
+          "org_id": "org-jhyR3C6vCqP",\
+          "project_id": "prj-QDmnerkgMg",\
+          "role": "admin"\
+        }\
+      ]
+    }
+  },
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token_type": "Bearer",
+  "expires_in": 3600,
+  "refresh_token": "refresh_token_string"
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/tenant/authentication\#post-api-v1-auth-resend-verification)    Resend verification code
+
+posthttps://api.ai.neevcloud.com/tenant/api/v1/auth/resend-verification
+
+Resend verification code for email or phone
+
+Body
+
+application/json
+
+application/json
+
+Request payload for resending verification code
+
+emailstring · emailRequired
+
+Email address of the user
+
+Example: `john.doe@example.com`
+
+verification\_typestring · enumRequired
+
+Type of verification to resend
+
+Example: `email`Possible values:`email``phone``both`
+
+Responses
+
+200
+
+Verification code sent successfully
+
+application/json
+
+Generic success response containing a message
+
+messagestringRequired
+
+A descriptive success message
+
+Example: `Operation completed successfully`
+
+400
+
+Invalid request or missing required fields.
+
+application/json
+
+404
+
+User not found.
+
+application/json
+
+429
+
+Too many requests. Please wait before requesting another code.
+
+application/json
+
+500
+
+Internal server error occurred while sending verification code.
+
+application/json
+
+post/api/v1/auth/resend-verification
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+POST /tenant/api/v1/auth/resend-verification HTTP/1.1
+Host: api.ai.neevcloud.com
+Content-Type: application/json
+Accept: */*
+Content-Length: 60
+
+{
+  "email": "john.doe@example.com",
+  "verification_type": "email"
+}
+```
+
+Test it
+
+200
+
+Verification code sent successfully
+
+GitBook AssistantAskCopy
+
+```
+{
+  "message": "Operation completed successfully"
+}
+```
+
+[PreviousTenant API](https://docs.ai.neevcloud.com/api-reference/tenant) [NextUsers](https://docs.ai.neevcloud.com/api-reference/tenant/users)
+
+Last updated 16 days ago

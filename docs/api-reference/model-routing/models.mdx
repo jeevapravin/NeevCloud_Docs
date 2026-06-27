@@ -1,0 +1,220 @@
+For the complete documentation index, see [llms.txt](https://docs.ai.neevcloud.com/llms.txt). This page is also available as [Markdown](https://docs.ai.neevcloud.com/api-reference/model-routing/models.md).
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/model-routing/models\#get-v1-models)    List Models
+
+gethttps://inference.ai.neevcloud.com/v1/models
+
+Lists the currently available models, and provides basic information about each one such as the owner and availability. This endpoint is OpenAI-compatible.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+JWT token or API key for authentication.
+
+Header parameters
+
+OrgIDstringOptional
+
+organization ID required if request is made using access token.
+
+ProjectIDstringOptional
+
+project ID required if request is made using access token.
+
+Responses
+
+200
+
+List of models
+
+application/json
+
+Response from the models list endpoint, following OpenAI's API format.
+
+objectstring · enumRequired
+
+The object type, which is always "list".
+
+Example: `list`Possible values: `list`
+
+dataobject · Model\[\]Required
+
+The list of models.
+
+Show properties
+
+401
+
+Unauthorized - invalid or missing API key
+
+application/json
+
+500
+
+Internal server error
+
+application/json
+
+get/v1/models
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /v1/models HTTP/1.1
+Host: inference.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+List of models
+
+GitBook AssistantAskCopy
+
+```
+{
+  "object": "list",
+  "data": [\
+    {\
+      "id": "gpt-4",\
+      "object": "model",\
+      "created": 1677610602,\
+      "owned_by": "neevcloud"\
+    }\
+  ]
+}
+```
+
+### [Direct link to heading](https://docs.ai.neevcloud.com/api-reference/model-routing/models\#get-v1-models-model_id)    Retrieve Model
+
+gethttps://inference.ai.neevcloud.com/v1/models/{model\_id}
+
+Retrieves a model instance, providing basic information about the model such as the owner and permission. This endpoint is OpenAI-compatible.
+
+Authorizations
+
+BearerAuth
+
+BearerAuth
+
+AuthorizationstringRequired
+
+JWT token or API key for authentication.
+
+Path parameters
+
+model\_idstringRequired
+
+The ID of the model to use for this request.
+
+Example: `gpt-4`
+
+Header parameters
+
+OrgIDstringOptional
+
+organization ID required if request is made using access token.
+
+ProjectIDstringOptional
+
+project ID required if request is made using access token.
+
+Responses
+
+200
+
+Model information
+
+application/json
+
+Describes an OpenAI model offering that can be used with the API.
+
+idstringRequired
+
+The model identifier, which can be referenced in the API endpoints.
+
+Example: `gpt-4`
+
+objectstring · enumRequired
+
+The object type, which is always "model".
+
+Example: `model`Possible values: `model`
+
+createdinteger · int64Required
+
+The Unix timestamp (in seconds) when the model was created.
+
+Example: `1677610602`
+
+owned\_bystringRequired
+
+The organization that owns the model.
+
+Example: `Neevcloud`
+
+401
+
+Unauthorized - invalid or missing API key
+
+application/json
+
+404
+
+Model not found
+
+application/json
+
+500
+
+Internal server error
+
+application/json
+
+get/v1/models/{model\_id}
+
+HTTP
+
+HTTPcURLJavaScriptPython
+
+GitBook AssistantAskCopy
+
+```
+GET /v1/models/{model_id} HTTP/1.1
+Host: inference.ai.neevcloud.com
+Authorization: Bearer YOUR_SECRET_TOKEN
+Accept: */*
+```
+
+Test it
+
+200
+
+Model information
+
+GitBook AssistantAskCopy
+
+```
+{
+  "id": "gpt-4",
+  "object": "model",
+  "created": 1677610602,
+  "owned_by": "Neevcloud"
+}
+```
+
+[PreviousChat](https://docs.ai.neevcloud.com/api-reference/model-routing/chat) [NextAudio](https://docs.ai.neevcloud.com/api-reference/model-routing/audio)
+
+Last updated 17 days ago
