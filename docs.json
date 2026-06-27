@@ -1,0 +1,158 @@
+{
+  "name": "NeevCloud Documentation",
+  "logo": {
+    "light": "https://neevcloud.com/images/logo.svg",
+    "dark": "https://neevcloud.com/images/logo-dark.svg"
+  },
+  "colors": {
+    "primary": "#4F46E5"
+  },
+  "navigation": [
+    {
+      "group": "Overview",
+      "pages": [
+        "overview"
+      ]
+    },
+    {
+      "group": "Getting Started",
+      "pages": [
+        "getting-started/org-and-project",
+        "getting-started/manage-account",
+        "getting-started/billing-wallet",
+        "getting-started/referral-program"
+      ]
+    },
+    {
+      "group": "GPU & AI Service",
+      "pages": [
+        "gpu-ai-service/overview",
+        "gpu-ai-service/getting-started",
+        "gpu-ai-service/gpu-instance",
+        "gpu-ai-service/ai-templates",
+        "gpu-ai-service/understanding-templates",
+        "gpu-ai-service/deploying-gpu",
+        "gpu-ai-service/byoat",
+        "gpu-ai-service/pricing-models",
+        "gpu-ai-service/faq"
+      ]
+    },
+    {
+      "group": "Agentic Studio",
+      "pages": [
+        "agentic-studio/overview",
+        "agentic-studio/getting-started",
+        "agentic-studio/create-pause-delete-sandbox",
+        "agentic-studio/snapshots",
+        "agentic-studio/metrics",
+        "agentic-studio/faq"
+      ]
+    },
+    {
+      "group": "AI Inference",
+      "pages": [
+        "ai-inference/overview",
+        "ai-inference/overview-1",
+        "ai-inference/overview-1/getting-started",
+        "ai-inference/overview-1/authentication",
+        "ai-inference/overview-1/developer-guide",
+        "ai-inference/overview-1/monitoring-analytics",
+        "ai-inference/overview-1/pricing-cost-optimization",
+        "ai-inference/overview-1/faq",
+        "ai-inference/overview-1/next-step",
+        "ai-inference/overview-1/api-reference",
+        "ai-inference/overview-2",
+        "ai-inference/overview-2/quick-start",
+        "ai-inference/overview-2/config-panel",
+        "ai-inference/overview-2/prompt-editor",
+        "ai-inference/overview-2/performance-metrics",
+        "ai-inference/overview-2/next-step",
+        "ai-inference/overview-3",
+        "ai-inference/overview-3/getting-started",
+        "ai-inference/overview-3/model-catalogue",
+        "ai-inference/overview-3/deploying-model",
+        "ai-inference/overview-3/bring-your-own-model",
+        "ai-inference/overview-3/billing",
+        "ai-inference/overview-3/faq"
+      ]
+    },
+    {
+      "group": "AI Storage",
+      "pages": [
+        "ai-storage/overview",
+        "ai-storage/storage-types",
+        "ai-storage/accessing-storage",
+        "ai-storage/resize-storage",
+        "ai-storage/deletion-and-data-management"
+      ]
+    },
+    {
+      "group": "VM Service",
+      "pages": [
+        "vm-service/overview",
+        "vm-service/getting-started",
+        "vm-service/vm-deployment"
+      ]
+    },
+    {
+      "group": "API Reference",
+      "pages": [
+        "api-reference",
+        "api-reference/tenant",
+        "api-reference/tenant/authentication",
+        "api-reference/tenant/organizations",
+        "api-reference/tenant/organization-members",
+        "api-reference/tenant/projects",
+        "api-reference/tenant/project-members",
+        "api-reference/tenant/users",
+        "api-reference/tenant/personal-access-tokens",
+        "api-reference/tenant/api-keys",
+        "api-reference/tenant/referrals",
+        "api-reference/storage",
+        "api-reference/storage/network-volumes",
+        "api-reference/gpu-instance",
+        "api-reference/gpu-instance/airuntime",
+        "api-reference/gpu-instance/airuntime-templates",
+        "api-reference/gpu-instance/custom-airuntime-templates",
+        "api-reference/model-routing",
+        "api-reference/model-routing/models",
+        "api-reference/model-routing/chat",
+        "api-reference/model-routing/audio",
+        "api-reference/dedicated-models",
+        "api-reference/dedicated-models/catalog",
+        "api-reference/dedicated-models/ai-model",
+        "api-reference/billing",
+        "api-reference/billing/pricing"
+      ]
+    },
+    {
+      "group": "Tutorials",
+      "pages": [
+        "tutorials",
+        "tutorials/how-to-use-neevcloud-gpus-with-vs-code-windows",
+        "tutorials/from-gpu-setup-to-data-persistence-accessing-network-storage-across-instances",
+        "tutorials/running-ubuntu22.04-template-for-custom-gpu-workloads-on-neevcloud",
+        "tutorials/building-custom-ai-environments-using-ubuntu24.04-template-on-neevcloud",
+        "tutorials/running-tensorflow-cuda-template-on-neevcloud-gpu",
+        "tutorials/deploy-pytorch-neevcloud-gpu-jupyter",
+        "tutorials/running-comfyui-using-ai-template-on-neevcloud-gpu",
+        "tutorials/running-local-llms-using-ollama-and-open-webui-on-neevcloud-gpu",
+        "tutorials/fine-tuning-llms-with-lora-using-axolotl-template-on-neevcloud",
+        "tutorials/fine-tuning-large-language-models-using-h2o-llm-studio-on-neevcloud-gpu",
+        "tutorials/llm-inference-using-the-vllm-ai-template-on-neevcloud",
+        "tutorials/create-your-first-sandbox-in-neevcloud-agentic-studio-javascript-sdk",
+        "tutorials/send-an-inference-request-using-neevcloud-model-api",
+        "tutorials/access-your-first-model-api-in-minutes"
+      ]
+    },
+    {
+      "group": "Release Notes",
+      "pages": [
+        "release-notes/jan-2026-release",
+        "release-notes/feb-2026-release",
+        "release-notes/mar-2026-release",
+        "release-notes/apr-2026-release"
+      ]
+    }
+  ]
+}
